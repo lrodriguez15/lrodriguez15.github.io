@@ -832,3 +832,17 @@ html[data-lang="en"] .lang-es, html[data-lang="es"] .lang-en { display: none; }
   .deck-btn { padding: .34rem .6rem; font-size: .64rem; letter-spacing: .08em; }
   .deck-thumbs { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
 }
+
+/* ── Portrait (about page) ─────────────────────────────────────────────────── */
+.portrait { float: right; margin: .4rem 0 1.4rem 2rem; max-width: 280px; }
+.portrait img {
+  width: 100%; height: auto; display: block; border-radius: var(--radius);
+  border: 1px solid var(--border); box-shadow: var(--shadow-lift);
+}
+.portrait figcaption {
+  font-family: var(--font-mono); font-size: .68rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .14em; color: var(--muted);
+  margin-top: .6rem; text-align: right;
+}
+img.about-avatar { object-fit: cover; }
+@media (max-width: 620px) { .portrait { float: none; margin: 0 0 1.4rem; max-width: 220px; } }
