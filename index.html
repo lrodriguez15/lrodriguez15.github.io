@@ -3,194 +3,148 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Courses — Leopoldo Rodriguez</title>
+  <title>Leopoldo Rodríguez — Engineer, Helgen Technologies</title>
+  <meta name="description" content="Leopoldo Rodríguez — engineer and CEO of Helgen Technologies in Querétaro. Electronics and telemetry for the port industry, maintenance systems for heavy industry, and teaching at Tec de Monterrey." />
+  <meta name="color-scheme" content="light dark" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
-  <style>
-    /* Conmutador de idioma — SÓLO para el bio. Sin JavaScript. */
-    .about input[type=radio]{position:absolute;opacity:0;pointer-events:none}
-    .bio-switch{display:inline-flex;border:1px solid var(--border,#30363d);border-radius:999px;
-                overflow:hidden;font-size:.8rem;margin:0 0 .9rem}
-    .bio-switch label{padding:.22rem .8rem;cursor:pointer;user-select:none;opacity:.7}
-    .bio-switch label:hover{opacity:1}
-    #bio-en:checked ~ .about-body .bio-switch label[for=bio-en],
-    #bio-es:checked ~ .about-body .bio-switch label[for=bio-es]{
-      background:#c08a2e;color:#fff;font-weight:600;opacity:1}
-    #bio-en:checked ~ .about-body .lang-es{display:none}
-    #bio-es:checked ~ .about-body .lang-en{display:none}
-  </style>
+  <script>
+    (function () {
+      var r = document.documentElement;
+      try {
+        var t = localStorage.getItem('lr-theme');
+        r.setAttribute('data-theme', t || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+        var l = localStorage.getItem('lr-lang');
+        if (l !== 'en' && l !== 'es') l = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+        r.setAttribute('data-lang', l); r.setAttribute('lang', l);
+      } catch (e) { r.setAttribute('data-lang', 'en'); }
+    })();
+  </script>
 </head>
 <body>
 
   <nav class="site-nav">
     <div class="nav-inner">
-      <a href="index.html" class="nav-brand">~/teaching</a>
-      <span class="nav-course">Leopoldo Rodriguez · Tec de Monterrey · IDEA</span>
+      <a href="index.html" class="nav-brand">Leopoldo Rodríguez</a>
+      <div class="nav-links">
+        <a href="about.html">About</a>
+        <a href="teaching/index.html">Teaching</a>
+        <a href="publications.html">Publications</a>
+        <a href="writing.html">Writing</a>
+      </div>
+      <div class="nav-tools">
+        <div class="tgl-seg" role="group" aria-label="Language / Idioma">
+          <button type="button" data-lang-set="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-set="es" aria-pressed="false">ES</button>
+        </div>
+        <button type="button" class="tgl" data-theme-toggle aria-label="Switch theme">
+          <span data-theme-icon>☾</span><span data-theme-label>Dark</span>
+        </button>
+      </div>
     </div>
   </nav>
 
-  <main>
-    <header class="hero">
-      <p class="hero-eyebrow">Tec de Monterrey · IDEA · Independent courses</p>
-      <h1>Courses</h1>
-      <p class="hero-sub">
-        Lecture notes, code examples, and exercises from the classes I teach. Pick a course to start.
+  <main class="home-main">
+
+    <header class="home-hero">
+      <p class="hero-eyebrow">Querétaro, México</p>
+      <h1>
+        <span class="lang-en">Systems that run <span class="hl">unattended</span>.</span>
+        <span class="lang-es">Sistemas que operan <span class="hl">sin nadie enfrente</span>.</span>
+      </h1>
+      <p class="home-lede">
+        <span class="lang-en">I'm Leopoldo Rodríguez. I run <b>Helgen Technologies</b>, where we build electronics and telemetry for the port industry and maintenance systems for heavy industry — the kind that has to keep working at three in the morning with nobody watching. I also teach programming and mechatronics at Tec de Monterrey.</span>
+        <span class="lang-es">Soy Leopoldo Rodríguez. Dirijo <b>Helgen Technologies</b>, donde construimos electrónica y telemetría para la industria portuaria y sistemas de mantenimiento para la industria pesada — de los que tienen que seguir funcionando a las tres de la mañana sin nadie mirando. También doy clases de programación y mecatrónica en el Tec de Monterrey.</span>
       </p>
+      <div class="home-meta">
+        <span><span class="lang-en">Doctor of Engineering</span><span class="lang-es">Doctor en Ingeniería</span></span>
+        <span>Jaguar Land Rover · GE Aviation · Ford</span>
+        <span><span class="lang-en">Marie Curie Fellow</span><span class="lang-es">Marie Curie Fellow</span></span>
+      </div>
     </header>
 
-    <!-- ════════════════════════════════════════════════════════════════════════
-         ABOUT THE INSTRUCTOR  —  EDIT ME
-         El conmutador EN/ES aplica SÓLO a esta sección.
-         Para cambiar el idioma por omisión, mueve el  checked  al otro input.
-         ════════════════════════════════════════════════════════════════════════ -->
-    <section class="about">
-      <input type="radio" name="biolang" id="bio-en" checked>
-      <input type="radio" name="biolang" id="bio-es">
-      <div class="about-avatar">LR</div>
-      <div class="about-body">
-
-        <div class="bio-switch">
-          <label for="bio-en">English</label><label for="bio-es">Español</label>
-        </div>
-
-        <!-- ───────── EN ───────── -->
-        <div class="lang-en">
-          <h2>Hey, I'm Leopoldo! 👋</h2>
-          <p class="about-role">Engineer · Doctor of Engineering · CEO of Helgen Technologies</p>
-          <p>
-            I'm an engineer and I run Helgen Technologies — but more importantly, I've been
-            exactly where you are now, figuring out how to turn a passion for technology into a
-            real career.
-          </p>
-          <p>
-            My journey took me from Mexico to the UK, the US, Ireland, and Spain, working on
-            everything from autonomous cars at Jaguar Land Rover to flight systems at GE Aviation,
-            and a few years researching drone navigation — which is a fancy way of saying I spent
-            a while making robots fly smarter. 🚁
-          </p>
-          <p>
-            I built my career one skill, one project, and one challenge at a time — and that's
-            exactly what this platform is about. Whether you're just getting started or already
-            deep in the weeds, I'm here to share what I've learned so you can go further, faster.
-          </p>
-          <p>Let's build something great together. 🚀</p>
-        </div>
-
-        <!-- ───────── ES ───────── -->
-        <div class="lang-es">
-          <h2>¡Hola, soy Leopoldo! 👋</h2>
-          <p class="about-role">Ingeniero · Doctor en Ingeniería · Director de Helgen Technologies</p>
-          <p>
-            Soy ingeniero y dirijo Helgen Technologies — pero más importante que eso: estuve
-            exactamente donde estás tú ahora, tratando de convertir el gusto por la tecnología en
-            una carrera de verdad.
-          </p>
-          <p>
-            El camino me llevó de México al Reino Unido, Estados Unidos, Irlanda y España,
-            trabajando en cosas que van de los autos autónomos en Jaguar Land Rover a los sistemas
-            de vuelo en GE Aviation, y unos años investigando navegación de drones — que es una
-            forma elegante de decir que me la pasé haciendo que los robots volaran mejor. 🚁
-          </p>
-          <p>
-            Construí mi carrera una habilidad, un proyecto y un problema a la vez — y de eso se
-            trata este sitio. Si vas empezando o ya andas metido hasta el cuello, aquí comparto lo
-            que he aprendido para que llegues más lejos, más rápido.
-          </p>
-          <p>Hagamos algo que valga la pena. 🚀</p>
-        </div>
-
-        <div class="about-links">
-          <a href="https://helgen.tech" target="_blank" rel="noopener">helgen.tech ↗</a>
-          <a href="mailto:leo@helgen.tech">leo@helgen.tech</a>
-          <a href="https://github.com/lrodriguez15" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════ TEC DE MONTERREY ═══════════════ -->
-    <p class="section-label">Tec de Monterrey</p>
-    <div class="card-grid">
-
-      <div class="card">
-        <span class="card-num">Tec de Monterrey · C++14</span>
-        <span class="card-title">Object-Oriented Programming with C++</span>
-        <span class="card-desc">From class relationships to a full capstone — 10 lectures on modern C++14, taught code-first: write it, break it, fix it.</span>
-        <div class="chips">
-          <span class="chip chip-blue">C++14</span>
-          <span class="chip chip-green">OOP</span>
-          <span class="chip chip-orange">10 lectures</span>
-        </div>
-        <a class="card-link" href="oop-cpp.html">View course →</a>
-      </div>
-
-      <div class="card">
-        <span class="card-num">Tec de Monterrey · TC1037</span>
-        <span class="card-title">Algorithmic Thinking</span>
-        <span class="card-desc">A first course in structured programming with Python — algorithms on paper before code on screen, finishing with a real dataset and a conclusion you can defend.</span>
-        <div class="chips">
-          <span class="chip chip-blue">Python 3</span>
-          <span class="chip chip-green">algorithms</span>
-          <span class="chip chip-orange">Aug–Dec 2026</span>
-        </div>
-        <a class="card-link" href="algorithmic-thinking.html">View course →</a>
-      </div>
-
-      <div class="card">
-        <span class="card-num">Tec de Monterrey · Semana Tec</span>
-        <span class="card-title">AI for Scientific Writing · IA para textos científicos</span>
-        <span class="card-desc">Using generative AI and agents responsibly to plan, research, draft and verify a real short paper — without outsourcing the thinking.</span>
-        <div class="chips">
-          <span class="chip chip-blue">AI</span>
-          <span class="chip chip-green">writing</span>
-          <span class="chip chip-orange">26–30 Oct 2026</span>
-        </div>
-        <a class="card-link" href="ai-scientific-writing.html">View course →</a>
-        <a class="card-link" href="ai-scientific-writing-es.html">Ver curso en español →</a>
-      </div>
-
+    <!-- ══════════════════════ THE DEMO ══════════════════════ -->
+    <div class="section-head">
+      <h2><span class="lang-en">Tune it until it breaks</span><span class="lang-es">Desafínalo hasta que se rompa</span></h2>
+      <p class="section-note">
+        <span class="lang-en">A closed loop holding a position. Push the gains up and it gets there faster; push them too far, or add the transport delay every real field system has, and it never settles at all. This is the whole job, in one picture.</span>
+        <span class="lang-es">Un lazo cerrado sosteniendo una posición. Sube las ganancias y llega más rápido; súbelas de más, o agrega el retardo de transporte que todo sistema real en campo tiene, y ya nunca se estabiliza. Este es el trabajo entero, en una sola imagen.</span>
+      </p>
     </div>
 
-    <!-- ═══════════════ IDEA ═══════════════ -->
-    <p class="section-label">IDEA · Instituto Digital de Estudios Avanzados</p>
-    <div class="card-grid">
-
-      <div class="card">
-        <span class="card-num">ESFE Querétaro · IEEF · Formación Continua 2026</span>
-        <span class="card-title">Word Profesional sin Complicaciones · Nivel Intermedio</span>
-        <span class="card-desc">Automatizar lo que hoy se hace a mano: un documento institucional se construye en vivo, de la hoja en blanco a la entrega — plantilla, estilos, secciones, tablas desde Excel, índices automáticos, revisión entre varias personas y limpieza final.</span>
-        <div class="chips">
-          <span class="chip chip-blue">documentos extensos</span>
-          <span class="chip chip-green">colaboración</span>
-          <span class="chip chip-orange">6 h · 3 sesiones</span>
-        </div>
-        <a class="card-link" href="word-institucional.html">Ver curso y materiales →</a>
+    <div class="demo-panel">
+      <div class="demo-head">
+        <span class="demo-title">PID · <span class="lang-en">step response</span><span class="lang-es">respuesta al escalón</span></span>
+        <span class="demo-state" id="pidState"></span>
       </div>
-
+      <div class="demo-canvas-wrap">
+        <canvas id="pidCanvas" width="1200" height="420" role="img"
+                aria-label="Step response of a PID-controlled second-order plant"></canvas>
+      </div>
+      <div class="demo-controls">
+        <div class="demo-ctl">
+          <label for="kp"><span>Kp</span><b id="kpV">6.0</b></label>
+          <input type="range" id="kp" min="0" max="40" step="0.5" value="6" />
+        </div>
+        <div class="demo-ctl">
+          <label for="ki"><span>Ki</span><b id="kiV">2.0</b></label>
+          <input type="range" id="ki" min="0" max="20" step="0.25" value="2" />
+        </div>
+        <div class="demo-ctl">
+          <label for="kd"><span>Kd</span><b id="kdV">1.5</b></label>
+          <input type="range" id="kd" min="0" max="10" step="0.1" value="1.5" />
+        </div>
+        <div class="demo-ctl">
+          <label for="td"><span><span class="lang-en">Delay</span><span class="lang-es">Retardo</span></span><b id="tdV">0 ms</b></label>
+          <input type="range" id="td" min="0" max="300" step="5" value="0" />
+        </div>
+      </div>
+      <div class="demo-actions">
+        <button type="button" class="demo-btn is-primary" id="btnTuned"><span class="lang-en">Well tuned</span><span class="lang-es">Bien afinado</span></button>
+        <button type="button" class="demo-btn" id="btnRing"><span class="lang-en">Make it ring</span><span class="lang-es">Hazlo oscilar</span></button>
+        <button type="button" class="demo-btn" id="btnDelay"><span class="lang-en">Add field delay</span><span class="lang-es">Agrega retardo de campo</span></button>
+        <button type="button" class="demo-btn" id="btnSluggish"><span class="lang-en">Too timid</span><span class="lang-es">Demasiado tímido</span></button>
+      </div>
+      <p class="demo-caption" style="padding:0 1.4rem 1.4rem;">
+        <span class="lang-en">The dashed line is where you asked it to go. <b>Overshoot</b> is how far past it went, <b>settling time</b> is how long until it stayed within 2%. Delay is the one that surprises people: the gains that were perfect at zero stop settling at all by 300&nbsp;ms.</span>
+        <span class="lang-es">La línea punteada es a dónde le pediste llegar. El <b>sobreimpulso</b> es cuánto se pasó, y el <b>tiempo de asentamiento</b> cuánto tardó en quedarse dentro del 2%. El retardo es el que sorprende: las ganancias perfectas en cero dejan de asentarse por completo a los 300&nbsp;ms.</span>
+      </p>
     </div>
 
-    <!-- ═══════════════ INDEPENDENT ═══════════════ -->
-    <p class="section-label">Independent</p>
-    <div class="card-grid">
-
-      <div class="card card-soon">
-        <span class="card-num">Independent</span>
-        <span class="card-title">Workshops &amp; short courses</span>
-        <span class="card-desc">Guest lectures and independent short courses on engineering, software, and building a career in tech.</span>
-        <div class="chips">
-          <span class="chip chip-orange">workshops</span>
-        </div>
-        <span class="card-soon-label">Coming soon</span>
-      </div>
-
+    <!-- ══════════════════════ SECTIONS ══════════════════════ -->
+    <div class="section-head">
+      <h2><span class="lang-en">Elsewhere on this site</span><span class="lang-es">En el resto del sitio</span></h2>
     </div>
+
+    <div class="home-grid">
+      <a class="home-card" href="teaching/index.html">
+        <span class="hc-idx">01</span>
+        <span class="hc-title"><span class="lang-en">Teaching</span><span class="lang-es">Docencia</span></span>
+        <span class="hc-desc"><span class="lang-en">Lecture notes, worked code, exams and rubrics from the courses I teach at Tec de Monterrey and IDEA. All of it open.</span><span class="lang-es">Apuntes, código resuelto, exámenes y rúbricas de los cursos que imparto en el Tec de Monterrey y en IDEA. Todo abierto.</span></span>
+        <span class="hc-go"><span class="lang-en">Browse courses</span><span class="lang-es">Ver los cursos</span> →</span>
+      </a>
+      <a class="home-card" href="publications.html">
+        <span class="hc-idx">02</span>
+        <span class="hc-title"><span class="lang-en">Publications</span><span class="lang-es">Publicaciones</span></span>
+        <span class="hc-desc"><span class="lang-en">Doctoral and post-doctoral research, including the Marie Curie fellowship at the Universidad de Sevilla.</span><span class="lang-es">Investigación doctoral y posdoctoral, incluida la beca Marie Curie en la Universidad de Sevilla.</span></span>
+        <span class="hc-go"><span class="lang-en">Read the papers</span><span class="lang-es">Leer los artículos</span> →</span>
+      </a>
+      <a class="home-card" href="about.html">
+        <span class="hc-idx">03</span>
+        <span class="hc-title"><span class="lang-en">About</span><span class="lang-es">Acerca de</span></span>
+        <span class="hc-desc"><span class="lang-en">Mexico to the UK, the US, Ireland and Spain — autonomous cars, flight systems, drone navigation, and back home to build a company.</span><span class="lang-es">De México al Reino Unido, Estados Unidos, Irlanda y España — autos autónomos, sistemas de vuelo, navegación de drones, y de vuelta a casa a construir una empresa.</span></span>
+        <span class="hc-go"><span class="lang-en">The longer story</span><span class="lang-es">La historia completa</span> →</span>
+      </a>
+    </div>
+
   </main>
 
   <footer>
-    Leopoldo Rodriguez · Tec de Monterrey · IDEA · Helgen Technologies
+    Leopoldo Rodríguez · Helgen Technologies · Tec de Monterrey · IDEA
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/pid-demo.js"></script>
 </body>
 </html>

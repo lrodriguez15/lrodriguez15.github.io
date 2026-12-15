@@ -1,22 +1,48 @@
-# lrodriguez15.github.io — OOP C++14 Lecture Website
+# lrodriguez15.github.io — teaching site
 
 ## Project Overview
 
-Static lecture website for the **Object-Oriented Programming with C++14** course at Tec de Monterrey.
+Static course website for the classes Leopoldo Rodriguez teaches at Tec de Monterrey and IDEA.
+One landing page (`index.html`), a hub page per course, and `lectures/` + `labs/` underneath.
 Hosted on GitHub Pages. No build step, no framework, no npm — plain HTML/CSS/JS.
 
 ## Structure
 
 ```
 lrodriguez15.github.io/
-├── index.html              # Course landing page (lecture card grid)
-├── css/style.css           # All styles (dark theme, CSS variables)
-├── js/main.js              # Minimal JS
-└── lectures/
-    ├── 01-class-relationships.html
-    ├── 02-inheritance.html
-    └── 03-polymorphism.html
+├── index.html              # Personal home page + the PID demo
+├── about.html              # Biography and career
+├── projects.html           # Helgen engineering work
+├── publications.html       # Research record
+├── writing.html            # Talks and essays (empty state for now)
+├── teaching/
+│   └── index.html          # The courses landing page
+├── <course>.html           # Course hubs: oop-cpp, algorithmic-thinking, …
+├── lectures/NN-slug.html   # Individual lectures
+├── labs/                   # Lab handouts
+├── files/                  # Downloadable course files
+├── css/style.css           # The whole stylesheet
+└── js/
+    ├── main.js             # Theme + language toggles, every page
+    └── pid-demo.js         # The home-page control-loop demo
 ```
+
+The course hubs and `lectures/` stay at the repo root on purpose: moving them under
+`teaching/` would break the relative links inside twenty-eight lecture pages for no gain.
+Only the courses *index* moved.
+
+### The nav
+
+Every page carries the same five-item section nav. It is plain markup, repeated per page —
+there is no include step. If you change it, change it everywhere; the pages were patched
+with a script once and can be again.
+
+### The home-page demo
+
+`js/pid-demo.js` simulates a PID-controlled second-order plant with transport delay and
+draws the step response to a canvas. No libraries. It reads its colours from the stylesheet
+at draw time and redraws on theme or language change, so it needs no theming of its own.
+Presets live in the `presets` object near the bottom of the file.
 
 ## Adding a New Lecture
 
@@ -53,20 +79,55 @@ Wrap every code block like this — no extra config needed:
 
 Prism autoloader handles the C++ grammar automatically.
 
-## CSS Variables (css/style.css)
+## Theme and CSS variables (css/style.css)
 
-| Variable        | Value     | Usage                        |
-|-----------------|-----------|------------------------------|
-| `--bg`          | `#0d1117` | Page background              |
-| `--surface`     | `#161b22` | Cards, code blocks           |
-| `--border`      | `#30363d` | Borders, dividers            |
-| `--accent`      | `#58a6ff` | Links, h3, highlights        |
-| `--accent-dim`  | `#1f6feb` | Buttons                      |
-| `--text`        | `#c9d1d9` | Body text                    |
-| `--muted`       | `#8b949e` | Secondary text, labels       |
-| `--font-sans`   | Inter     | Body font                    |
-| `--font-mono`   | JetBrains Mono | Code, nav brand, chips  |
-| `--max-w`       | `860px`   | Max content width            |
+The site is **light editorial by default, with a dark theme**. Every colour comes from a
+CSS variable, so nothing hard-codes a hex value outside the palette blocks at the top of
+`css/style.css`.
+
+- Light palette lives on `:root`.
+- Dark palette lives on `html[data-theme="dark"]`, and is repeated inside a
+  `@media (prefers-color-scheme: dark)` block for `html:not([data-theme="light"])`, so a
+  visitor who has not chosen a theme follows their operating system with no flash.
+- `js/main.js` writes the choice to `localStorage` under `lr-theme`.
+
+| Variable       | Light     | Dark      | Usage                         |
+|----------------|-----------|-----------|-------------------------------|
+| `--bg`         | `#faf8f4` | `#121110` | Page background               |
+| `--bg-alt`     | `#f2eee7` | `#191715` | About block, table heads      |
+| `--surface`    | `#ffffff` | `#1b1917` | Cards, step panels            |
+| `--border`     | `#e3ddd2` | `#322d28` | Borders, dividers             |
+| `--accent`     | `#c2410c` | `#fb923c` | Links, rules, eyebrows, chips |
+| `--text`       | `#1b1917` | `#e7e2da` | Body text                     |
+| `--heading`    | `#0f0e0d` | `#faf8f4` | Headings                      |
+| `--muted`      | `#6d665c` | `#9c938a` | Secondary text, labels        |
+| `--font-sans`  | Inter 400–800        || Body and headings             |
+| `--font-mono`  | JetBrains Mono       || Eyebrows, labels, code, CTAs  |
+| `--max-w`      | `880px`              || Max content width             |
+
+Inter and JetBrains Mono are pulled in by an `@import` at the top of `style.css`, so a page
+needs no font `<link>` of its own.
+
+## House style
+
+- **Eyebrow** above a title: `<p class="hero-eyebrow">` or `<span class="card-num">` —
+  mono, uppercase, wide letter-spacing, accent colour.
+- `h1` and `h2` grow a short accent rule underneath automatically. Suppress it with
+  `class="no-rule"`.
+- **Call to action**: `<a class="card-link">` — mono, uppercase, accent, arrow at the end.
+- Card status flag: `<span class="card-status status-live|status-done|status-upcoming">`.
+
+## Bilingual content (EN / ES)
+
+Wrap each language in `.lang-en` / `.lang-es`. `js/main.js` sets `data-lang` on `<html>`,
+and the stylesheet hides the other language. The choice persists under `lr-lang` and
+defaults to the browser's language.
+
+```html
+<p><span class="lang-en">Exams and rubrics</span><span class="lang-es">Exámenes y rúbricas</span></p>
+```
+
+Pages with no `.lang-*` blocks are left alone.
 
 ## Chips / Tags
 

@@ -15,19 +15,47 @@
     .lang-switch a,.lang-switch span{padding:.25rem .8rem;text-decoration:none}
     .lang-switch .on{background:var(--accent,#1f6feb);color:#fff;font-weight:600}
   </style>
+  <script>
+    (function () {
+      var r = document.documentElement;
+      try {
+        var t = localStorage.getItem('lr-theme');
+        r.setAttribute('data-theme', t || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+        var l = localStorage.getItem('lr-lang');
+        if (l !== 'en' && l !== 'es') l = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+        r.setAttribute('data-lang', l); r.setAttribute('lang', l);
+      } catch (e) { r.setAttribute('data-lang', 'en'); }
+    })();
+  </script>
 </head>
 <body>
 
   <nav class="site-nav">
     <div class="nav-inner">
-      <a href="index.html" class="nav-brand">~/teaching</a>
-      <span class="nav-course">IA para textos científicos · Tec de Monterrey</span>
+      <a href="index.html" class="nav-brand">Leopoldo Rodríguez</a>
+      <div class="nav-links">
+        <a href="about.html">About</a>
+        <a href="teaching/index.html" class="is-current">Teaching</a>
+        <a href="publications.html">Publications</a>
+        <a href="writing.html">Writing</a>
+      </div>
+      <div class="nav-tools">
+        <div class="tgl-seg" role="group" aria-label="Language / Idioma">
+          <button type="button" data-lang-set="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-set="es" aria-pressed="false">ES</button>
+        </div>
+        <button type="button" class="tgl" data-theme-toggle aria-label="Switch theme">
+          <span data-theme-icon>☾</span><span data-theme-label>Dark</span>
+        </button>
+      </div>
     </div>
   </nav>
 
   <main>
     <nav class="breadcrumb">
       <a href="index.html">Inicio</a>
+      <span class="sep">/</span>
+      <a href="teaching/index.html">Teaching</a>
       <span class="sep">/</span>
       <span class="current">IA para textos científicos</span>
     </nav>

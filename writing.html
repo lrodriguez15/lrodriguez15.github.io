@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Writing &amp; talks &mdash; Leopoldo Rodr&iacute;guez</title>
+  <meta name="description" content="Talks, guest lectures and writing by Leopoldo Rodriguez." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    (function () {
+      var r = document.documentElement;
+      try {
+        var t = localStorage.getItem('lr-theme');
+        r.setAttribute('data-theme', t || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+        var l = localStorage.getItem('lr-lang');
+        if (l !== 'en' && l !== 'es') l = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+        r.setAttribute('data-lang', l); r.setAttribute('lang', l);
+      } catch (e) { r.setAttribute('data-lang', 'en'); }
+    })();
+  </script>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Leopoldo Rodr&iacute;guez</a>
+      <div class="nav-links">
+        <a href="about.html">About</a>
+        <a href="teaching/index.html">Teaching</a>
+        <a href="publications.html">Publications</a>
+        <a href="writing.html" class="is-current">Writing</a>
+      </div>
+      <div class="nav-tools">
+        <div class="tgl-seg" role="group" aria-label="Language / Idioma">
+          <button type="button" data-lang-set="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-set="es" aria-pressed="false">ES</button>
+        </div>
+        <button type="button" class="tgl" data-theme-toggle aria-label="Switch theme">
+          <span data-theme-icon>&#9790;</span><span data-theme-label>Dark</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <nav class="breadcrumb">
+      <a href="index.html"><span class="lang-en">Home</span><span class="lang-es">Inicio</span></a>
+      <span class="sep">/</span>
+      <span class="current"><span class="lang-en">Writing</span><span class="lang-es">Escritos</span></span>
+    </nav>
+
+    <header class="hero">
+      <p class="hero-eyebrow"><span class="lang-en">Writing &amp; talks</span><span class="lang-es">Escritos y charlas</span></p>
+      <h1><span class="lang-en">Said out loud,<br/>and written down</span><span class="lang-es">Dicho en voz alta,<br/>y escrito</span></h1>
+      <p class="hero-sub"><span class="lang-en">Guest lectures, panels and the occasional essay.</span><span class="lang-es">Conferencias invitadas, paneles y alg&uacute;n ensayo ocasional.</span></p>
+    </header>
+
+    <div class="section-head">
+      <h2><span class="lang-en">Talks and lectures</span><span class="lang-es">Charlas y conferencias</span></h2>
+      <p class="section-note"><span class="lang-en">Guest lectures, panels and invited talks. The course material itself lives under Teaching.</span><span class="lang-es">Conferencias invitadas, paneles y charlas. El material de los cursos vive en Docencia.</span></p>
+    </div>
+
+    <div class="empty-state">
+      <p class="es-label"><span class="lang-en">Nothing listed yet</span><span class="lang-es">A&uacute;n sin entradas</span></p>
+      <p><span class="lang-en">This page is ready and empty on purpose &mdash; better blank than padded with things that did not happen. Each talk needs a date, a venue and one line on what it was about.</span><span class="lang-es">Esta p&aacute;gina est&aacute; lista y vac&iacute;a a prop&oacute;sito &mdash; mejor en blanco que rellena con cosas que no ocurrieron. Cada charla necesita fecha, sede y una l&iacute;nea sobre de qu&eacute; trat&oacute;.</span></p>
+      <p><span class="lang-en">The markup for an entry is in the page source, commented out, ready to copy.</span><span class="lang-es">El c&oacute;digo de una entrada est&aacute; en el fuente de la p&aacute;gina, comentado, listo para copiar.</span></p>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         Copy this block for each talk, essay or appearance, newest first.
+
+    <div class="entry">
+      <span class="entry-meta">Nov 2026</span>
+      <div class="entry-body">
+        <h3><a href="https://example.com">Title of the talk</a></h3>
+        <span class="entry-where">Venue &middot; City</span>
+        <p>One or two sentences on what it covered and who it was for.</p>
+        <div class="entry-links"><a href="#">Slides &#8599;</a><a href="#">Video &#8599;</a></div>
+      </div>
+    </div>
+
+         ═══════════════════════════════════════════════════════════════════════ -->
+
+    <div class="section-head">
+      <h2><span class="lang-en">In the meantime</span><span class="lang-es">Mientras tanto</span></h2>
+    </div>
+    <div class="home-grid">
+      <a class="home-card" href="teaching/index.html">
+        <span class="hc-idx">&rarr;</span>
+        <span class="hc-title"><span class="lang-en">Course material</span><span class="lang-es">Material de los cursos</span></span>
+        <span class="hc-desc"><span class="lang-en">Lecture notes and worked code, open to anyone.</span><span class="lang-es">Apuntes y c&oacute;digo resuelto, abiertos para cualquiera.</span></span>
+      </a>
+      <a class="home-card" href="publications.html">
+        <span class="hc-idx">&rarr;</span>
+        <span class="hc-title"><span class="lang-en">Publications</span><span class="lang-es">Publicaciones</span></span>
+        <span class="hc-desc"><span class="lang-en">The research record, with links to the papers.</span><span class="lang-es">El registro de investigaci&oacute;n, con enlaces a los art&iacute;culos.</span></span>
+      </a>
+    </div>
+
+  </main>
+
+  <footer>
+    Leopoldo Rodr&iacute;guez &middot; Helgen Technologies &middot; Tec de Monterrey &middot; IDEA
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

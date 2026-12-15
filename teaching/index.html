@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teaching — Leopoldo Rodríguez</title>
+  <meta name="description" content="Lecture notes, code examples, exams and exercises from the courses Leopoldo Rodriguez teaches at Tec de Monterrey and IDEA." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../css/style.css" />
+  <!-- Apply the stored theme and language before first paint, so nothing flashes. -->
+  <script>
+    (function () {
+      var r = document.documentElement;
+      try {
+        var t = localStorage.getItem('lr-theme');
+        r.setAttribute('data-theme', t || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+        var l = localStorage.getItem('lr-lang');
+        if (l !== 'en' && l !== 'es') l = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+        r.setAttribute('data-lang', l);
+        r.setAttribute('lang', l);
+      } catch (e) { r.setAttribute('data-lang', 'en'); }
+    })();
+  </script>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-brand">Leopoldo Rodríguez</a>
+      <div class="nav-links">
+        <a href="../about.html">About</a>
+        <a href="../teaching/index.html" class="is-current">Teaching</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../writing.html">Writing</a>
+      </div>
+      <div class="nav-tools">
+        <div class="tgl-seg" role="group" aria-label="Language / Idioma">
+          <button type="button" data-lang-set="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-set="es" aria-pressed="false">ES</button>
+        </div>
+        <button type="button" class="tgl" data-theme-toggle aria-label="Switch theme">
+          <span data-theme-icon>☾</span><span data-theme-label>Dark</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <nav class="breadcrumb">
+      <a href="../index.html"><span class="lang-en">Home</span><span class="lang-es">Inicio</span></a>
+      <span class="sep">/</span>
+      <span class="current"><span class="lang-en">Teaching</span><span class="lang-es">Docencia</span></span>
+    </nav>
+
+    <!-- ══════════════════════════ HERO ══════════════════════════ -->
+    <header class="hero">
+      <p class="hero-eyebrow">Tec de Monterrey · IDEA · Independent</p>
+      <h1><span class="lang-en">Courses</span><span class="lang-es">Cursos</span></h1>
+      <p class="hero-sub">
+        <span class="lang-en">Lecture notes, worked code, exams and exercises from the classes I teach. Everything is open — pick a course and start reading.</span>
+        <span class="lang-es">Apuntes, código resuelto, exámenes y ejercicios de las clases que imparto. Todo es abierto — elige un curso y empieza a leer.</span>
+      </p>
+    </header>
+
+    <!-- ══════════════════════════ ABOUT ══════════════════════════ -->
+    <section class="about">
+      <div class="about-avatar">LR</div>
+      <div class="about-body">
+        <h2 class="no-rule"><span class="lang-en">Hey, I'm Leopoldo!</span><span class="lang-es">&iexcl;Hola, soy Leopoldo!</span> &#128075;</h2>
+        <p class="about-role"><span class="lang-en">Engineer &middot; Doctor of Engineering &middot; CEO of Helgen Technologies</span><span class="lang-es">Ingeniero &middot; Doctor en Ingenier&iacute;a &middot; Director de Helgen Technologies</span></p>
+        <p>
+          <span class="lang-en">I teach the way I wish I had been taught: write it, break it, fix it. Everything I use in class is on this page &mdash; notes, code, exams, and the rubrics they are marked against.</span>
+          <span class="lang-es">Ense&ntilde;o como me hubiera gustado que me ense&ntilde;aran: escr&iacute;belo, r&oacute;mpelo, arr&eacute;glalo. Todo lo que uso en clase est&aacute; en esta p&aacute;gina &mdash; apuntes, c&oacute;digo, ex&aacute;menes y las r&uacute;bricas con que se califican.</span>
+        </p>
+        <div class="about-links">
+          <a href="../about.html"><span class="lang-en">More about me</span><span class="lang-es">M&aacute;s sobre m&iacute;</span> &rarr;</a>
+          <a href="mailto:leo@helgen.tech">leo@helgen.tech</a>
+          <a href="https://github.com/lrodriguez15" target="_blank" rel="noopener">GitHub &#8599;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════ UNIVERSITY COURSES ══════════════════════════ -->
+    <div class="section-head">
+      <h2><span class="lang-en">University courses</span><span class="lang-es">Cursos universitarios</span></h2>
+      <p class="section-note">
+        <span class="lang-en">Full semester courses at Tec de Monterrey. Taught code-first: write it, break it, fix it.</span>
+        <span class="lang-es">Cursos semestrales en el Tec de Monterrey. Se enseñan con código por delante: escríbelo, rómpelo, arréglalo.</span>
+      </p>
+    </div>
+
+    <div class="card-grid one-up">
+
+      <article class="card">
+        <span class="card-flags">
+          <span class="card-status status-open"><span class="lang-en">Materials open</span><span class="lang-es">Material abierto</span></span>
+          <span class="card-status status-term"><span class="lang-en">Aug–Dec 2026</span><span class="lang-es">Ago–Dic 2026</span></span>
+        </span>
+        <span class="card-num">Tec de Monterrey · TC1037</span>
+        <span class="card-title">Algorithmic Thinking</span>
+        <span class="card-prog"><span class="lang-en">Structured programming · Python 3</span><span class="lang-es">Programación estructurada · Python 3</span></span>
+        <p class="card-desc">
+          <span class="lang-en">A first course in structured programming — algorithms on paper before code on screen, finishing with a real dataset and a conclusion you can defend.</span>
+          <span class="lang-es">Un primer curso de programación estructurada — algoritmos en papel antes que código en pantalla, y al final un conjunto de datos real con una conclusión que puedas defender.</span>
+        </p>
+        <ul class="card-points">
+          <li><span class="lang-en">Eight lectures: from algorithms and program components to conditionals, functions and loops</span><span class="lang-es">Ocho sesiones: de algoritmos y componentes de un programa a condicionales, funciones y ciclos</span></li>
+          <li><span class="lang-en">Labs, stretch problems and a full <em>situación problema</em> with a public rubric</span><span class="lang-es">Laboratorios, problemas de reto y una <em>situación problema</em> completa con rúbrica pública</span></li>
+          <li><span class="lang-en">Exams and worked solutions published after each sitting</span><span class="lang-es">Exámenes y soluciones resueltas publicadas después de cada aplicación</span></li>
+        </ul>
+        <div class="card-links">
+          <a class="card-link" href="../algorithmic-thinking.html"><span class="lang-en">Course &amp; lectures</span><span class="lang-es">Curso y sesiones</span> →</a>
+          <a class="card-link" href="../exams.html"><span class="lang-en">Exams &amp; rubrics</span><span class="lang-es">Exámenes y rúbricas</span> →</a>
+          <a class="card-link" href="../situacion-problema.html"><span class="lang-en">Situación problema</span><span class="lang-es">Situación problema</span> →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="card-flags">
+          <span class="card-status status-open"><span class="lang-en">Materials open</span><span class="lang-es">Material abierto</span></span>
+          <span class="card-status status-term"><span class="lang-en">Spring 2026</span><span class="lang-es">Primavera 2026</span></span>
+        </span>
+        <span class="card-num">Tec de Monterrey · C++14</span>
+        <span class="card-title">Object-Oriented Programming with C++</span>
+        <span class="card-prog"><span class="lang-en">Modern C++ · 10 lectures</span><span class="lang-es">C++ moderno · 10 sesiones</span></span>
+        <p class="card-desc">
+          <span class="lang-en">From class relationships to a full capstone — the object model of modern C++, built one failure at a time.</span>
+          <span class="lang-es">De las relaciones entre clases hasta un proyecto final — el modelo de objetos de C++ moderno, construido un error a la vez.</span>
+        </p>
+        <ul class="card-points">
+          <li><span class="lang-en">Inheritance, polymorphism and operator overloading</span><span class="lang-es">Herencia, polimorfismo y sobrecarga de operadores</span></li>
+          <li><span class="lang-en">Resource management: rule of three, rule of five and zero, smart pointers</span><span class="lang-es">Manejo de recursos: regla de tres, regla de cinco y cero, apuntadores inteligentes</span></li>
+          <li><span class="lang-en">STL containers, exception handling, and a capstone that uses all of it</span><span class="lang-es">Contenedores de la STL, manejo de excepciones y un proyecto final que usa todo</span></li>
+        </ul>
+        <a class="card-link" href="../oop-cpp.html"><span class="lang-en">Course &amp; lectures</span><span class="lang-es">Curso y sesiones</span> →</a>
+      </article>
+
+    </div>
+
+    <!-- ══════════════════════════ SHORT COURSES ══════════════════════════ -->
+    <div class="section-head">
+      <h2><span class="lang-en">Short courses &amp; workshops</span><span class="lang-es">Cursos cortos y talleres</span></h2>
+      <p class="section-note">
+        <span class="lang-en">Intensive formats — a week, or a handful of sessions — built around one thing done properly end to end.</span>
+        <span class="lang-es">Formatos intensivos — una semana o unas cuantas sesiones — construidos alrededor de una sola cosa hecha bien de principio a fin.</span>
+      </p>
+    </div>
+
+    <div class="card-grid one-up">
+
+      <article class="card">
+        <span class="card-flags">
+          <span class="card-status status-open"><span class="lang-en">Materials open</span><span class="lang-es">Material abierto</span></span>
+          <span class="card-status status-term">26–30 Oct 2026</span>
+        </span>
+        <span class="card-num">Tec de Monterrey · Semana Tec</span>
+        <span class="card-title">AI for Scientific Writing</span>
+        <span class="card-prog"><span class="lang-en">Generative AI · four sessions · EN / ES</span><span class="lang-es">IA generativa · cuatro sesiones · EN / ES</span></span>
+        <p class="card-desc">
+          <span class="lang-en">Using generative AI and agents responsibly to plan, research, draft and verify a real short paper — without outsourcing the thinking.</span>
+          <span class="lang-es">Usar IA generativa y agentes de forma responsable para planear, investigar, redactar y verificar un artículo corto real — sin subcontratar el pensamiento.</span>
+        </p>
+        <ul class="card-points">
+          <li><span class="lang-en">Generative AI and agents: what they actually do, and where they fail</span><span class="lang-es">IA generativa y agentes: qué hacen en realidad y dónde fallan</span></li>
+          <li><span class="lang-en">Technical writing and finding sources you can stand behind</span><span class="lang-es">Redacción técnica y búsqueda de fuentes que puedas defender</span></li>
+          <li><span class="lang-en">Ethics and responsibility; reference managers, APA 7 / IEEE, and a LaTeX template</span><span class="lang-es">Ética y responsabilidad; gestores de referencias, APA 7 / IEEE y una plantilla de LaTeX</span></li>
+        </ul>
+        <div class="card-links">
+          <a class="card-link" href="../ai-scientific-writing.html">English →</a>
+          <a class="card-link" href="../ai-scientific-writing-es.html">Español →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="card-flags">
+          <span class="card-status status-open"><span class="lang-en">Materials open</span><span class="lang-es">Material abierto</span></span>
+          <span class="card-status status-term"><span class="lang-en">6 h · 3 sessions</span><span class="lang-es">6 h · 3 sesiones</span></span>
+        </span>
+        <span class="card-num">ESFE Querétaro · IEEF · IDEA</span>
+        <span class="card-title">Word Profesional sin Complicaciones</span>
+        <span class="card-prog"><span class="lang-en">Intermediate level · taught in Spanish</span><span class="lang-es">Nivel intermedio · impartido en español</span></span>
+        <p class="card-desc">
+          <span class="lang-en">Automating what is still done by hand: an institutional document built live, from blank page to delivery.</span>
+          <span class="lang-es">Automatizar lo que hoy se hace a mano: un documento institucional construido en vivo, de la hoja en blanco a la entrega.</span>
+        </p>
+        <ul class="card-points">
+          <li><span class="lang-en">Template, styles and section breaks that survive a long document</span><span class="lang-es">Plantilla, estilos y saltos de sección que sobreviven un documento extenso</span></li>
+          <li><span class="lang-en">Tables from Excel, automatic tables of contents and cross-references</span><span class="lang-es">Tablas desde Excel, índices automáticos y referencias cruzadas</span></li>
+          <li><span class="lang-en">Review between several people, and the final clean-up before it goes out</span><span class="lang-es">Revisión entre varias personas y la limpieza final antes de entregar</span></li>
+        </ul>
+        <a class="card-link" href="../word-institucional.html"><span class="lang-en">Course &amp; materials</span><span class="lang-es">Curso y materiales</span> →</a>
+      </article>
+
+      <article class="card card-soon">
+        <span class="card-num"><span class="lang-en">Independent</span><span class="lang-es">Independiente</span></span>
+        <span class="card-title"><span class="lang-en">Workshops &amp; short courses</span><span class="lang-es">Talleres y cursos cortos</span></span>
+        <p class="card-desc">
+          <span class="lang-en">Guest lectures and independent short courses on engineering, software, and building a career in tech.</span>
+          <span class="lang-es">Conferencias invitadas y cursos cortos independientes sobre ingeniería, software y cómo construir una carrera en tecnología.</span>
+        </p>
+        <span class="card-soon-label"><span class="lang-en">Coming soon</span><span class="lang-es">Próximamente</span></span>
+      </article>
+
+    </div>
+
+    <!-- ══════════════════════════ GO STRAIGHT TO THE MATERIAL ══════════════════════════ -->
+    <div class="section-head">
+      <h2><span class="lang-en">Go straight to the material</span><span class="lang-es">Ir directo al material</span></h2>
+      <p class="section-note">
+        <span class="lang-en">The pages students open most often, without going through a course page first.</span>
+        <span class="lang-es">Las páginas que más se abren, sin pasar antes por la página del curso.</span>
+      </p>
+    </div>
+
+    <div class="rows">
+
+      <a class="row" href="../algorithmic-thinking.html">
+        <span class="row-code">TC1037</span>
+        <span class="row-body">
+          <span class="row-title"><span class="lang-en">Lectures 01–08</span><span class="lang-es">Sesiones 01–08</span></span>
+          <span class="row-desc"><span class="lang-en">Algorithms, program components, conditionals, functions, while and for loops</span><span class="lang-es">Algoritmos, componentes de un programa, condicionales, funciones, ciclos while y for</span></span>
+        </span>
+        <span class="row-go">→</span>
+      </a>
+
+      <a class="row" href="../exams.html">
+        <span class="row-code">TC1037</span>
+        <span class="row-body">
+          <span class="row-title"><span class="lang-en">Exams &amp; rubrics</span><span class="lang-es">Exámenes y rúbricas</span></span>
+          <span class="row-desc"><span class="lang-en">Past papers, the marking scheme, and worked solutions</span><span class="lang-es">Exámenes anteriores, el esquema de evaluación y las soluciones resueltas</span></span>
+        </span>
+        <span class="row-go">→</span>
+      </a>
+
+      <a class="row" href="../situacion-problema.html">
+        <span class="row-code">TC1037</span>
+        <span class="row-body">
+          <span class="row-title">Situación problema</span>
+          <span class="row-desc"><span class="lang-en">The project brief, deliverables and the published rubric</span><span class="lang-es">El planteamiento del proyecto, las entregas y la rúbrica publicada</span></span>
+        </span>
+        <span class="row-go">→</span>
+      </a>
+
+      <a class="row" href="../stretch.html">
+        <span class="row-code">TC1037</span>
+        <span class="row-body">
+          <span class="row-title"><span class="lang-en">Stretch problems</span><span class="lang-es">Problemas de reto</span></span>
+          <span class="row-desc"><span class="lang-en">Harder exercises for when the labs stop being difficult</span><span class="lang-es">Ejercicios más difíciles para cuando los laboratorios dejen de serlo</span></span>
+        </span>
+        <span class="row-go">→</span>
+      </a>
+
+      <a class="row" href="../oop-cpp.html">
+        <span class="row-code">C++14</span>
+        <span class="row-body">
+          <span class="row-title"><span class="lang-en">Lectures 01–10</span><span class="lang-es">Sesiones 01–10</span></span>
+          <span class="row-desc"><span class="lang-en">Class relationships through to the capstone, with runnable code on every page</span><span class="lang-es">De las relaciones entre clases al proyecto final, con código ejecutable en cada página</span></span>
+        </span>
+        <span class="row-go">→</span>
+      </a>
+
+      <a class="row" href="../word-institucional.html">
+        <span class="row-code">ESFE</span>
+        <span class="row-body">
+          <span class="row-title"><span class="lang-en">Word course files</span><span class="lang-es">Archivos del curso de Word</span></span>
+          <span class="row-desc"><span class="lang-en">Template, sample documents and the step-by-step guides</span><span class="lang-es">Plantilla, documentos de muestra y las guías paso a paso</span></span>
+        </span>
+        <span class="row-go">→</span>
+      </a>
+
+    </div>
+
+  </main>
+
+  <footer>
+    Leopoldo Rodriguez · Tec de Monterrey · IDEA · Helgen Technologies
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

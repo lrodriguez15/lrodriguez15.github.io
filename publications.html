@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Publications &mdash; Leopoldo Rodr&iacute;guez</title>
+  <meta name="description" content="Research publications by Leopoldo Rodriguez Salazar: UAS trajectory generation, wind feature identification, and low-cost navigation and guidance systems." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    (function () {
+      var r = document.documentElement;
+      try {
+        var t = localStorage.getItem('lr-theme');
+        r.setAttribute('data-theme', t || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+        var l = localStorage.getItem('lr-lang');
+        if (l !== 'en' && l !== 'es') l = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+        r.setAttribute('data-lang', l); r.setAttribute('lang', l);
+      } catch (e) { r.setAttribute('data-lang', 'en'); }
+    })();
+  </script>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Leopoldo Rodr&iacute;guez</a>
+      <div class="nav-links">
+        <a href="about.html">About</a>
+        <a href="teaching/index.html">Teaching</a>
+        <a href="publications.html" class="is-current">Publications</a>
+        <a href="writing.html">Writing</a>
+      </div>
+      <div class="nav-tools">
+        <div class="tgl-seg" role="group" aria-label="Language / Idioma">
+          <button type="button" data-lang-set="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-set="es" aria-pressed="false">ES</button>
+        </div>
+        <button type="button" class="tgl" data-theme-toggle aria-label="Switch theme">
+          <span data-theme-icon>&#9790;</span><span data-theme-label>Dark</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <nav class="breadcrumb">
+      <a href="index.html"><span class="lang-en">Home</span><span class="lang-es">Inicio</span></a>
+      <span class="sep">/</span>
+      <span class="current"><span class="lang-en">Publications</span><span class="lang-es">Publicaciones</span></span>
+    </nav>
+
+    <header class="hero">
+      <p class="hero-eyebrow"><span class="lang-en">Publications</span><span class="lang-es">Publicaciones</span></p>
+      <h1><span class="lang-en">Aircraft that had to<br/>find their own way home</span><span class="lang-es">Aeronaves que ten&iacute;an que<br/>encontrar solas el camino</span></h1>
+      <p class="hero-sub"><span class="lang-en">Doctoral and post-doctoral research on planning, navigation and guidance for small unmanned aircraft.</span><span class="lang-es">Investigaci&oacute;n doctoral y posdoctoral sobre planificaci&oacute;n, navegaci&oacute;n y gu&iacute;a para aeronaves no tripuladas peque&ntilde;as.</span></p>
+    </header>
+
+    <div class="section-head">
+      <h2><span class="lang-en">Selected work</span><span class="lang-es">Trabajo seleccionado</span></h2>
+      <p class="section-note"><span class="lang-en">Research from the doctorate and the years around it. A fuller list, with PDFs, lives on the profiles linked at the bottom.</span><span class="lang-es">Investigaci&oacute;n del doctorado y los a&ntilde;os alrededor. Una lista m&aacute;s completa, con PDFs, est&aacute; en los perfiles enlazados abajo.</span></p>
+    </div>
+
+    <div class="entry">
+      <span class="entry-meta">2018</span>
+      <div class="entry-body">
+        <h3>UAS planning and trajectory generation for safe and long-duration oceanic and coastal missions</h3>
+        <span class="entry-where">Doctoral thesis &middot; Universidad de Sevilla &middot; supervised by J. A. Cobano and A. Ollero</span>
+        <p><span class="lang-en">Designing a system to extend the flight endurance of small unmanned aircraft, in the context of maritime and coastal surveillance, as part of the European MarineUAS project.</span><span class="lang-es">Dise&ntilde;o de un sistema para extender la duraci&oacute;n de vuelo de aeronaves no tripuladas peque&ntilde;as, en el contexto de vigilancia mar&iacute;tima y costera, como parte del proyecto europeo MarineUAS.</span></p>
+        <div class="entry-links"><a href="https://dialnet.unirioja.es/servlet/tesis?codigo=150566" target="_blank" rel="noopener">Dialnet &#8599;</a></div>
+      </div>
+    </div>
+    <div class="entry">
+      <span class="entry-meta">2017</span>
+      <div class="entry-body">
+        <h3>Small UAS-Based Wind Feature Identification System, Part 1: Integration and Validation</h3>
+        <span class="entry-where">L. Rodriguez Salazar, J. A. Cobano, A. Ollero &middot; <i>Sensors</i> (MDPI)</span>
+        <p><span class="lang-en">Identifying wind features such as gusts and wind shear, which matter for energy-efficient navigation of small unmanned aircraft.</span><span class="lang-es">Identificaci&oacute;n de fen&oacute;menos de viento como r&aacute;fagas y cortante, que importan para la navegaci&oacute;n energ&eacute;ticamente eficiente de aeronaves no tripuladas peque&ntilde;as.</span></p>
+        <div class="entry-links"><a href="https://www.mdpi.com/journal/sensors/special_issues/UAV_remote_sensing" target="_blank" rel="noopener">MDPI Sensors &#8599;</a></div>
+      </div>
+    </div>
+    <div class="entry">
+      <span class="entry-meta">2017</span>
+      <div class="entry-body">
+        <h3>Energy-efficient trajectory generation with spline curves considering environmental and dynamic constraints for small UAS</h3>
+        <span class="entry-where">L. Rodriguez, J. A. Cobano, A. Ollero &middot; IEEE/RSJ IROS 2017</span>
+        <p><span class="lang-en">Spline-based trajectory generation that accounts for wind and the aircraft&rsquo;s own dynamic limits.</span><span class="lang-es">Generaci&oacute;n de trayectorias con splines que considera el viento y los l&iacute;mites din&aacute;micos de la propia aeronave.</span></p>
+        <div class="entry-links"><a href="https://doi.org/10.1109/IROS.2017.8205987" target="_blank" rel="noopener">DOI 10.1109/IROS.2017.8205987 &#8599;</a></div>
+      </div>
+    </div>
+    <div class="entry">
+      <span class="entry-meta">2017</span>
+      <div class="entry-body">
+        <h3>Wind Efficient Path Planning and Reconfiguration of UAS in Future ATM</h3>
+        <span class="entry-where">L. Rodriguez Salazar, F. Balampanis, J. A. Cobano, I. Maza, A. Ollero &middot; conference paper</span>
+        <p><span class="lang-en">Path planning and in-flight reconfiguration for unmanned aircraft operating inside future air-traffic management.</span><span class="lang-es">Planificaci&oacute;n de rutas y reconfiguraci&oacute;n en vuelo para aeronaves no tripuladas dentro de la gesti&oacute;n de tr&aacute;fico a&eacute;reo del futuro.</span></p>
+      </div>
+    </div>
+    <div class="entry">
+      <span class="entry-meta">2013</span>
+      <div class="entry-body">
+        <h3>An innovative navigation and guidance system for small unmanned aircraft using low-cost sensors</h3>
+        <span class="entry-where">R. Sabatini, L. Rodriguez Salazar, A. Kaharkar, D. Zammit-Mangion</span>
+        <p><span class="lang-en">Navigation and guidance built from inexpensive sensors, and what it costs you in accuracy.</span><span class="lang-es">Navegaci&oacute;n y gu&iacute;a construidas con sensores econ&oacute;micos, y lo que cuesta en precisi&oacute;n.</span></p>
+      </div>
+    </div>
+    <div class="entry">
+      <span class="entry-meta">2013</span>
+      <div class="entry-body">
+        <h3>Low-cost sensors data fusion for small size unmanned aerial vehicles navigation and guidance</h3>
+        <span class="entry-where">R. Sabatini, S. Ramasamy, A. Gardi, L. Rodriguez-Salazar</span>
+        <p><span class="lang-en">Fusing low-cost sensor data for navigation and guidance on small airframes.</span><span class="lang-es">Fusi&oacute;n de datos de sensores de bajo costo para navegaci&oacute;n y gu&iacute;a en fuselajes peque&ntilde;os.</span></p>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2><span class="lang-en">Full record</span><span class="lang-es">Registro completo</span></h2>
+    </div>
+    <div class="about-links">
+      <a href="https://www.researchgate.net/profile/Leopoldo-Rodriguez-Salazar" target="_blank" rel="noopener">ResearchGate &#8599;</a>
+      <a href="https://us.academia.edu/LeopoldoRodr%C3%ADguezSalazar" target="_blank" rel="noopener">Academia.edu &#8599;</a>
+    </div>
+
+  </main>
+
+  <footer>
+    Leopoldo Rodr&iacute;guez &middot; Helgen Technologies &middot; Tec de Monterrey &middot; IDEA
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
