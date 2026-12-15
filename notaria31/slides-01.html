@@ -68,6 +68,42 @@ section.dark .card .k{color:var(--teal-br)}
   border-radius:99px;padding:8px 20px}
 section.dark .retrato .credenciales span{border-color:var(--teal-br);color:var(--teal-br)}
 
+
+/* ── Entradas animadas: cada diapositiva arma sus piezas al llegar ───────── */
+@keyframes sube{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes entra{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes crece{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:none}}
+#stage>section.on>*{animation:sube .52s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on>*:nth-child(1){animation-delay:.04s}
+#stage>section.on>*:nth-child(2){animation-delay:.13s}
+#stage>section.on>*:nth-child(3){animation-delay:.21s}
+#stage>section.on>*:nth-child(4){animation-delay:.29s}
+#stage>section.on>*:nth-child(5){animation-delay:.36s}
+#stage>section.on>*:nth-child(6){animation-delay:.43s}
+#stage>section.on>*:nth-child(n+7){animation-delay:.5s}
+#stage>section.on .rule{animation:crece .5s cubic-bezier(.2,.75,.3,1) both .22s;transform-origin:left}
+#stage>section.on .cards>*{animation:sube .5s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on .cards>*:nth-child(1){animation-delay:.34s}
+#stage>section.on .cards>*:nth-child(2){animation-delay:.45s}
+#stage>section.on .cards>*:nth-child(3){animation-delay:.56s}
+#stage>section.on .cards>*:nth-child(4){animation-delay:.67s}
+#stage>section.on table tr{animation:entra .42s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on table tr:nth-child(1){animation-delay:.3s}
+#stage>section.on table tr:nth-child(2){animation-delay:.39s}
+#stage>section.on table tr:nth-child(3){animation-delay:.48s}
+#stage>section.on table tr:nth-child(4){animation-delay:.57s}
+#stage>section.on table tr:nth-child(5){animation-delay:.66s}
+#stage>section.on table tr:nth-child(6){animation-delay:.75s}
+#stage>section.on table tr:nth-child(n+7){animation-delay:.82s}
+#stage>section.on ul>li{animation:entra .42s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on ul>li:nth-child(1){animation-delay:.32s}
+#stage>section.on ul>li:nth-child(2){animation-delay:.41s}
+#stage>section.on ul>li:nth-child(3){animation-delay:.5s}
+#stage>section.on ul>li:nth-child(4){animation-delay:.59s}
+#stage>section.on ul>li:nth-child(n+5){animation-delay:.67s}
+body.sin-anim #stage *{animation:none !important}
+@media (prefers-reduced-motion: reduce){#stage *{animation:none !important}}
+
 html,body{margin:0;padding:0;background:#0b1220;height:100%;overflow:hidden}
 #stage{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:top left}
 #stage>section{position:absolute;inset:0;display:none;width:1920px;height:1080px;overflow:hidden}
@@ -627,8 +663,8 @@ body.full #bar{opacity:0;transition:opacity .3s} body.full #bar:hover{opacity:1}
 <div id="bar">
  <button id="prev">←</button><span id="num"><b>01</b> / 41</span><button id="next">→</button>
  <span style="flex:1"></span>
- <button id="nbtn">Notas</button><button id="fbtn">Pantalla completa</button>
- <span style="opacity:.6">← → · F · N · Inicio</span>
+ <button id="rbtn">&#8635; Repetir</button><button id="abtn">Animaci&oacute;n</button><button id="nbtn">Notas</button><button id="fbtn">Pantalla completa</button>
+ <a href="sesion-01.pdf" download style="color:#8A94A6;text-decoration:none;border:1px solid #2E3A52;border-radius:99px;padding:7px 14px">PDF &#8595;</a>\n <span style="opacity:.6">← → · F · N · R</span>
 </div>
 <div id="notes"></div>
 <script>
@@ -640,7 +676,8 @@ function fit(){const s=Math.min(innerWidth/1920,(innerHeight-46)/1080);
  stage.style.left=((innerWidth-1920*s)/2)+'px';
  stage.style.top=Math.max(0,((innerHeight-46-1080*s)/2))+'px';}
 function go(n){i=Math.max(0,Math.min(S.length-1,n));
- S.forEach((s,k)=>s.classList.toggle('on',k===i));
+ S.forEach((s,k)=>s.classList.remove('on'));
+ void S[i].offsetWidth; S[i].classList.add('on');
  num.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b> / '+String(S.length).padStart(2,'0');
  notes.textContent=S[i].dataset.note||'(sin notas)';
  try{location.hash='slide='+(i+1);}catch(e){}}
@@ -649,6 +686,9 @@ document.getElementById('prev').onclick=()=>go(i-1);
 document.getElementById('next').onclick=()=>go(i+1);
 document.getElementById('nbtn').onclick=()=>notes.classList.toggle('on');
 document.getElementById('fbtn').onclick=full;
+document.getElementById('rbtn').onclick=()=>go(i);
+document.getElementById('abtn').onclick=e=>{document.body.classList.toggle('sin-anim');
+ e.target.style.color=document.body.classList.contains('sin-anim')?'#8A94A6':'#D97757';};
 function full(){if(document.fullscreenElement)document.exitFullscreen();
  else document.documentElement.requestFullscreen();}
 document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('full',!!document.fullscreenElement);setTimeout(fit,80);});
@@ -659,6 +699,7 @@ addEventListener('keydown',e=>{
  else if(e.key==='Home'){go(0);} else if(e.key==='End'){go(S.length-1);}
  else if(e.key==='f'||e.key==='F'){full();}
  else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on');}
+ else if(e.key==='r'||e.key==='R'){go(i);}
 });
 document.getElementById('stage').addEventListener('click',e=>{
  if(e.target.closest('a,button'))return; go(i+1);});
