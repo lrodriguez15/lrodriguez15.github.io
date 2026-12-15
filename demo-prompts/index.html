@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Demo en vivo — prompt malo vs prompt bueno · Notaría 31</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#151F35;--paper:#F7F5F0;--surface:#fff;--line:#DED8CA;--orange:#D97757;
+ --orange-dk:#B1552F;--teal:#0A7260;--teal-br:#0AC5A8;--body:#4A5568;--muted:#6B7280}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;
+ line-height:1.55;padding:28px 22px 60px}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-family:'League Spartan',sans-serif;font-weight:800;font-size:clamp(28px,4vw,44px);
+ letter-spacing:-.02em;line-height:1.05}
+.eyebrow{font-family:'League Spartan',sans-serif;font-size:13px;font-weight:600;letter-spacing:.2em;
+ text-transform:uppercase;color:var(--orange-dk);margin-bottom:10px}
+.rule{width:60px;height:5px;background:var(--orange);border-radius:3px;margin:18px 0 14px}
+.sub{color:var(--body);max-width:70ch;font-size:16px}
+
+.cases{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 22px}
+.case{font-family:'League Spartan',sans-serif;font-size:13px;font-weight:600;letter-spacing:.07em;
+ text-transform:uppercase;background:transparent;color:var(--muted);border:1.5px solid var(--line);
+ border-radius:99px;padding:9px 17px;cursor:pointer;transition:.15s}
+.case:hover{border-color:var(--orange);color:var(--orange-dk)}
+.case[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.btn{font-family:'League Spartan',sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;
+ text-transform:uppercase;border-radius:99px;padding:11px 22px;cursor:pointer;border:2px solid;transition:.15s}
+.btn-run{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn-run:hover{background:#0d1526}
+.btn-2{background:transparent;border-color:var(--teal);color:var(--teal)}
+.btn-2:hover{background:rgba(10,197,168,.1)}
+.btn-2[disabled]{opacity:.35;cursor:not-allowed}
+.btn-r{background:transparent;border-color:var(--line);color:var(--muted)}
+.hint{font-size:13px;color:var(--muted);margin-left:auto}
+
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:900px){.panes{grid-template-columns:1fr}}
+.pane{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+ display:flex;flex-direction:column;min-height:420px}
+.pane.mal{border-top:6px solid #B3261E}
+.pane.bien{border-top:6px solid var(--teal)}
+.pane h2{font-family:'League Spartan',sans-serif;font-size:14px;font-weight:700;letter-spacing:.16em;
+ text-transform:uppercase;padding:14px 18px;border-bottom:1px solid #EFEAE0}
+.pane.mal h2{color:#B3261E}.pane.bien h2{color:var(--teal)}
+.msg{padding:16px 18px;border-bottom:1px solid #F3EFE6}
+.who{font-family:'League Spartan',sans-serif;font-size:11px;font-weight:600;letter-spacing:.16em;
+ text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.bubble{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;background:var(--ink);
+ color:#E7E2DA;border-radius:8px;padding:14px 16px;white-space:pre-wrap}
+.bubble .k{color:var(--teal-br)}
+.out{font-size:14.5px;line-height:1.65;color:var(--ink);white-space:pre-wrap;min-height:40px}
+.out .bad{background:rgba(179,38,30,.13);border-bottom:2px solid #B3261E;padding:1px 3px}
+.out .flag{background:rgba(217,119,87,.18);border-radius:3px;padding:1px 5px;font-weight:600}
+.verdict{margin-top:auto;padding:14px 18px;font-size:13.5px;border-top:1px solid #EFEAE0;background:#FBFAF6}
+.verdict b{font-family:'League Spartan',sans-serif;letter-spacing:.04em}
+.pane.mal .verdict b{color:#B3261E}.pane.bien .verdict b{color:var(--teal)}
+.cursor{display:inline-block;width:8px;height:16px;background:var(--orange);vertical-align:-2px;
+ animation:bl .9s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body><div class="wrap">
+<p class="eyebrow">Demo en vivo · Notaría 31</p>
+<h1>El mismo encargo, pedido mal y pedido bien</h1>
+<div class="rule"></div>
+<p class="sub">Elige un caso, dale a <b>Correr los dos</b> y mira la diferencia. Lo subrayado en rojo es lo que la máquina <b>se inventó</b>; lo naranja es lo que te avisa que falta en vez de inventarlo.</p>
+
+<div class="cases" id="cases" role="group" aria-label="Casos"></div>
+<div class="bar">
+  <button class="btn btn-run" id="run">▶ Correr los dos</button>
+  <button class="btn btn-2" id="second" disabled>↻ Segunda vuelta</button>
+  <button class="btn btn-r" id="reset">Limpiar</button>
+  <span class="hint" id="hint">Teclas: <b>1–4</b> caso · <b>Enter</b> correr · <b>S</b> segunda vuelta</span>
+</div>
+
+<div class="panes">
+  <div class="pane mal"><h2>✕ Pedido mal</h2>
+    <div class="msg"><p class="who">Tú escribes</p><div class="bubble" id="pm"></div></div>
+    <div class="msg" style="flex:1"><p class="who">Te contesta</p><div class="out" id="om"></div></div>
+    <div class="verdict" id="vm"></div></div>
+  <div class="pane bien"><h2>✓ Pedido bien</h2>
+    <div class="msg"><p class="who">Tú escribes</p><div class="bubble" id="pb"></div></div>
+    <div class="msg" style="flex:1"><p class="who">Te contesta</p><div class="out" id="ob"></div></div>
+    <div class="verdict" id="vb"></div></div>
+</div>
+<p class="foot">Las respuestas están grabadas para que la demo salga igual las seis veces que la des. Los casos completos están en el <b>Recetario de prompts</b>. · Helgen Technologies</p>
+</div>
+<script>
+const CASOS=[
+{n:"Aviso de escritura lista",
+ pm:"Hazme un correo para un cliente sobre su escritura.",
+ om:"Estimado cliente:\n\nLe informamos que su escritura se encuentra lista para firma. Le recordamos presentarse con <b class='bad'>identificación oficial vigente, comprobante de domicilio reciente y el pago de derechos correspondiente</b>, a más tardar <b class='bad'>dentro de los próximos 5 días hábiles</b>.\n\nQuedamos a sus órdenes para cualquier duda.\n\nAtentamente,\nLa Notaría",
+ vm:"<b>Todo eso se lo inventó.</b> Nadie le dijo qué requisitos faltan ni qué plazo hay. Lo sacó de la nada, y suena correcto.",
+ pb:"<span class='k'>Papel:</span> asistente de una notaría en Querétaro.\n<span class='k'>Tarea:</span> correo avisando que una escritura está lista para firma.\n<span class='k'>Contexto:</span> cliente [NOMBRE]. Faltan: [REQUISITOS].\n  Cita: [FECHA] a las [HORA].\n<span class='k'>Formato:</span> asunto + máx. 120 palabras, formal y cercano.\n<span class='k'>Límite:</span> no inventes requisitos, fechas ni montos.\n  Lo que no esté arriba, escribe [FALTA].",
+ ob:"Asunto: Su escritura está lista para firma\n\nEstimado(a) [NOMBRE]:\n\nLe informamos que su escritura ya está lista para firma.\n\nPara concluir el trámite falta cubrir: [REQUISITOS].\n\nLe proponemos cita el [FECHA] a las [HORA] en la notaría. Si la fecha no le acomoda, responda este correo y la reprogramamos.\n\nCosto pendiente por cubrir: <span class='flag'>[FALTA]</span>\n\nQuedo atenta a su confirmación.",
+ vb:"<b>Cero inventos.</b> Lo que no le diste, lo marcó como [FALTA] en vez de rellenarlo. Y los corchetes lo vuelven plantilla.",
+ s2:"Muy largo. Bájalo a 80 palabras y quita el «quedo atenta».",
+ o2:"Asunto: Su escritura está lista para firma\n\nEstimado(a) [NOMBRE]:\n\nSu escritura está lista para firma. Falta cubrir: [REQUISITOS].\n\nLe proponemos cita el [FECHA] a las [HORA]. Si no le acomoda, respóndanos y la movemos.\n\nPendiente por cubrir: <span class='flag'>[FALTA]</span>",
+ v2:"<b>Tres vueltas y es plantilla.</b> No se reescribió el prompt: se corrigió en una línea."},
+
+{n:"Lista de requisitos",
+ pm:"Dame los requisitos para una compraventa.",
+ om:"Para una compraventa de inmueble se requiere:\n1. <b class='bad'>Identificación oficial de ambas partes</b>\n2. <b class='bad'>Escritura anterior del inmueble</b>\n3. <b class='bad'>Certificado de libertad de gravamen</b>\n4. <b class='bad'>Avalúo vigente</b>\n5. <b class='bad'>Constancia de no adeudo predial y de agua</b>\n6. <b class='bad'>CURP y RFC de los comparecientes</b>",
+ vm:"<b>Todo inventado.</b> Puede que varios coincidan con los tuyos. Ése es el peligro: no sabes cuál no.",
+ pb:"<span class='k'>Papel:</span> asistente de notaría escribiéndole a un cliente sin formación jurídica.\n<span class='k'>Tarea:</span> convierte la lista de abajo en un texto que el cliente entienda.\n<span class='k'>Contexto:</span> trámite [TRÁMITE].\n  Requisitos: [PEGA AQUÍ TU LISTA TAL CUAL].\n<span class='k'>Formato:</span> lista numerada, una línea por requisito, máx. 150 palabras.\n<span class='k'>Límite:</span> usa SÓLO los requisitos de arriba. No agregues ninguno,\n  aunque te parezca que falta.",
+ ob:"Para su trámite de [TRÁMITE] necesitamos lo siguiente:\n\n1. [Requisito 1, explicado en una línea]\n2. [Requisito 2, explicado en una línea]\n3. [Requisito 3, explicado en una línea]\n\nPuede entregarlos en la notaría o enviarlos escaneados a este correo.\n\n<span class='flag'>Nota: usé únicamente los requisitos que me diste. No agregué ninguno.</span>",
+ vb:"<b>La lista la pones tú.</b> Le quitaste la oportunidad de inventar. Es el truco de todo el recetario.",
+ s2:"Agrégale una línea al final diciendo a dónde los manda y en qué horario.",
+ o2:"Para su trámite de [TRÁMITE] necesitamos lo siguiente:\n\n1. [Requisito 1, explicado en una línea]\n2. [Requisito 2, explicado en una línea]\n3. [Requisito 3, explicado en una línea]\n\nPuede entregarlos en [DIRECCIÓN], de [HORARIO], o enviarlos escaneados a este correo.",
+ v2:"<b>Una línea.</b> No hubo que reescribir nada de lo anterior."},
+
+{n:"Cotización",
+ pm:"¿Cuánto cuesta una compraventa en una notaría de Querétaro?",
+ om:"El costo aproximado de una compraventa en Querétaro ronda entre <b class='bad'>el 4% y el 7% del valor de la operación</b>, incluyendo:\n· Honorarios notariales: <b class='bad'>aprox. 1.5%</b>\n· ISAI: <b class='bad'>2%</b>\n· Derechos de registro: <b class='bad'>0.5%</b>\n· Certificaciones y avalúo: <b class='bad'>$8,000 a $15,000</b>",
+ vm:"<b>Números inventados, con decimales.</b> Lo peor que puede pasarte: una cifra falsa que suena profesional y que un cliente va a citar.",
+ pb:"<span class='k'>Papel:</span> asistente de una notaría.\n<span class='k'>Tarea:</span> arma el desglose de costos para mandárselo al cliente.\n<span class='k'>Contexto:</span> trámite [TRÁMITE], valor de la operación [MONTO].\n  Conceptos y tarifas: [PEGA AQUÍ TU TABLA].\n<span class='k'>Formato:</span> tabla de concepto e importe, total al final,\n  y una nota de qué NO incluye.\n<span class='k'>Límite:</span> usa SÓLO las tarifas de arriba. No estimes nada.\n  Si falta un dato, escribe [FALTA].",
+ ob:"Desglose para [TRÁMITE] · valor de operación [MONTO]\n\n  Concepto                Importe\n  ─────────────────────────────────\n  [Concepto 1]            [Importe]\n  [Concepto 2]            [Importe]\n  [Concepto 3]            <span class='flag'>[FALTA]</span>\n  ─────────────────────────────────\n  Total                   <span class='flag'>[FALTA — falta un concepto]</span>\n\nNo incluye: [lo que indique su tabla].",
+ vb:"<b>Se negó a sumar.</b> Como le faltaba un dato no inventó el total: lo marcó. Eso es exactamente lo que quieres.",
+ s2:"Ponlo en formato de correo, con un saludo corto antes de la tabla.",
+ o2:"Estimado(a) [NOMBRE]:\n\nLe comparto el desglose estimado para su trámite de [TRÁMITE]:\n\n  Concepto                Importe\n  ─────────────────────────────────\n  [Concepto 1]            [Importe]\n  [Concepto 2]            [Importe]\n  [Concepto 3]            <span class='flag'>[FALTA]</span>\n\nEn cuanto tengamos el dato pendiente le confirmo el total.",
+ v2:"<b>Mismo contenido, otro envase.</b> Y siguió sin inventar el total."},
+
+{n:"Explicar un término",
+ pm:"¿Qué es el usufructo?",
+ om:"El usufructo es un derecho real que permite usar y disfrutar un bien ajeno. En México está regulado por <b class='bad'>el artículo 980 del Código Civil Federal</b> y puede constituirse por <b class='bad'>un plazo máximo de 30 años tratándose de personas morales</b>. Se extingue por <b class='bad'>muerte del usufructuario, vencimiento del plazo o renuncia expresa ante notario</b>.",
+ vm:"<b>Artículo y plazos inventados.</b> Puede que alguno sea correcto. No tienes forma de saber cuál sin ir a revisarlo.",
+ pb:"<span class='k'>Papel:</span> abogado notarial en México explicándole a alguien\n  sin formación jurídica.\n<span class='k'>Tarea:</span> explica qué es el usufructo y por qué le importa\n  a quien va a firmar.\n<span class='k'>Formato:</span> cinco líneas máximo, más un ejemplo cotidiano.\n<span class='k'>Límite:</span> nada de latinismos. No cites artículos ni plazos:\n  si hace falta un dato legal, escribe [VERIFICAR CON EL TITULAR].",
+ ob:"El usufructo es el derecho a usar una cosa y quedarse con lo que produce, aunque la propiedad sea de otra persona.\n\nQuien tiene el usufructo puede vivir en la casa o rentarla y cobrar la renta. Quien tiene la propiedad es dueño, pero mientras dure el usufructo no puede disponer libremente de ella.\n\nEjemplo: una madre hereda la casa a sus hijos pero se reserva el usufructo. Los hijos son los dueños; ella sigue viviendo ahí hasta su muerte.\n\nPlazos y requisitos legales aplicables: <span class='flag'>[VERIFICAR CON EL TITULAR]</span>",
+ vb:"<b>El límite hizo el trabajo.</b> Le prohibiste citar artículos y, en vez de inventar uno, te mandó a verificarlo.",
+ s2:"Hazlo todavía más sencillo, como para alguien de 60 años que no estudió derecho.",
+ o2:"El usufructo es el derecho a usar algo que es de otro, y quedarte con lo que ese algo produzca.\n\nSi usted tiene el usufructo de una casa, puede vivir en ella o rentarla y cobrar esa renta. El dueño sigue siendo otra persona, pero no puede venderla libremente mientras usted tenga ese derecho.\n\nEs lo que pasa cuando una señora deja la casa a sus hijos pero se queda viviendo ahí hasta que fallece.\n\nPlazos y requisitos legales: <span class='flag'>[VERIFICAR CON EL TITULAR]</span>",
+ v2:"<b>Bajó el registro sin perder el fondo.</b> Y mantuvo la marca de lo que hay que verificar."}];
+
+let cur=0,typing=[],did2=false;
+const $=id=>document.getElementById(id);
+function paint(){
+  $('cases').innerHTML=CASOS.map((c,i)=>
+    `<button class="case" aria-pressed="${i===cur}" data-i="${i}">${i+1} · ${c.n}</button>`).join('');
+  const c=CASOS[cur];
+  $('pm').textContent=c.pm; $('pb').innerHTML=c.pb;
+  $('om').innerHTML=''; $('ob').innerHTML=''; $('vm').innerHTML=''; $('vb').innerHTML='';
+  did2=false; $('second').disabled=true;
+}
+function stop(){typing.forEach(t=>clearTimeout(t));typing=[]}
+function type(el,html,verdictEl,verdictHtml,speed,done){
+  el.innerHTML='<span class="cursor"></span>';
+  const tmp=document.createElement('div'); tmp.innerHTML=html;
+  const full=html; let i=0;
+  (function step(){
+    i+=Math.max(2,Math.round(full.length/90));
+    let slice=full.slice(0,i);
+    const open=(slice.match(/<[^>]*$/)||[])[0];
+    if(open) slice=slice.slice(0,slice.length-open.length);
+    el.innerHTML=slice+'<span class="cursor"></span>';
+    if(i<full.length) typing.push(setTimeout(step,speed));
+    else{el.innerHTML=full; if(verdictEl)verdictEl.innerHTML=verdictHtml; if(done)done();}
+  })();
+}
+function run(){
+  stop(); const c=CASOS[cur];
+  $('om').innerHTML='';$('ob').innerHTML='';$('vm').innerHTML='';$('vb').innerHTML='';
+  did2=false;$('second').disabled=true;
+  type($('om'),c.om,$('vm'),c.vm,26);
+  typing.push(setTimeout(()=>type($('ob'),c.ob,$('vb'),c.vb,24,()=>{$('second').disabled=false}),420));
+}
+function second(){
+  if(did2)return; did2=true; stop(); const c=CASOS[cur];
+  $('pb').innerHTML+='\n\n<span class="k">Segunda vuelta »</span> '+c.s2;
+  type($('ob'),c.o2,$('vb'),c.v2,24);
+  $('second').disabled=true;
+}
+$('cases').addEventListener('click',e=>{const b=e.target.closest('.case');if(!b)return;
+  cur=+b.dataset.i; stop(); paint();});
+$('run').onclick=run; $('second').onclick=second;
+$('reset').onclick=()=>{stop();paint()};
+document.addEventListener('keydown',e=>{
+  if(e.key>='1'&&e.key<='4'){cur=+e.key-1;stop();paint();}
+  else if(e.key==='Enter'){e.preventDefault();run();}
+  else if(e.key==='s'||e.key==='S'){if(!$('second').disabled)second();}
+});
+paint();
+</script></body></html>
