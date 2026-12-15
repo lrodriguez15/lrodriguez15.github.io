@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workshop de IA — Notaría 31</title>
+  <meta name="description" content="Workshop de IA para la Notaría 31, impartido por Helgen Technologies: seis sesiones sobre herramientas de IA, glosario e ingeniería de prompt." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    (function () {
+      var r = document.documentElement;
+      try {
+        var t = localStorage.getItem('lr-theme');
+        r.setAttribute('data-theme', t || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+        var l = localStorage.getItem('lr-lang');
+        if (l !== 'en' && l !== 'es') l = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+        r.setAttribute('data-lang', l); r.setAttribute('lang', l);
+      } catch (e) { r.setAttribute('data-lang', 'en'); }
+    })();
+  </script>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Leopoldo Rodr&iacute;guez</a>
+      <div class="nav-links">
+        <a href="about.html">About</a>
+        <a href="teaching/index.html" class="is-current">Teaching</a>
+        <a href="publications.html">Publications</a>
+        <a href="writing.html">Writing</a>
+      </div>
+      <div class="nav-tools">
+        <div class="tgl-seg" role="group" aria-label="Language / Idioma">
+          <button type="button" data-lang-set="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-set="es" aria-pressed="false">ES</button>
+        </div>
+        <button type="button" class="tgl" data-theme-toggle aria-label="Switch theme">
+          <span data-theme-icon>&#9790;</span><span data-theme-label>Dark</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <nav class="breadcrumb">
+      <a href="index.html"><span class="lang-en">Home</span><span class="lang-es">Inicio</span></a>
+      <span class="sep">/</span>
+      <a href="teaching/index.html"><span class="lang-en">Teaching</span><span class="lang-es">Docencia</span></a>
+      <span class="sep">/</span>
+      <span class="current">Workshop de IA</span>
+    </nav>
+
+    <header class="hero">
+      <p class="hero-eyebrow">Notar&iacute;a 31 &middot; Helgen Technologies &middot; Dic 2026</p>
+      <h1>Workshop de IA</h1>
+      <p class="hero-sub">IA pr&aacute;ctica para una notar&iacute;a: qu&eacute; herramientas existen, c&oacute;mo pedirle bien
+      lo que necesitas, y c&oacute;mo convertir el trabajo que se repite en una plantilla.</p>
+    </header>
+
+    <div class="section-head">
+      <h2>Las seis sesiones</h2>
+      <p class="section-note">Nueve horas en vivo, seis sesiones de hora y media, hasta diez participantes.
+      Cada sesión cierra con algo terminado, no con apuntes.</p>
+    </div>
+
+    <div class="entry">
+      <span class="entry-meta">Sesión 1</span>
+      <div class="entry-body">
+        <h3>Panorama, glosario e ingeniería de prompt</h3>
+        <span class="entry-where">Entregable: Tres prompts propios, probados</span>
+        <div class="entry-links"><a href="notaria31/sesion-01.html">Ver la sesión &rarr;</a></div>
+      </div>
+    </div>
+    <div class="entry">
+      <span class="entry-meta">Sesión 2</span>
+      <div class="entry-body">
+        <h3>Prompting a fondo y la biblioteca de la notaría</h3>
+        <span class="entry-where">Entregable: Biblioteca de 20+ prompts, por puesto</span>
+        <div class="entry-links"><span class="entry-where">Pendiente</span></div>
+      </div>
+    </div>
+    <div class="entry">
+      <span class="entry-meta">Sesión 3</span>
+      <div class="entry-body">
+        <h3>Correos: de escribir cada uno a llenar una plantilla</h3>
+        <span class="entry-where">Entregable: 5 plantillas de la notaría + 2 propias</span>
+        <div class="entry-links"><span class="entry-where">Pendiente</span></div>
+      </div>
+    </div>
+    <div class="entry">
+      <span class="entry-meta">Sesión 4</span>
+      <div class="entry-body">
+        <h3>Agenda y flujo de recordatorios</h3>
+        <span class="entry-where">Entregable: Tablero de expedientes + 5 recordatorios activos</span>
+        <div class="entry-links"><span class="entry-where">Pendiente</span></div>
+      </div>
+    </div>
+    <div class="entry">
+      <span class="entry-meta">Sesión 5</span>
+      <div class="entry-body">
+        <h3>Transcripción de juntas y formato de minuta</h3>
+        <span class="entry-where">Entregable: Formato de minuta + 1 minuta verificada</span>
+        <div class="entry-links"><span class="entry-where">Pendiente</span></div>
+      </div>
+    </div>
+    <div class="entry">
+      <span class="entry-meta">Sesión 6</span>
+      <div class="entry-body">
+        <h3>Flujo integrado, manual interno y proyecto final</h3>
+        <span class="entry-where">Entregable: Manual interno de IA + un proceso automatizado</span>
+        <div class="entry-links"><span class="entry-where">Pendiente</span></div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Material abierto</h2>
+      <p class="section-note">Lo que se puede usar sin haber estado en la sesión.</p>
+    </div>
+
+    <div class="home-grid">
+      <a class="home-card" href="notaria31/sesion-01.html">
+        <span class="hc-idx">01</span>
+        <span class="hc-title">Sesión 1 — la presentación</span>
+        <span class="hc-desc">41 diapositivas, con índice de temas y la presentación corriendo en la propia página. Pantalla completa con <b>F</b>.</span>
+        <span class="hc-go">Abrir &rarr;</span>
+      </a>
+      <a class="home-card" href="demo-prompts/">
+        <span class="hc-idx">02</span>
+        <span class="hc-title">Prompt bueno y prompt malo</span>
+        <span class="hc-desc">Comparador interactivo con cuatro casos de notaría. En rojo, lo que la máquina se inventó; en naranja, lo que marcó como faltante.</span>
+        <span class="hc-go">Abrir &rarr;</span>
+      </a>
+    </div>
+
+    <div class="section-head">
+      <h2>Cómo está planteado</h2>
+    </div>
+    <p>Primero familiarizarse: qué es y qué no es, cómo funciona por dentro, y el vocabulario
+    &mdash; tokens, ventana de contexto, alucinación, agentes, MCP. Después entrar en materia:
+    cómo se arma un prompt que sirva, con un recetario de nueve casos que se repiten en una
+    notaría, y una demostración en vivo del mismo encargo pedido mal y pedido bien.</p>
+
+    <p>El curso no enseña a confiar en la herramienta. Enseña a usarla sabiendo exactamente
+    dónde se equivoca: con casos reales de abogados sancionados por presentar sentencias que
+    la máquina inventó, y con el hábito de verificar como parte del método, no como advertencia.</p>
+
+    <p><b>Impartido por Helgen Technologies</b> para la Notaría 31, en remoto, diciembre de 2026.</p>
+
+  </main>
+
+  <footer>
+    Leopoldo Rodr&iacute;guez &middot; Helgen Technologies &middot; Tec de Monterrey &middot; IDEA
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

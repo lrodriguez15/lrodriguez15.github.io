@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sesión 1: Panorama y prompting — Workshop de IA · Notaría 31</title>
+  <meta name="description" content="Sesión 1 del Workshop de IA para la Notaría 31: qué es y qué no es la IA, el glosario, el panorama de herramientas e ingeniería de prompt." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../css/style.css" />
+  <script>
+    (function () {
+      var r = document.documentElement;
+      try {
+        var t = localStorage.getItem('lr-theme');
+        r.setAttribute('data-theme', t || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+        var l = localStorage.getItem('lr-lang');
+        if (l !== 'en' && l !== 'es') l = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+        r.setAttribute('data-lang', l); r.setAttribute('lang', l);
+      } catch (e) { r.setAttribute('data-lang', 'es'); }
+    })();
+  </script>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-brand">Leopoldo Rodr&iacute;guez</a>
+      <div class="nav-links">
+        <a href="../about.html">About</a>
+        <a href="../teaching/index.html" class="is-current">Teaching</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../writing.html">Writing</a>
+      </div>
+      <div class="nav-tools">
+        <button type="button" class="tgl" data-theme-toggle aria-label="Switch theme">
+          <span data-theme-icon>&#9790;</span><span data-theme-label>Dark</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <nav class="breadcrumb">
+      <a href="../index.html">Inicio</a>
+      <span class="sep">/</span>
+      <a href="../teaching/index.html">Docencia</a>
+      <span class="sep">/</span>
+      <a href="../notaria31.html">Workshop de IA</a>
+      <span class="sep">/</span>
+      <span class="current">Sesi&oacute;n 01</span>
+    </nav>
+
+    <header class="hero">
+      <p class="hero-eyebrow">Workshop de IA &nbsp;/&nbsp; Sesi&oacute;n 01</p>
+      <h1>Panorama, glosario<br/>e ingenier&iacute;a de prompt</h1>
+      <p class="hero-sub">Qu&eacute; es y qu&eacute; no es la IA, c&oacute;mo funciona por dentro, el vocabulario que hay
+      que reconocer, y c&oacute;mo se arma un prompt que sirva &mdash; con un recetario de nueve casos de notar&iacute;a.</p>
+    </header>
+
+    <p class="clase-meta">Notar&iacute;a 31 &middot; Helgen Technologies &middot; 41 diapositivas</p>
+
+    <div class="clase-acc">
+      <a class="pri" href="slides-01.html" target="_blank" rel="noopener">Pantalla completa &#8599;</a>
+      <a href="../files/notaria31/recetario-de-prompts.pdf">Recetario de prompts &#8595;</a>
+      <a href="../files/notaria31/mapa-de-herramientas.pdf">Mapa de herramientas &#8595;</a>
+      <a href="../demo-prompts/">Prompt bueno y malo &#8599;</a>
+    </div>
+
+    <div class="mazo">
+      <iframe src="slides-01.html" title="Presentaci&oacute;n de la sesi&oacute;n 1" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <p class="mazo-pie">Usa &larr; &rarr; o haz clic sobre la diapositiva para avanzar. <b>F</b> abre pantalla completa, <b>N</b> ense&ntilde;a las notas.</p>
+
+    <div class="section-head">
+      <h2>Contenido</h2>
+      <p class="section-note">Cada tema abre la presentaci&oacute;n en esa diapositiva.</p>
+    </div>
+
+      <p class="ix-grupo">APERTURA</p>
+      <a class="ix" href="slides-01.html#slide=1"><span class="ix-n">01</span><span class="ix-t">Workshop de IA</span></a>
+      <a class="ix" href="slides-01.html#slide=2"><span class="ix-n">02</span><span class="ix-t">Leopoldo Rodríguez</span></a>
+      <a class="ix" href="slides-01.html#slide=3"><span class="ix-n">03</span><span class="ix-t">Qué te llevas hoy</span></a>
+      <a class="ix" href="slides-01.html#slide=4"><span class="ix-n">04</span><span class="ix-t">Cómo vas a trabajar hoy</span></a>
+      <a class="ix" href="slides-01.html#slide=5"><span class="ix-n">05</span><span class="ix-t">Seis sesiones, seis cosas terminadas</span></a>
+      <a class="ix" href="slides-01.html#slide=6"><span class="ix-n">06</span><span class="ix-t">En la sesión 6 sales con un proceso tuyo resuelto.</span></a>
+      <a class="ix" href="slides-01.html#slide=7"><span class="ix-n">07</span><span class="ix-t">Tu proceso</span></a>
+      <p class="ix-grupo">FAMILIARIZARSE: QUÉ ES Y CÓMO FUNCIONA</p>
+      <a class="ix" href="slides-01.html#slide=8"><span class="ix-n">08</span><span class="ix-t">Cómo funciona</span></a>
+      <a class="ix" href="slides-01.html#slide=9"><span class="ix-n">09</span><span class="ix-t">Cómo lee, y cuánto le cabe</span></a>
+      <a class="ix" href="slides-01.html#slide=10"><span class="ix-n">10</span><span class="ix-t">Por qué no siempre contesta igual</span></a>
+      <a class="ix" href="slides-01.html#slide=11"><span class="ix-n">11</span><span class="ix-t">Las palabras que vas a oír este año</span></a>
+      <a class="ix" href="slides-01.html#slide=12"><span class="ix-n">12</span><span class="ix-t">Qué sí es y qué no es</span></a>
+      <a class="ix" href="slides-01.html#slide=13"><span class="ix-n">13</span><span class="ix-t">Cuando nadie verifica</span></a>
+      <a class="ix" href="slides-01.html#slide=14"><span class="ix-n">14</span><span class="ix-t">25 · 359 · 507</span></a>
+      <a class="ix" href="slides-01.html#slide=15"><span class="ix-n">15</span><span class="ix-t">Dónde sí te ahorra tiempo</span></a>
+      <a class="ix" href="slides-01.html#slide=16"><span class="ix-n">16</span><span class="ix-t">Cuatro riesgos, cuatro respuestas</span></a>
+      <p class="ix-grupo">INGENIERÍA DE PROMPT</p>
+      <a class="ix" href="slides-01.html#slide=17"><span class="ix-n">17</span><span class="ix-t">Las cinco partes de un prompt que sirve</span></a>
+      <a class="ix" href="slides-01.html#slide=18"><span class="ix-n">18</span><span class="ix-t">Dile quién tiene que ser</span></a>
+      <a class="ix" href="slides-01.html#slide=19"><span class="ix-n">19</span><span class="ix-t">Mal prompt y buen prompt</span></a>
+      <a class="ix" href="slides-01.html#slide=20"><span class="ix-n">20</span><span class="ix-t">El trabajo que se repite</span></a>
+      <a class="ix" href="slides-01.html#slide=21"><span class="ix-n">21</span><span class="ix-t">Hoy, con datos inventados.</span></a>
+      <a class="ix" href="slides-01.html#slide=22"><span class="ix-n">22</span><span class="ix-t">¿Sirve decirle «por favor»?</span></a>
+      <a class="ix" href="slides-01.html#slide=23"><span class="ix-n">23</span><span class="ix-t">La segunda vuelta</span></a>
+      <a class="ix" href="slides-01.html#slide=24"><span class="ix-n">24</span><span class="ix-t">Pídele que piense antes de contestar</span></a>
+      <a class="ix" href="slides-01.html#slide=25"><span class="ix-n">25</span><span class="ix-t">El archivo de contexto</span></a>
+      <a class="ix" href="slides-01.html#slide=26"><span class="ix-n">26</span><span class="ix-t">MCP</span></a>
+      <p class="ix-grupo">EL RECETARIO Y LA PRÁCTICA</p>
+      <a class="ix" href="slides-01.html#slide=27"><span class="ix-n">27</span><span class="ix-t">Nueve casos típicos</span></a>
+      <a class="ix" href="slides-01.html#slide=28"><span class="ix-n">28</span><span class="ix-t">Un caso, de principio a fin.</span></a>
+      <a class="ix" href="slides-01.html#slide=29"><span class="ix-n">29</span><span class="ix-t">Cómo se pide una imagen</span></a>
+      <p class="ix-grupo">EL PANORAMA DE HERRAMIENTAS</p>
+      <a class="ix" href="slides-01.html#slide=30"><span class="ix-n">30</span><span class="ix-t">Todo cae en cuatro cajones</span></a>
+      <a class="ix" href="slides-01.html#slide=31"><span class="ix-n">31</span><span class="ix-t">Asistentes generales</span></a>
+      <a class="ix" href="slides-01.html#slide=32"><span class="ix-n">32</span><span class="ix-t">Sirve para redactar.No sirve para averiguar.</span></a>
+      <a class="ix" href="slides-01.html#slide=33"><span class="ix-n">33</span><span class="ix-t">NotebookLM</span></a>
+      <a class="ix" href="slides-01.html#slide=34"><span class="ix-n">34</span><span class="ix-t">Qué cabe dentro</span></a>
+      <a class="ix" href="slides-01.html#slide=35"><span class="ix-n">35</span><span class="ix-t">Las legales, y lo que cuestan</span></a>
+      <a class="ix" href="slides-01.html#slide=36"><span class="ix-n">36</span><span class="ix-t">Automatización: no es IA, es tubería</span></a>
+      <p class="ix-grupo">LOS DATOS</p>
+      <a class="ix" href="slides-01.html#slide=37"><span class="ix-n">37</span><span class="ix-t">Qué es público y qué no</span></a>
+      <a class="ix" href="slides-01.html#slide=38"><span class="ix-n">38</span><span class="ix-t">Apaga el entrenamiento</span></a>
+      <a class="ix" href="slides-01.html#slide=39"><span class="ix-n">39</span><span class="ix-t">Tres prompts tuyos</span></a>
+      <p class="ix-grupo">CIERRE</p>
+      <a class="ix" href="slides-01.html#slide=40"><span class="ix-n">40</span><span class="ix-t">La tarea, y es pequeña a propósito</span></a>
+      <a class="ix" href="slides-01.html#slide=41"><span class="ix-n">41</span><span class="ix-t">De tres prompts a una biblioteca</span></a>
+
+    <div class="section-head">
+      <h2>Lo que se lleva el participante</h2>
+    </div>
+    <ul>
+      <li>El m&eacute;todo para armar un prompt que sirva, en cinco piezas</li>
+      <li>Un recetario de nueve casos que se repiten en una notar&iacute;a, ya escritos</li>
+      <li>Tres prompts propios, probados en vivo y corregidos</li>
+      <li>El mapa de qu&eacute; herramientas existen, cu&aacute;les son gratis y cu&aacute;les cuestan</li>
+    </ul>
+
+    <div class="clase-acc" style="margin-top:2rem">
+      <a href="../notaria31.html">&larr; Temario del curso</a>
+    </div>
+  </main>
+
+  <footer>
+    Leopoldo Rodr&iacute;guez &middot; Helgen Technologies &middot; Tec de Monterrey &middot; IDEA
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

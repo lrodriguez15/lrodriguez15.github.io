@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Sesión 1 · Workshop de IA — Notaría 31</title>
+<meta name="description" content="Presentación de la sesión 1 del Workshop de IA para la Notaría 31: panorama de herramientas, glosario e ingeniería de prompt."/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap"/>
+<style>
+:root{
+  --ink:#151F35; --paper:#F7F5F0; --paper2:#EEEAE0;
+  --orange:#D97757; --orange-dk:#B1552F; --teal:#0A7260; --teal-br:#0AC5A8;
+  --body:#4A5568; --body-dk:#C3CCDA;
+}
+section{background:var(--paper);color:var(--ink);font-family:'Inter',Arial,sans-serif;padding:128px}
+section.dark{background:var(--ink);color:var(--paper)}
+section.alt{background:var(--paper2)}
+section.accent{background:var(--orange);color:#1B1008}
+h1,h2,h3{font-family:'League Spartan','Trebuchet MS',sans-serif;margin:0}
+h1{font-size:104px;font-weight:800;line-height:1.02;letter-spacing:-.03em}
+h2{font-size:64px;font-weight:700;line-height:1.08;letter-spacing:-.025em}
+h3{font-size:34px;font-weight:600;line-height:1.2}
+p{margin:0;font-size:30px;line-height:1.5;color:var(--body)}
+section.dark p{color:var(--body-dk)}
+section.accent p{color:#3B1C0C}
+.eyebrow{font-size:24px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-dk);margin:0 0 28px}
+section.dark .eyebrow{color:var(--orange)}
+section.accent .eyebrow{color:#5C2A12}
+.rule{width:96px;height:8px;background:var(--orange);border-radius:4px;margin:32px 0 40px}
+.lead{font-size:38px;line-height:1.4;max-width:1300px;margin-top:36px}
+.foot{position:absolute;left:128px;bottom:64px;font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:#6B7280}
+section.dark .foot{color:#8A94A6}
+section.accent .foot{color:#5C2A12}
+ul{margin:36px 0 0;padding-left:40px}
+li{font-size:30px;line-height:1.45;color:var(--body);margin-bottom:20px}
+section.dark li{color:var(--body-dk)}
+li::marker{color:var(--orange)}
+table{width:100%;border-collapse:collapse;margin-top:40px}
+th{font-family:'League Spartan',sans-serif;font-size:22px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);text-align:left;padding:0 20px 18px 0;border-bottom:3px solid var(--ink)}
+section.dark th{color:var(--teal-br);border-bottom-color:var(--paper)}
+td{font-size:27px;line-height:1.35;color:var(--ink);padding:20px 20px 20px 0;border-bottom:1px solid #D6D0C4;vertical-align:top}
+section.dark td{color:var(--paper);border-bottom-color:#2E3A52}
+td.n{font-family:'League Spartan',sans-serif;font-weight:700;color:var(--orange-dk);width:70px}
+section.dark td.n{color:var(--orange)}
+td.q{color:var(--body);font-size:25px}
+section.dark td.q{color:var(--body-dk)}
+.cards{display:flex;gap:28px;margin-top:48px}
+.card{flex:1;background:#FFFEFB;border:1px solid #DED8CA;border-left:7px solid var(--orange);border-radius:8px;padding:36px 32px}
+section.dark .card{background:#1B2540;border-color:#2E3A52;border-left-color:var(--orange)}
+.card .k{font-size:22px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 16px}
+section.dark .card .k{color:var(--teal-br)}
+.card p{font-size:25px;line-height:1.4;margin-top:14px}
+.big{font-size:150px;font-weight:800;font-family:'League Spartan',sans-serif;line-height:1;letter-spacing:-.04em;color:var(--orange)}
+.statement{font-size:76px;font-weight:800;font-family:'League Spartan',sans-serif;line-height:1.1;letter-spacing:-.03em;max-width:1500px}
+.code{background:#1B2540;color:#E7E2DA;border-radius:10px;padding:32px 36px;font-family:'Courier New',monospace;font-size:25px;line-height:1.5;margin-top:32px}
+.code .c{color:var(--teal-br)}
+.bad{border-left:7px solid #B3261E}
+.good{border-left:7px solid var(--teal)}
+.tag{display:inline-block;font-size:21px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:99px;padding:8px 22px;border:2px solid var(--teal);color:var(--teal)}
+
+/* Retrato del instructor */
+.retrato{display:flex;gap:56px;align-items:center;margin-top:44px}
+.retrato img{width:420px;height:420px;object-fit:cover;border-radius:12px;flex:0 0 auto;
+  box-shadow:0 24px 60px -28px rgba(0,0,0,.7)}
+.retrato .bio{flex:1}
+.retrato .bio p{font-size:28px;line-height:1.5;margin-bottom:18px}
+.retrato .credenciales{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.retrato .credenciales span{font-family:'League Spartan',sans-serif;font-size:21px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;border:2px solid var(--teal);color:var(--teal);
+  border-radius:99px;padding:8px 20px}
+section.dark .retrato .credenciales span{border-color:var(--teal-br);color:var(--teal-br)}
+
+html,body{margin:0;padding:0;background:#0b1220;height:100%;overflow:hidden}
+#stage{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:top left}
+#stage>section{position:absolute;inset:0;display:none;width:1920px;height:1080px;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;
+ padding:10px 16px;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);z-index:10;
+ font-family:'League Spartan',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8A94A6}
+#bar button{font:inherit;background:transparent;color:#8A94A6;border:1px solid #2E3A52;
+ border-radius:99px;padding:7px 14px;cursor:pointer}
+#bar button:hover{color:#D97757;border-color:#D97757}
+#num b{color:#D97757}
+#notes{position:fixed;right:0;bottom:46px;width:30%;max-height:40%;overflow:auto;display:none;
+ background:rgba(21,31,53,.97);color:#CDD5E2;padding:18px 20px;font-family:Inter,sans-serif;
+ font-size:14px;line-height:1.55;border-left:3px solid #D97757;z-index:11}
+#notes.on{display:block}
+body.full #bar{opacity:0;transition:opacity .3s} body.full #bar:hover{opacity:1}
+</style></head>
+<body>
+<div id="stage">
+<section data-note="Cuarenta segundos. Ingeniero, dirijo Helgen, doy clases en el Tec. Vengo de construir sistemas que funcionan solos, sin nadie enfrente. De eso va el curso: procesos que corran, no trucos que se olviden. Con este grupo vende mejor la prudencia que el entusiasmo." id="cover" class="dark" data-transition="fade">
+<p class="eyebrow">Helgen Technologies · Notaría 31</p>
+<h1>Workshop<br>de IA</h1>
+<div class="rule"></div>
+<p class="lead">Sesión 1 de 6 — qué herramientas hay, cómo se le pide bien, y a dónde vamos.</p>
+<p class="foot">Dr. Leopoldo Rodríguez · 15 de diciembre de 2026</p>
+
+</section>
+<section data-note="Cuarenta segundos. No leas la diapositiva. Di una sola cosa personal: que los drones es lo que más te gusta contar, o que llevas años dando clase. Luego pasa." id="quiensoy" class="dark">
+<p class="eyebrow">Quién te va a estar dando lata seis sesiones</p>
+<h2>Leopoldo Rodríguez</h2>
+<div class="retrato">
+<img src="../files/leo.jpg" alt="Retrato de Leopoldo Rodríguez frente a dos monitores con código" />
+<div class="bio">
+<p>Ingeniero. Dirijo <b>Helgen Technologies</b>, aquí en Querétaro: construimos electrónica y sistemas de control para puertos e industria pesada.</p>
+<p>Doy clases en el <b>Tec de Monterrey</b>. Antes trabajé en Jaguar Land Rover, GE Aviation y Ford, y me pasé unos años investigando cómo hacer que los drones volaran solos.</p>
+<p>Todo lo que he hecho tiene algo en común: <b>sistemas que tienen que funcionar sin nadie enfrente.</b> De eso va este curso.</p>
+<div class="credenciales"><span>Doctor en Ingeniería</span><span>Marie Curie Fellow</span><span>Querétaro</span></div>
+</div>
+</div>
+
+</section>
+<section data-note="Lo importante es el recetario: es lo que convierte la sesión en algo que se usa el jueves. Nómbralo así." id="hoy">
+<p class="eyebrow">Sesión 1 · lo de hoy</p>
+<h2>Qué te llevas hoy</h2>
+<div class="rule"></div>
+<div class="cards">
+<div class="card"><p class="k">El método</p><h3>Cómo se arma un prompt que sirve</h3><p>Cinco piezas. Las mismas siempre, para cualquier herramienta.</p></div>
+<div class="card"><p class="k">El recetario</p><h3>Prompts ya escritos<br>para tu puesto</h3><p>Los casos que se repiten en una notaría, listos para copiar y rellenar.</p></div>
+<div class="card"><p class="k">Tuyos</p><h3>Tres probados<br>hoy mismo</h3><p>De tu trabajo real, corridos en vivo, con la corrección ya hecha.</p></div>
+<div class="card"><p class="k">El mapa</p><h3>Qué existe<br>y qué cuesta</h3><p>Las cuatro familias de herramientas, y cuáles son gratis.</p></div>
+</div>
+
+</section>
+<section data-note="Pega el enlace del documento en el chat AHORA y dilo también en voz alta: hay quien no mira el chat. Pregunta antes de grabar: en una notaría eso no se asume." id="como" class="alt">
+<p class="eyebrow">Antes de empezar</p>
+<h2>Cómo vas a trabajar hoy</h2>
+<div class="rule"></div>
+<table>
+<tr><td class="n">1</td><td><b>Prende la cámara</b>, si puedes</td><td class="q">Si no, no te puedo leer la cara</td></tr>
+<tr><td class="n">2</td><td><b>Interrúmpeme en voz alta</b></td><td class="q">No esperes a que yo pregunte</td></tr>
+<tr><td class="n">3</td><td><b>Escribe en el documento compartido</b></td><td class="q">El enlace está en el chat. Es el pizarrón de hoy</td></tr>
+</table>
+
+</section>
+<section data-note="Siete minutos bien gastados. Un grupo que sabe a dónde va participa distinto. Si preguntan por &quot;lo que corre solo&quot;: se ve en la 4 y la 6 a nivel de cómo funciona; montarlo en producción va aparte y se cotiza. Dilo tú primero." id="agenda">
+<p class="eyebrow">El curso completo</p>
+<h2>Seis sesiones, seis cosas terminadas</h2>
+<div class="rule"></div>
+<table>
+<tr><th>#</th><th>De qué va</th><th>Qué se llevan</th></tr>
+<tr><td class="n">1</td><td><b>Hoy.</b> Qué herramientas hay y cómo se le pide bien</td><td class="q"><b>3 prompts suyos, probados</b></td></tr>
+<tr><td class="n">2</td><td>Prompting a fondo y la biblioteca de la notaría</td><td class="q">Biblioteca de 20+ prompts, por puesto</td></tr>
+<tr><td class="n">3</td><td>Correos: de escribir cada uno a llenar una plantilla</td><td class="q">5 plantillas + 2 suyas</td></tr>
+<tr><td class="n">4</td><td>Agenda y recordatorios</td><td class="q">Tablero de expedientes + 5 recordatorios</td></tr>
+<tr><td class="n">5</td><td>Juntas: transcripción y minuta</td><td class="q">Formato de minuta + 1 minuta verificada</td></tr>
+<tr><td class="n">6</td><td>Todo junto: el manual interno y su proceso</td><td class="q"><b>Su</b> proceso automatizado</td></tr>
+</table>
+
+</section>
+<section data-note="Ésta es la diapositiva puente a la ronda. Es la mitigación del riesgo que trae la propuesta: integración tardía. Si no se levanta hoy, en la sesión 6 improvisas." id="seis" class="accent" data-transition="push">
+<p class="eyebrow">Por eso te lo pregunto hoy</p>
+<p class="statement">En la sesión 6 sales con un proceso <i>tuyo</i> resuelto.</p>
+<p class="lead">Si lo dejamos para entonces, no da tiempo. Así que lo primero que te voy a pedir, en dos minutos, es que me digas cuál es.</p>
+
+</section>
+<section data-note="Noventa segundos para escribir. Luego lee tres o cuatro en voz alta y comenta uno. Guarda esta columna aparte: se usa las seis sesiones." id="ronda">
+<p class="eyebrow">Noventa segundos · en el documento compartido</p>
+<h2>Tu proceso</h2>
+<div class="rule"></div>
+<p class="lead">Tu nombre, tu puesto, y <b>una cosa de tu trabajo que hoy te come tiempo.</b></p>
+<p style="margin-top:40px">No tiene que ser con IA. No tiene que ser realista. Lo que te coma tiempo.</p>
+<div class="cards">
+<div class="card"><p class="k">Por ejemplo</p><p>Cotizar un trámite por correo · armar el listado de requisitos · avisar que la escritura está lista · saber en qué quedó parado un expediente · pasar una junta a minuta</p></div>
+</div>
+
+</section>
+<section data-note="Treinta segundos, sin tecnicismos. No digas &quot;red neuronal&quot; ni &quot;transformer&quot;. El punto es uno solo: predice, no consulta. Todo lo demás de la sesión cuelga de aquí." id="funciona" class="dark">
+<p class="eyebrow">Antes de usarla, entiéndela</p>
+<h2>Cómo funciona</h2>
+<div class="rule"></div>
+<p class="lead">Leyó cantidades enormes de texto y aprendió qué palabra suele seguir a cuál. Cuando le escribes, arma la respuesta palabra por palabra, eligiendo cada vez la más probable.</p>
+<div class="code" style="margin-top:44px">El cliente firmó la <span class="c">___</span><br><br>escritura <span style="color:#8A94A6">· 71%</span>&nbsp;&nbsp;&nbsp;carta <span style="color:#8A94A6">· 9%</span>&nbsp;&nbsp;&nbsp;solicitud <span style="color:#8A94A6">· 6%</span>&nbsp;&nbsp;&nbsp;promesa <span style="color:#8A94A6">· 4%</span></div>
+<p class="lead">No busca en ninguna base de datos. No consulta nada. <b>Por eso escribe tan bien, y por eso cuando no sabe, de todos modos escribe algo.</b></p>
+
+</section>
+<section data-note="El consejo del pie es el que más les va a servir esta semana. La gente arrastra un chat de tres días y luego se queja de que &quot;se puso tonto&quot;." id="glosario1" class="alt">
+<p class="eyebrow">Glosario · 1 de 3</p>
+<h2>Cómo lee, y cuánto le cabe</h2>
+<div class="rule"></div>
+<table>
+<tr><td style="width:340px"><b>Token</b><br><span style="font-size:23px;color:#6B7280">la pieza con la que lee</span></td><td class="q">No lee letras ni palabras: lee pedazos. «Notaría» puede ser dos o tres tokens. Por eso se equivoca contando letras o cifras, y por eso lo que cuesta se mide en tokens</td></tr>
+<tr><td><b>Ventana de contexto</b><br><span style="font-size:23px;color:#6B7280">lo que alcanza a tener enfrente</span></td><td class="q">Todo lo que puede mirar de una sola vez: tu pregunta, lo que pegaste y lo que ya se dijo en ese chat. Cuando se llena, <b>olvida el principio</b> sin avisarte</td></tr>
+<tr><td><b>Prompt</b><br><span style="font-size:23px;color:#6B7280">lo que tú escribes</span></td><td class="q">La instrucción completa, no sólo la pregunta</td></tr>
+</table>
+<p style="margin-top:36px"><span class="tag">En la práctica</span>&nbsp;&nbsp;Un chat por asunto. Cuando se alarga y empieza a contestar raro, abre uno nuevo y vuelve a pegar lo importante.</p>
+
+</section>
+<section data-note="Casi ninguna herramienta de consumo te deja mover la temperatura. No prometas que la van a encontrar. El punto es que entiendan por qué varía." id="glosario2" class="dark">
+<p class="eyebrow">Glosario · 2 de 3</p>
+<h2>Por qué no siempre contesta igual</h2>
+<div class="rule"></div>
+<table>
+<tr><td style="width:340px"><b>Alucinación</b><br><span style="font-size:23px;color:#8A94A6">el invento con cara de dato</span></td><td class="q">Cuando no sabe, no se calla: completa. Inventa un artículo, una cifra, una cita. Y lo escribe con el mismo tono de cuando acierta</td></tr>
+<tr><td><b>Temperatura</b><br><span style="font-size:23px;color:#8A94A6">qué tanto se arriesga</span></td><td class="q">Baja: contesta casi siempre lo mismo, predecible. Alta: varía, se pone creativa. Por eso el mismo prompt no te da dos veces el mismo texto</td></tr>
+<tr><td><b>Multimodal</b><br><span style="font-size:23px;color:#8A94A6">no sólo texto</span></td><td class="q">Lee también imágenes, PDF y audio. Le puedes pasar la foto de un documento</td></tr>
+</table>
+<p class="lead">Para tu trabajo quieres lo predecible. Y lo predecible no se pide con una perilla: se pide <b>dando ejemplos y formato</b>.</p>
+
+</section>
+<section data-note="Esa última línea es la que les da poder de compra. Dila con calma." id="glosario3">
+<p class="eyebrow">Glosario · 3 de 3</p>
+<h2>Las palabras que vas a oír este año</h2>
+<div class="rule"></div>
+<table>
+<tr><td style="width:300px"><b>Agente</b></td><td class="q">Ya no sólo contesta: hace pasos. Busca, abre, llena, manda. Es lo de las sesiones 4 y 6</td></tr>
+<tr><td><b>Grounding</b> · RAG</td><td class="q">Contestar <b>leyendo tus documentos</b> en vez de contestar de memoria. Eso es NotebookLM</td></tr>
+<tr><td><b>Skill</b> · instrucciones guardadas</td><td class="q">Un encargo que guardas una vez y vuelves a usar sin reescribirlo. Es la biblioteca de la sesión 2</td></tr>
+<tr><td><b>Proyecto</b></td><td class="q">Un espacio donde dejas documentos e instrucciones fijas para un asunto</td></tr>
+<tr><td><b>Fine-tuning</b></td><td class="q">Reentrenar el modelo con datos propios. Caro, lento, y casi nunca es lo que necesitas</td></tr>
+</table>
+<p style="margin-top:36px">Si alguien te vende «un agente con fine-tuning para la notaría», ahora ya sabes preguntarle qué está vendiendo.</p>
+
+</section>
+<section data-note="Si sólo se llevan una diapositiva de la primera media hora, que sea ésta. La columna derecha es la que evita problemas." id="quees">
+<p class="eyebrow">Para que no te vendan humo</p>
+<h2>Qué sí es y qué no es</h2>
+<div class="rule"></div>
+<div class="cards">
+<div class="card good"><p class="k">Sí es</p><ul style="margin-top:8px">
+<li>Un redactor rapidísimo que no se cansa</li>
+<li>Un lector que te resume antes de que leas</li>
+<li>Un traductor y un corrector</li>
+<li>Alguien a quien le preguntas sin pena</li>
+</ul></div>
+<div class="card bad"><p class="k">No es</p><ul style="margin-top:8px">
+<li>Una fuente de información</li>
+<li>Un abogado ni un notario</li>
+<li>Un sistema que conozca tu notaría</li>
+<li>Alguien que responda por lo que firma</li>
+</ul></div>
+</div>
+
+</section>
+<section data-note="Esta es la diapositiva que más silencio produce. Déjala respirar. El punto no es asustar: es que vean que el error no fue usar la herramienta, fue no verificar y luego sostenerlo." id="alucinaciones" class="dark">
+<p class="eyebrow">Esto ya le pasó a abogados de verdad</p>
+<h2>Cuando nadie verifica</h2>
+<div class="rule"></div>
+<table>
+<tr><td style="width:300px"><b>Mata v. Avianca</b><br><span style="font-size:22px;color:#8A94A6">Nueva York · 2023</span></td><td class="q">Un abogado le pidió a ChatGPT jurisprudencia contra una aerolínea. Le dio <b>seis sentencias inventadas</b>, con citas y números de expediente falsos. Le preguntó si eran reales y le dijo que sí. <b>5 000 dólares</b> de sanción a él, a su colega y al despacho</td></tr>
+<tr><td><b>Colorado</b><br><span style="font-size:22px;color:#8A94A6">2023</span></td><td class="q">Presentó sentencias que nunca leyó y luego le echó la culpa a un pasante. <b>Suspensión de un año y un día</b></td></tr>
+<tr><td><b>Misisipi</b><br><span style="font-size:22px;color:#8A94A6">2026</span></td><td class="q">Los abogados de <b>las dos partes</b> presentaron material inventado. Cuatro sancionados</td></tr>
+</table>
+<p class="lead">Lo que hundió al de Avianca no fue equivocarse. Fue que, cuando el juez le preguntó, <b>siguió defendiendo las sentencias falsas.</b></p>
+
+</section>
+<section data-note="Si alguien pregunta por México: la base es internacional y la mayoría son de Estados Unidos. No inventes un número mexicano. Di que el patrón es el mismo y que aquí todavía no hay un registro público equivalente." id="curva" class="accent" data-transition="magic">
+<p class="eyebrow">Y no está bajando</p>
+<p class="statement">25 · 359 · 507</p>
+<p class="lead">Resoluciones judiciales en el mundo donde un abogado presentó material inventado por IA: <b>25 en 2024, 359 en 2025, y 507 en los primeros diez meses de 2026.</b></p>
+<p class="lead">No es que la IA empeore. Es que cada vez más gente la usa <b>sin el paso de verificar</b>.</p>
+<p class="foot">Base de datos de casos de alucinación · conteo a noviembre de 2026</p>
+
+</section>
+<section data-note="Pregúntales cuál de las cinco les suena más a su día. Es una forma rápida de medir al grupo." id="beneficios" class="alt">
+<p class="eyebrow">Lo que ganas</p>
+<h2>Dónde sí te ahorra tiempo</h2>
+<div class="rule"></div>
+<table>
+<tr><td class="n">01</td><td><b>El primer borrador</b></td><td class="q">Dejas de pelearte con la hoja en blanco. Corriges, que es más rápido que escribir</td></tr>
+<tr><td class="n">02</td><td><b>Leer menos y entender igual</b></td><td class="q">Te resume un documento largo antes de que decidas si vale la pena leerlo completo</td></tr>
+<tr><td class="n">03</td><td><b>Cambiar el tono</b></td><td class="q">El mismo correo, más firme o más suave, sin volver a redactarlo</td></tr>
+<tr><td class="n">04</td><td><b>Ordenar lo desordenado</b></td><td class="q">Notas sueltas de una junta convertidas en un texto que se entiende</td></tr>
+<tr><td class="n">05</td><td><b>Preguntar sin pena</b></td><td class="q">Lo que no quieres preguntar dos veces en la oficina</td></tr>
+</table>
+
+</section>
+<section data-note="Leo pidió bajar el tono fatalista: la columna derecha manda. Léela a ella, no a la izquierda." id="riesgos" class="dark">
+<p class="eyebrow">Lo que hay que cuidar</p>
+<h2>Cuatro riesgos, cuatro respuestas</h2>
+<div class="rule"></div>
+<table>
+<tr><th>El riesgo</th><th>Qué haces con él</th></tr>
+<tr><td><b>Inventa datos</b><br><span style="font-size:23px;color:#8A94A6">y los dice con toda seguridad</span></td><td class="q">Tú pones la información. Lo que afirme por su cuenta, lo verificas</td></tr>
+<tr><td><b>Aprende de lo que escribes</b><br><span style="font-size:23px;color:#8A94A6">en cuentas gratuitas, por omisión</span></td><td class="q">Lo apagas hoy. Dos minutos, y te enseño dónde</td></tr>
+<tr><td><b>Datos de personas</b><br><span style="font-size:23px;color:#8A94A6">de los comparecientes, no del acto</span></td><td class="q">Entre corchetes. Lo demás sale igual de bien</td></tr>
+<tr><td><b>Te acostumbras a no revisar</b><br><span style="font-size:23px;color:#8A94A6">porque casi siempre sale bien</span></td><td class="q">El borrador es tuyo hasta que tú lo firmas</td></tr>
+</table>
+<p class="lead">Ninguno de los cuatro es razón para no usarla. Los cuatro tienen respuesta.</p>
+
+</section>
+<section data-note="&quot;No inventes datos. Si no está en lo que te di, escribe FALTA.&quot; Eso convierte una respuesta bonita en una respuesta revisable." id="cinco">
+<p class="eyebrow">Prompting</p>
+<h2>Las cinco partes de un prompt que sirve</h2>
+<div class="rule"></div>
+<table>
+<tr><td class="n">1</td><td><b>Papel</b></td><td class="q">¿Quién quieres que sea?</td></tr>
+<tr><td class="n">2</td><td><b>Tarea</b></td><td class="q">¿Qué hace exactamente?</td></tr>
+<tr><td class="n">3</td><td><b>Contexto</b></td><td class="q">¿Con qué información?</td></tr>
+<tr><td class="n">4</td><td><b>Formato</b></td><td class="q">¿Cómo quieres el resultado?</td></tr>
+<tr><td class="n">5</td><td><b>Límite</b></td><td class="q">¿Qué <b>no</b> debe hacer?</td></tr>
+</table>
+<p class="lead">La quinta casi nadie la escribe, y es la tuya.</p>
+
+</section>
+<section data-note="Pídeles que digan en voz alta un papel para su propio puesto: &quot;actúa como recepcionista de notaría&quot;, &quot;actúa como corrector de estilo jurídico&quot;. Treinta segundos, sube mucho la energía." id="personifica">
+<p class="eyebrow">Ingeniería de prompt · parte 1</p>
+<h2>Dile quién tiene que ser</h2>
+<div class="rule"></div>
+<p class="lead">La misma pregunta cambia por completo según el papel que le asignes. No es un truco de cortesía: le estás diciendo de qué parte de todo lo que leyó tiene que contestar.</p>
+<div class="cards">
+<div class="card bad"><p class="k">Sin papel</p><div class="code" style="font-size:23px">Explica qué es una<br>compraventa.</div><p>Te contesta como enciclopedia.</p></div>
+<div class="card good"><p class="k">Con papel</p><div class="code" style="font-size:22px">Actúa como un abogado<br>notarial en México que le<br>explica a un cliente sin<br>formación jurídica.<br><br>Explica qué es una<br>compraventa.</div><p>Te contesta como tú necesitas entregarlo.</p></div>
+</div>
+
+</section>
+<section data-note="La diferencia de fondo no es la redacción: es que en el bueno TÚ pones la lista de requisitos. Le quitas la oportunidad de inventar. Dilo así." id="malbien2" class="alt">
+<p class="eyebrow">Ingeniería de prompt · el caso notarial</p>
+<h2>Mal prompt y buen prompt</h2>
+<div class="rule"></div>
+<div class="cards">
+<div class="card bad"><p class="k">Mal</p><div class="code" style="font-size:22px">Dame los requisitos para<br>una compraventa.</div><p style="margin-top:16px">Vago, sin papel, sin formato y sin límite. Te va a <b>inventar</b> requisitos que suenan bien.</p></div>
+<div class="card good"><p class="k">Bien</p><div class="code" style="font-size:19px"><span class="c">Actúa como</span> asistente de una notaría en Querétaro.<br><br><span class="c">Tarea:</span> convierte la lista de abajo en un aviso para el cliente.<br><br><span class="c">Contexto:</span> trámite [TRÁMITE], cliente [NOMBRE]. Requisitos: [PEGA AQUÍ TU LISTA].<br><br><span class="c">Formato:</span> lista numerada, máx. 150 palabras, sin tecnicismos.<br><br><span class="c">Límite:</span> usa SÓLO los requisitos de arriba. No agregues ninguno. Lo que falte, escribe [FALTA].</div></div>
+</div>
+
+</section>
+<section data-note="Conecta con la ronda de apertura: casi todo lo que escribieron ahí es trabajo repetitivo. Nómbralo." id="repeticion" class="dark" data-transition="push">
+<p class="eyebrow">Dónde está el oro en una notaría</p>
+<h2>El trabajo que se repite</h2>
+<div class="rule"></div>
+<p class="lead">Lo que escribes una vez no vale la pena automatizar. <b>Lo que escribes cuarenta veces al mes, sí.</b></p>
+<table>
+<tr><td class="n">→</td><td class="q">El mismo aviso de «su escritura está lista», con otro nombre</td></tr>
+<tr><td class="n">→</td><td class="q">La misma lista de requisitos, para otro trámite</td></tr>
+<tr><td class="n">→</td><td class="q">La misma cotización, con otros montos</td></tr>
+<tr><td class="n">→</td><td class="q">El mismo recordatorio de cita, con otra fecha</td></tr>
+</table>
+<p class="lead">Ahí el prompt deja de ser una pregunta y se vuelve <b>una plantilla</b>: lo escribes bien una vez, y después sólo cambias lo que va entre corchetes.</p>
+
+</section>
+<section data-note="El segundo párrafo es el importante: los corchetes no son miedo, son técnica. En la sesión 2 sale el criterio firmado y ya deciden qué sí entra." id="corchetes" class="accent" data-transition="push">
+<p class="eyebrow">La regla de hoy, sólo para la práctica</p>
+<p class="statement">Hoy, con datos inventados.</p>
+<div class="code" style="background:#3B1C0C;margin-top:40px"><span class="c">[NOMBRE]</span> · <span class="c">[MONTO]</span> · <span class="c">[FECHA]</span> · <span class="c">[DOMICILIO]</span></div>
+<p class="lead">No porque todo sea secreto, sino porque el criterio de la notaría lo fija el titular y todavía no lo tienen por escrito.</p>
+<p class="lead"><b>Y porque así el prompt te queda como plantilla: lo escribes una vez y lo rellenas siempre.</b></p>
+
+</section>
+<section data-note="Alguien siempre pregunta esto. Contéstalo de frente, sin burlarte de quien lo pregunta. El punto real es el de la derecha." id="practicas">
+<p class="eyebrow">Buenas prácticas · y un mito</p>
+<h2>¿Sirve decirle «por favor»?</h2>
+<div class="rule"></div>
+<p class="lead">Poco. No te va a contestar mejor porque se lo pidas con amabilidad. Te va a contestar mejor si eres <b>específico</b>, le das <b>ejemplos</b> y le pides un <b>formato</b>.</p>
+<div class="cards">
+<div class="card good"><p class="k">Sí mueve la aguja</p><ul style="margin-top:8px">
+<li>Dar un ejemplo de cómo quieres la salida</li>
+<li>Pedir formato: lista, tabla, máximo de palabras</li>
+<li>Decirle qué <b>no</b> hacer</li>
+<li>Corregir en una segunda vuelta</li>
+<li>Pegar tú la información, en vez de pedírsela</li>
+</ul></div>
+<div class="card bad"><p class="k">El riesgo de tratarla como persona</p><p>Hablarle bonito no hace daño. Lo que hace daño es lo que viene después: <b>empiezas a confiar en ella como confías en una persona.</b></p><p>Y no es una persona: no sabe lo que no sabe, y no responde por nada.</p></div>
+</div>
+
+</section>
+<section data-note="No te saltes esto. Es lo que separa &quot;prompting&quot; de &quot;le pregunté&quot;." id="segunda">
+<p class="eyebrow">Lo que casi nadie hace</p>
+<h2>La segunda vuelta</h2>
+<div class="rule"></div>
+<p class="lead">Nadie acierta a la primera. Lo que hace la diferencia es lo que escribes después.</p>
+<div class="code">Muy largo. Bájalo a 80 palabras y quita el «quedamos a sus órdenes».</div>
+<p style="margin-top:40px">No hay que reescribir el prompt entero: se corrige lo que salió mal, en una línea.</p>
+<p class="lead"><b>Tres vueltas y queda la plantilla que vas a usar cien veces.</b></p>
+
+</section>
+<section data-note="Vale la pena demostrarlo en vivo si da tiempo: corre el mal prompt, y luego pégale «¿qué dato diste que yo no te di?». Verla retirar su propio invento convence más que cualquier advertencia." id="razona" class="dark">
+<p class="eyebrow">Ingeniería de prompt · el truco que casi nadie usa</p>
+<h2>Pídele que piense antes de contestar</h2>
+<div class="rule"></div>
+<p class="lead">Si le pides el resultado directo, lo adivina. Si le pides que <b>razone primero</b>, se equivoca mucho menos. Son dos frases.</p>
+<div class="cards">
+<div class="card good"><p class="k">1 · Que piense primero</p><div class="code" style="font-size:21px">Antes de redactar:<br>enumera qué datos tengo<br>y cuáles faltan.<br>Después redacta.</div><p>Te enseña su razonamiento. Si se equivocó, lo ves <b>antes</b> de usar el texto.</p></div>
+<div class="card good"><p class="k">2 · Que se revise sola</p><div class="code" style="font-size:21px">Revisa tu propia<br>respuesta. ¿Qué dato<br>diste que yo no te di?</div><p>Casi siempre encuentra su propio invento y lo retira.</p></div>
+</div>
+<p class="lead">La segunda es oro para ustedes: <b>le pides que se delate.</b></p>
+
+</section>
+<section data-note="Si preguntan dónde se pone: pegado al inicio del chat, o en un Proyecto para que no haya que volver a pegarlo. Lo segundo depende de la herramienta y a veces es de pago; no prometas." id="contexto">
+<p class="eyebrow">Ingeniería de prompt · el nivel siguiente</p>
+<h2>El archivo de contexto</h2>
+<div class="rule"></div>
+<p class="lead">En vez de repetir en cada chat cómo escribe esta notaría, lo escribes <b>una vez</b> en un archivo y se lo das al principio. Los programadores le llaman <code style="font-family:'JetBrains Mono',monospace;font-size:26px">CLAUDE.md</code>; aquí sería <code style="font-family:'JetBrains Mono',monospace;font-size:26px">notaria.md</code>.</p>
+<div class="cards">
+<div class="card"><p class="k">Qué lleva dentro</p><ul style="margin-top:8px">
+<li>Cómo se dirige la notaría a un cliente</li>
+<li>Qué términos usar y cuáles evitar</li>
+<li>Cómo se firman los correos</li>
+<li>Qué <b>nunca</b> debe hacer: inventar, citar leyes, poner montos</li>
+</ul></div>
+<div class="card"><p class="k">Y el <b>.md</b>, ¿qué es?</p><p><b>Markdown.</b> Un archivo de texto normal, que se abre en cualquier lado, donde <code style="font-family:'JetBrains Mono',monospace">**esto**</code> sale en negritas y <code style="font-family:'JetBrains Mono',monospace"># esto</code> es un título.</p><p>Nada más. Ni Word ni programa especial: texto que cualquier herramienta lee igual.</p></div>
+</div>
+<p style="margin-top:36px"><b>Eso es exactamente lo que armamos en la sesión 2</b>, por puesto.</p>
+
+</section>
+<section data-note="No te metas en detalle técnico. El valor es que cuando un proveedor les diga «lo conectamos por MCP», sepan que están hablando de permisos sobre sus sistemas, no de magia." id="mcp" class="alt">
+<p class="eyebrow">La palabra que vas a oír en 2027</p>
+<h2>MCP</h2>
+<div class="rule"></div>
+<p class="lead"><b>Model Context Protocol.</b> Una forma estándar de conectar la IA a tus sistemas, para que deje de adivinar y empiece a consultar lo tuyo de verdad.</p>
+<table>
+<tr><th>Sin MCP</th><th>Con MCP</th></tr>
+<tr><td class="q">Le pegas a mano lo que quieres que vea, y lo que no le pegaste, se lo inventa</td><td class="q">Consulta tu calendario, tu Drive o tu sistema de expedientes <b>con permiso y con registro</b></td></tr>
+<tr><td class="q">Te contesta. Tú haces</td><td class="q">Puede <b>hacer</b>: agendar, redactar y dejarlo listo</td></tr>
+</table>
+<p class="lead">Es lo que convierte un asistente en un <b>agente</b>. Y es la pieza técnica detrás de las sesiones 4 y 6.</p>
+<p style="margin-top:28px"><span class="tag">Para hoy</span>&nbsp;&nbsp;Basta con que reconozcas la palabra. Conectarlo a los sistemas de la notaría va aparte de este taller.</p>
+
+</section>
+<section data-note="No los leas todos. Pregunta cuáles tres les suenan más y pasa rápido. El recetario completo va en el PDF." id="casos">
+<p class="eyebrow">El recetario · lo que se repite en una notaría</p>
+<h2>Nueve casos típicos</h2>
+<div class="rule"></div>
+<table>
+<tr><th>Cuando necesitas…</th><th>Le pides…</th></tr>
+<tr><td><b>Avisar que la escritura está lista</b></td><td class="q">Correo corto, formal, con asunto, a partir de los datos que tú pegas</td></tr>
+<tr><td><b>Mandar la lista de requisitos</b></td><td class="q">Que convierta <b>tu</b> lista en un texto numerado que el cliente entienda</td></tr>
+<tr><td><b>Explicar un término a un cliente</b></td><td class="q">Que lo explique sin tecnicismos, en cinco líneas, con un ejemplo</td></tr>
+<tr><td><b>Entender un documento largo</b></td><td class="q">Resumen en puntos, y qué falta o qué está raro</td></tr>
+<tr><td><b>Reescribir un correo difícil</b></td><td class="q">El mismo mensaje, más firme o más amable, sin perder el fondo</td></tr>
+<tr><td><b>Cotizar un trámite</b></td><td class="q">Que arme el desglose a partir de <b>tu</b> tabla de aranceles</td></tr>
+<tr><td><b>Revisar lo que ya escribiste</b></td><td class="q">Que señale incoherencias y datos faltantes, sin reescribirlo</td></tr>
+<tr><td><b>Sacar pendientes de una junta</b></td><td class="q">Lista de acuerdos con responsable y fecha</td></tr>
+<tr><td><b>Contestar algo que ya contestaste</b></td><td class="q">Que use tu respuesta anterior como plantilla</td></tr>
+</table>
+<p class="foot">Los nueve, escritos completos, están en la hoja que te mandé</p>
+
+</section>
+<section data-note="Ocho minutos. Pídeles que voten el caso por el chat. Que te vean fallar en el paso 2 es la mitad del valor: así entienden que el buen prompt no sale a la primera, se arma." id="demo" class="accent" data-transition="magic">
+<p class="eyebrow">Demo en vivo · lo armamos juntos</p>
+<p class="statement">Un caso, de principio a fin.</p>
+<table style="margin-top:36px">
+<tr><td class="n">1</td><td><b>Elegimos uno de los nueve</b> <span style="font-size:24px">— el que más les suene</span></td></tr>
+<tr><td class="n">2</td><td><b>Lo escribo mal a propósito</b> <span style="font-size:24px">— y vemos qué sale</span></td></tr>
+<tr><td class="n">3</td><td><b>Le pongo las cinco piezas</b> <span style="font-size:24px">— una por una, en voz alta</span></td></tr>
+<tr><td class="n">4</td><td><b>Le doy la segunda vuelta</b> <span style="font-size:24px">— y queda la plantilla</span></td></tr>
+</table>
+<p class="lead">Lo que salga de aquí lo copian tal cual. Es el primero de sus tres.</p>
+
+</section>
+<section data-note="El recuadro rojo no es opcional, pero dilo y sigue, sin dramatizar. Es la única prohibición tajante de la sesión." id="imagenes" class="alt">
+<p class="eyebrow">No todo es texto</p>
+<h2>Cómo se pide una imagen</h2>
+<div class="rule"></div>
+<p class="lead">Mismo principio, otras piezas: <b>qué · cómo se ve · encuadre · para qué</b>.</p>
+<div class="cards">
+<div class="card bad"><p class="k">Vago</p><div class="code" style="font-size:22px">Una imagen de una<br>notaría.</div></div>
+<div class="card good"><p class="k">Específico</p><div class="code" style="font-size:20px">Ilustración plana, dos<br>colores, fondo claro.<br>Un escritorio con una<br>carpeta y una pluma,<br>visto de frente.<br>Formato horizontal, para<br>encabezar un instructivo.</div></div>
+</div>
+<p style="margin-top:36px"><b>Sirve para:</b> diagramas de un trámite, portadas de instructivos, material de capacitación.</p>
+<p style="margin-top:20px"><span class="tag" style="border-color:#B3261E;color:#B3261E">Nunca</span>&nbsp;&nbsp;Nada que pueda pasar por un documento oficial: sellos, firmas, hojas membretadas, identificaciones.</p>
+
+</section>
+<section data-note="Si se llevan los cajones, la herramienta que salga el año que entra ya saben dónde ponerla. Hoy practicamos con la 1. La 2 es la que más les va a servir y casi nadie la conoce." id="panorama" class="dark" data-transition="fade">
+<p class="eyebrow">El mapa</p>
+<h2>Todo cae en cuatro cajones</h2>
+<div class="rule"></div>
+<table>
+<tr><th>#</th><th>Familia</th><th>Qué hace</th><th>¿Gratis?</th></tr>
+<tr><td class="n">1</td><td><b>Asistentes generales</b><br><span style="font-size:23px;color:#8A94A6">ChatGPT · Claude · Gemini · Copilot</span></td><td class="q">Trabajan sobre el texto que tú les das</td><td class="q">Sí, con límites</td></tr>
+<tr><td class="n">2</td><td><b>Sobre tus documentos</b><br><span style="font-size:23px;color:#8A94A6">NotebookLM</span></td><td class="q">Responden <b>citando tu propio documento</b></td><td class="q">Sí</td></tr>
+<tr><td class="n">3</td><td><b>Legales especializadas</b><br><span style="font-size:23px;color:#8A94A6">vLex · CoCounsel · Harvey · Spellbook</span></td><td class="q">Investigación jurídica y revisión de contratos</td><td class="q"><b>No</b></td></tr>
+<tr><td class="n">4</td><td><b>Automatización de flujos</b><br><span style="font-size:23px;color:#8A94A6">Zapier · Make · n8n · Power Automate</span></td><td class="q">Conectan sistemas para que algo ocurra solo</td><td class="q">Capa gratuita corta</td></tr>
+</table>
+
+</section>
+<section data-note="DEMO 1: pega un texto largo y público, pide un resumen en tres puntos de 40 palabras. DEMO 2: pregúntale algo específico, verificable y local, pide la fuente, y compruébenlo juntos en otra pestaña." id="familia1">
+<p class="eyebrow">Familia 1</p>
+<h2>Asistentes generales</h2>
+<div class="rule"></div>
+<div class="cards">
+<div class="card good"><p class="k">Lo que sí hacen</p><p>Redactar · resumir · reescribir · cambiar el tono · traducir · ordenar.<br><br>Todo lo que sea trabajar sobre <b>un texto que yo le di</b>.</p></div>
+<div class="card bad"><p class="k">Lo que no hacen</p><p>Consultar. No tienen una base de datos detrás: <b>predicen</b> qué palabra sigue.<br><br>Cuando no saben, <b>no avisan</b>.</p></div>
+</div>
+
+</section>
+<section data-note="Ésta es la frase que se queda toda la sesión. Si por mala suerte la DEMO 2 acierta: &quot;esta vez le atinó, y ése es el problema: no avisa cuándo no&quot;. Luego pregunta algo todavía más específico." id="regla" class="accent" data-transition="magic">
+<p class="eyebrow">La regla del día</p>
+<p class="statement">Sirve para redactar.<br>No sirve para averiguar.</p>
+<p class="lead"><b>Verifica todo lo que afirme.</b></p>
+<p class="foot">Si una escritura sale con un dato inventado, el que responde no es la máquina</p>
+
+</section>
+<section data-note="Haz la MISMA pregunta de la DEMO 2. Haz clic en la cita. Que vean el párrafo subrayado. Éste es el momento más valioso de la sesión: resuelve lo que acabas de romper." id="familia2" class="dark">
+<p class="eyebrow">Familia 2 · y es gratis</p>
+<h2>NotebookLM</h2>
+<div class="rule"></div>
+<p class="lead">No contesta de memoria. Contesta <b>leyendo los documentos que tú subiste</b>, y cada frase trae un número que te manda al párrafo exacto de dónde salió.</p>
+<div class="cards">
+<div class="card"><p class="k">También se llama</p><p>Gemini Notebook. Lo abres con tu cuenta de Google, sin pagar.</p></div>
+<div class="card"><p class="k">La diferencia</p><p>Esto <b>sí</b> sirve para averiguar, dentro de lo que tú le diste.</p></div>
+</div>
+
+</section>
+<section data-note="Con 50 documentos por cuaderno y 100 cuadernos les sobra. Si sobran 30 segundos, enseña el resumen en audio: para capacitar a quien entra nuevo es oro. No te claves." id="cuaderno">
+<p class="eyebrow">Un cuaderno por tipo de trámite</p>
+<h2>Qué cabe dentro</h2>
+<div class="rule"></div>
+<div style="display:flex;gap:48px;margin-top:40px">
+<div style="flex:1">
+<ul>
+<li>La ley del notariado y su reglamento</li>
+<li>Los criterios y circulares que ya sigues</li>
+<li><b>Tus propios formatos y machotes</b></li>
+<li>Las listas de requisitos por trámite</li>
+<li>Los manuales internos</li>
+</ul>
+</div>
+<div style="flex:1">
+<table>
+<tr><th colspan="2">Cuenta gratuita</th></tr>
+<tr><td><b>50</b></td><td class="q">fuentes por cuaderno</td></tr>
+<tr><td><b>100</b></td><td class="q">cuadernos</td></tr>
+<tr><td><b>200 MB</b></td><td class="q">por documento</td></tr>
+<tr><td><b>Tandas</b></td><td class="q">el chat se repone cada pocas horas, con tope semanal</td></tr>
+</table>
+</div>
+</div>
+<p style="margin-top:44px"><span class="tag">Ojo</span>&nbsp;&nbsp;Sigue siendo subir documentos a Google. Lo que no deba salir de la notaría, tampoco entra aquí.</p>
+
+</section>
+<section data-note="Se nombran para que sepan qué les están vendiendo cuando se las ofrezcan. Si alguien pide número exacto: &quot;se los consigo por escrito&quot;. No lo inventes en vivo." id="familia3" class="alt">
+<p class="eyebrow">Familia 3 · ninguna entra en este taller</p>
+<h2>Las legales, y lo que cuestan</h2>
+<div class="rule"></div>
+<table>
+<tr><th>Herramienta</th><th>Para qué</th><th>Precio reportado</th></tr>
+<tr><td><b>vLex Vincent</b></td><td class="q">Investigación jurídica en español, muchas jurisdicciones. Parte de Clio</td><td class="q">Por cotización; hay prueba gratis</td></tr>
+<tr><td><b>CoCounsel</b></td><td class="q">Investigación y revisión, con Westlaw detrás</td><td class="q">Cientos de USD al mes por usuario</td></tr>
+<tr><td><b>Harvey</b></td><td class="q">Despachos grandes y áreas corporativas</td><td class="q">Por cotización; de los más caros</td></tr>
+<tr><td><b>Lexis+ AI</b></td><td class="q">Investigación con el contenido de LexisNexis</td><td class="q">Por cotización</td></tr>
+<tr><td><b>Spellbook</b></td><td class="q">Redacción y revisión de contratos <b>dentro de Word</b></td><td class="q">Suscripción mensual por usuario</td></tr>
+</table>
+<p style="margin-top:36px">Las dos más cercanas a tu trabajo: <b>vLex</b>, por idioma y jurisdicción, y <b>Spellbook</b>, porque vive donde ya escribes.</p>
+<p class="foot">Precios de comparativas públicas de 2026 · cambian seguido</p>
+
+</section>
+<section data-note="Dejar un flujo corriendo en producción va aparte del taller: lleva licencias de pago y conexiones a sus sistemas. Se cotiza por separado. Dilo claro y sin rodeos." id="familia4">
+<p class="eyebrow">Familia 4 · sesiones 4 y 6</p>
+<h2>Automatización: no es IA, es tubería</h2>
+<div class="rule"></div>
+<div class="code">Cuando llegue un correo con <span class="c">[esta palabra]</span><br>&nbsp;&nbsp;→ crea la tarea<br>&nbsp;&nbsp;→ avisa en el grupo<br>&nbsp;&nbsp;→ agenda el recordatorio</div>
+<p class="lead">La IA puede ir <b>en medio</b> de esa tubería — redactando el aviso — pero no la sustituye.</p>
+<div class="cards">
+<div class="card"><p class="k">Zapier</p><p>El más fácil de empezar</p></div>
+<div class="card"><p class="k">Make</p><p>Más barato por volumen</p></div>
+<div class="card"><p class="k">n8n</p><p>Se instala en servidor propio</p></div>
+<div class="card"><p class="k">Power Automate</p><p>Si ya tienes Microsoft 365</p></div>
+</div>
+
+</section>
+<section data-note="Este es el ajuste de tono que pidió Leo: la información notarial no es toda secreta. El criterio fino lo fija el titular en la sesión 2; hoy basta con que distingan las dos columnas." id="privacidad">
+<p class="eyebrow">La raya, sin dramatismos</p>
+<h2>Qué es público y qué no</h2>
+<div class="rule"></div>
+<p class="lead">Buena parte de lo que pasa por tus manos <b>acaba siendo público</b>: el acto se inscribe, el registro da publicidad. No todo lo que tocas es secreto, y tratarlo como si lo fuera te deja sin usar la herramienta.</p>
+<div class="cards">
+<div class="card good"><p class="k">Normalmente sin problema</p><ul style="margin-top:8px">
+<li>Textos y criterios ya publicados</li>
+<li>Preguntas de procedimiento general</li>
+<li>Tus formatos y machotes, en blanco</li>
+<li>Un caso contado en abstracto, sin nombres</li>
+</ul></div>
+<div class="card bad"><p class="k">Esto sí se cuida</p><ul style="margin-top:8px">
+<li>Datos de los comparecientes: nombre, CURP, RFC, domicilio</li>
+<li>Identificaciones y sus fotos</li>
+<li>Borradores antes de firmarse</li>
+<li>Lo que el cliente contó en la entrevista</li>
+</ul></div>
+</div>
+
+</section>
+<section data-note="Ésta es LA diapositiva práctica de la sesión. Si puedes, compárteles pantalla y hazlo en vivo en tu propia cuenta. Que lo hagan en el momento, no de tarea." id="desactivar" class="dark">
+<p class="eyebrow">Dos minutos, hoy, en tu cuenta</p>
+<h2>Apaga el entrenamiento</h2>
+<div class="rule"></div>
+<p class="lead">Lo más útil que puedes hacer hoy no es dejar de usarla: es decirle que <b>no aprenda de lo que escribes</b>. Es un interruptor, y en cuentas gratuitas suele venir encendido.</p>
+<table>
+<tr><th>Herramienta</th><th>Dónde está</th><th>Qué apagas</th></tr>
+<tr><td><b>ChatGPT</b></td><td class="q">Configuración → Controles de datos</td><td class="q">«Mejorar el modelo para todos»</td></tr>
+<tr><td><b>Claude</b></td><td class="q">Configuración → Privacidad</td><td class="q">«Ayudar a mejorar Claude»</td></tr>
+<tr><td><b>Gemini</b></td><td class="q">Configuración → Actividad de las apps</td><td class="q">«Mantener actividad»</td></tr>
+<tr><td><b>Copilot</b></td><td class="q">Perfil → Privacidad</td><td class="q">Entrenamiento con la actividad de conversación</td></tr>
+</table>
+<p style="margin-top:32px"><span class="tag">Dos avisos</span>&nbsp;&nbsp;Si le das pulgar arriba o abajo a una respuesta, <b>esa</b> conversación igual se puede revisar. Y las cuentas de empresa suelen venir ya excluidas.</p>
+<p class="foot">Los menús cambian seguido · si no lo encuentras, busca «entrenamiento» en la ayuda de la app</p>
+
+</section>
+<section data-note="A los 8 minutos, &quot;mitad&quot;. A los 13, &quot;tres minutos, cierren el tercero&quot;. Mientras corren, entra al documento y elige a dos para compartir: uno que salió bien y uno que se rompió. Avísales por chat privado, no los agarres en frío." id="practica" class="dark" data-transition="push">
+<p class="eyebrow">Su turno</p>
+<p class="big">16:00</p>
+<h2>Tres prompts tuyos</h2>
+<div class="rule"></div>
+<ul>
+<li>Con las <b>cinco partes</b>, en tu hoja</li>
+<li>Uno tiene que ser <b>del proceso que escribiste al principio</b></li>
+<li>Córrelos en la herramienta que tengas. Hoy da igual cuál</li>
+<li><b>Dale una segunda vuelta a uno de los tres</b></li>
+<li>Anota si sirvió. Si no sirvió, también cuenta</li>
+</ul>
+<p class="lead"><b>Con datos inventados. Corchetes.</b></p>
+
+</section>
+<section data-note="Nada más. Una tarea grande no se hace; una pequeña sí, y es la que convierte la sesión en hábito." id="cierre">
+<p class="eyebrow">Cierre</p>
+<h2>La tarea, y es pequeña a propósito</h2>
+<div class="rule"></div>
+<p class="statement" style="font-size:54px">Usa <b>uno</b> de tus tres prompts, <b>tres veces</b>, en trabajo de verdad.</p>
+<p class="lead">Si a la tercera te sigue sirviendo, ya cambiaste tu manera de trabajar. Si se rompe, tráelo roto.</p>
+<div class="cards">
+<div class="card"><p class="k">Dos minutos más, hoy</p><p>Revisa la configuración de privacidad de tu cuenta. Viene en la hoja que te mandé.</p></div>
+</div>
+
+</section>
+<section data-note="Cierra nombrando el puente con la sesión 2 para que el entregable de la hoja no parezca perdido." id="siguiente" class="dark">
+<p class="eyebrow">Sesión 2</p>
+<h2>De tres prompts a una biblioteca</h2>
+<div class="rule"></div>
+<ul>
+<li>Organizada <b>por puesto</b>: el de un escriturista no es el de recepción</li>
+<li>En un espacio compartido, sin reescribirlos cada vez</li>
+<li>Y ahí cerramos la hoja de <b>qué no se sube</b>, ya acordada</li>
+</ul>
+<p class="lead" style="margin-top:60px">Gracias.</p>
+<p class="foot">Helgen Technologies · leo@helgen.tech</p>
+
+</section>
+</div>
+<div id="bar">
+ <button id="prev">←</button><span id="num"><b>01</b> / 41</span><button id="next">→</button>
+ <span style="flex:1"></span>
+ <button id="nbtn">Notas</button><button id="fbtn">Pantalla completa</button>
+ <span style="opacity:.6">← → · F · N · Inicio</span>
+</div>
+<div id="notes"></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],stage=document.getElementById('stage'),
+ num=document.getElementById('num'),notes=document.getElementById('notes');
+let i=0;
+function fit(){const s=Math.min(innerWidth/1920,(innerHeight-46)/1080);
+ stage.style.transform='scale('+s+')';
+ stage.style.left=((innerWidth-1920*s)/2)+'px';
+ stage.style.top=Math.max(0,((innerHeight-46-1080*s)/2))+'px';}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));
+ S.forEach((s,k)=>s.classList.toggle('on',k===i));
+ num.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b> / '+String(S.length).padStart(2,'0');
+ notes.textContent=S[i].dataset.note||'(sin notas)';
+ try{location.hash='slide='+(i+1);}catch(e){}}
+addEventListener('resize',fit);
+document.getElementById('prev').onclick=()=>go(i-1);
+document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('nbtn').onclick=()=>notes.classList.toggle('on');
+document.getElementById('fbtn').onclick=full;
+function full(){if(document.fullscreenElement)document.exitFullscreen();
+ else document.documentElement.requestFullscreen();}
+document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('full',!!document.fullscreenElement);setTimeout(fit,80);});
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(i+1);}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1);}
+ else if(e.key==='Home'){go(0);} else if(e.key==='End'){go(S.length-1);}
+ else if(e.key==='f'||e.key==='F'){full();}
+ else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+ if(e.target.closest('a,button'))return; go(i+1);});
+addEventListener('hashchange',()=>{const m=/^#slide=(\d+)$/.exec(location.hash);
+ if(m&&parseInt(m[1])-1!==i)go(parseInt(m[1])-1);});
+let tx=null;
+addEventListener('touchstart',e=>tx=e.changedTouches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;
+ if(Math.abs(dx)>50)go(dx<0?i+1:i-1);tx=null;},{passive:true});
+const h=/^#slide=(\d+)$/.exec(location.hash);
+fit();go(h?parseInt(h[1])-1:0);
+</script></body></html>
