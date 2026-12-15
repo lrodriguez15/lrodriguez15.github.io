@@ -732,3 +732,103 @@ html[data-lang="en"] .lang-es, html[data-lang="es"] .lang-en { display: none; }
   text-transform: uppercase; letter-spacing: .14em; color: var(--teal); margin-bottom: .5rem;
 }
 .empty-state p { font-size: .92rem; color: var(--muted); margin: .4rem 0; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DECK VIEWER — Beamer PDFs rendered as slides on the page (js/deck.js)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.deck {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); box-shadow: var(--shadow);
+  margin: 1.2rem 0; overflow: hidden; position: relative;
+}
+.deck:focus { outline: none; }
+.deck:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.deck-stage {
+  position: relative; background: var(--bg-alt);
+  min-height: 220px; display: flex; align-items: center; justify-content: center;
+}
+.deck-canvas { display: block; width: 100%; height: auto; }
+.deck:not(.is-ready) .deck-canvas { display: none; }
+
+.deck-msg {
+  margin: 0; padding: 2.5rem 1.5rem; text-align: center;
+  font-family: var(--font-mono); font-size: .78rem; color: var(--muted);
+}
+.deck.is-failed .deck-msg { color: var(--text); }
+
+/* Big click targets over the slide, revealed on hover or focus */
+.deck-arrow {
+  position: absolute; top: 0; bottom: 0; width: 16%;
+  border: 0; background: transparent; cursor: pointer;
+  color: #fff; font-size: 2rem; line-height: 1; opacity: 0;
+  transition: opacity .15s, background .15s;
+  display: flex; align-items: center; justify-content: center;
+}
+.deck-arrow-prev { left: 0; }
+.deck-arrow-next { right: 0; }
+.deck:not(.is-ready) .deck-arrow { display: none; }
+.deck-stage:hover .deck-arrow { opacity: .55; }
+.deck-arrow:hover { opacity: 1 !important; background: rgba(21,31,53,.28); }
+.deck-arrow:focus-visible { opacity: 1; outline: 2px solid var(--accent); outline-offset: -4px; }
+@media (hover: none) { .deck-arrow { display: none !important; } }
+
+.deck-bar {
+  display: flex; align-items: center; gap: .45rem; flex-wrap: wrap;
+  padding: .7rem .85rem; border-top: 1px solid var(--border-soft); background: var(--surface);
+}
+.deck-gap { flex: 1 1 auto; }
+.deck-count {
+  font-family: var(--font-mono); font-size: .76rem; color: var(--muted);
+  letter-spacing: .06em; padding: 0 .3rem; white-space: nowrap;
+}
+.deck-count b { color: var(--accent); font-weight: 600; }
+
+.deck-btn {
+  font-family: var(--font-mono); font-size: .68rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .1em;
+  background: transparent; color: var(--muted);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: .36rem .75rem; cursor: pointer; line-height: 1;
+  text-decoration: none; white-space: nowrap;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.deck-btn:hover {
+  color: var(--accent); border-color: var(--accent);
+  background: var(--accent-wash); text-decoration: none;
+}
+
+/* Index overlay */
+.deck-index {
+  border-top: 1px solid var(--border-soft); background: var(--bg-alt);
+  max-height: 340px; overflow-y: auto; padding: .9rem;
+}
+.deck-thumbs {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: .7rem;
+}
+.deck-thumb {
+  border: 1px solid var(--border); border-radius: 3px; background: var(--surface);
+  padding: 0; cursor: pointer; overflow: hidden; position: relative; display: block;
+  transition: border-color .15s, transform .12s;
+}
+.deck-thumb canvas { display: block; width: 100%; height: auto; }
+.deck-thumb span {
+  position: absolute; left: 0; bottom: 0;
+  font-family: var(--font-mono); font-size: .58rem; font-weight: 600;
+  color: #fff; background: rgba(21,31,53,.78); padding: .1rem .35rem;
+}
+.deck-thumb:hover { border-color: var(--accent); transform: translateY(-1px); }
+.deck-thumb.is-cur { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-wash); }
+.deck-thumb.is-cur span { background: var(--accent); }
+
+/* Fullscreen: centre the slide on a dark field */
+.deck:fullscreen { display: flex; flex-direction: column; background: #0b1220; border: 0; }
+.deck:fullscreen .deck-stage { flex: 1; min-height: 0; padding: 1.5rem; }
+.deck:fullscreen .deck-canvas { width: auto; max-width: 100%; max-height: 100%; }
+.deck:fullscreen .deck-index { max-height: 45vh; }
+
+@media (max-width: 680px) {
+  .deck-bar { gap: .35rem; padding: .6rem; }
+  .deck-btn { padding: .34rem .6rem; font-size: .64rem; letter-spacing: .08em; }
+  .deck-thumbs { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+}
