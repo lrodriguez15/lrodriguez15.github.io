@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Sesión 2 · Workshop de IA — Notaría 31</title>
+<meta name="description" content="Presentación de la sesión 2 del Workshop de IA para la Notaría 31: el Proyecto de la notaría, la biblioteca de prompts por puesto y el correo conectado."/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap"/>
+<style>
+:root{
+  --ink:#151F35; --paper:#F7F5F0; --paper2:#EEEAE0;
+  --orange:#D97757; --orange-dk:#B1552F; --teal:#0A7260; --teal-br:#0AC5A8;
+  --body:#4A5568; --body-dk:#C3CCDA;
+}
+section{background:var(--paper);color:var(--ink);font-family:'Inter',Arial,sans-serif;padding:128px}
+section.dark{background:var(--ink);color:var(--paper)}
+section.alt{background:var(--paper2)}
+section.accent{background:var(--orange);color:#1B1008}
+h1,h2,h3{font-family:'League Spartan','Trebuchet MS',sans-serif;margin:0}
+h1{font-size:104px;font-weight:800;line-height:1.02;letter-spacing:-.03em}
+h2{font-size:64px;font-weight:700;line-height:1.08;letter-spacing:-.025em}
+h3{font-size:34px;font-weight:600;line-height:1.2}
+p{margin:0;font-size:30px;line-height:1.5;color:var(--body)}
+section.dark p{color:var(--body-dk)}
+section.accent p{color:#3B1C0C}
+.eyebrow{font-size:24px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-dk);margin:0 0 28px}
+section.dark .eyebrow{color:var(--orange)}
+section.accent .eyebrow{color:#5C2A12}
+.rule{width:96px;height:8px;background:var(--orange);border-radius:4px;margin:32px 0 40px}
+.lead{font-size:38px;line-height:1.4;max-width:1300px;margin-top:36px}
+.foot{position:absolute;left:128px;bottom:64px;font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:#6B7280}
+section.dark .foot{color:#8A94A6}
+section.accent .foot{color:#5C2A12}
+ul{margin:36px 0 0;padding-left:40px}
+li{font-size:30px;line-height:1.45;color:var(--body);margin-bottom:20px}
+section.dark li{color:var(--body-dk)}
+li::marker{color:var(--orange)}
+table{width:100%;border-collapse:collapse;margin-top:40px}
+th{font-family:'League Spartan',sans-serif;font-size:22px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);text-align:left;padding:0 20px 18px 0;border-bottom:3px solid var(--ink)}
+section.dark th{color:var(--teal-br);border-bottom-color:var(--paper)}
+td{font-size:27px;line-height:1.35;color:var(--ink);padding:20px 20px 20px 0;border-bottom:1px solid #D6D0C4;vertical-align:top}
+section.dark td{color:var(--paper);border-bottom-color:#2E3A52}
+td.n{font-family:'League Spartan',sans-serif;font-weight:700;color:var(--orange-dk);width:70px}
+section.dark td.n{color:var(--orange)}
+td.q{color:var(--body);font-size:25px}
+section.dark td.q{color:var(--body-dk)}
+.cards{display:flex;gap:28px;margin-top:48px}
+.card{flex:1;background:#FFFEFB;border:1px solid #DED8CA;border-left:7px solid var(--orange);border-radius:8px;padding:36px 32px}
+section.dark .card{background:#1B2540;border-color:#2E3A52;border-left-color:var(--orange)}
+.card .k{font-size:22px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 16px}
+section.dark .card .k{color:var(--teal-br)}
+.card p{font-size:25px;line-height:1.4;margin-top:14px}
+.big{font-size:150px;font-weight:800;font-family:'League Spartan',sans-serif;line-height:1;letter-spacing:-.04em;color:var(--orange)}
+.statement{font-size:76px;font-weight:800;font-family:'League Spartan',sans-serif;line-height:1.1;letter-spacing:-.03em;max-width:1500px}
+.code{background:#1B2540;color:#E7E2DA;border-radius:10px;padding:32px 36px;font-family:'Courier New',monospace;font-size:25px;line-height:1.5;margin-top:32px}
+.code .c{color:var(--teal-br)}
+.bad{border-left:7px solid #B3261E}
+.good{border-left:7px solid var(--teal)}
+.tag{display:inline-block;font-size:21px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:99px;padding:8px 22px;border:2px solid var(--teal);color:var(--teal)}
+
+/* Retrato del instructor */
+.retrato{display:flex;gap:56px;align-items:center;margin-top:44px}
+.retrato img{width:420px;height:420px;object-fit:cover;border-radius:12px;flex:0 0 auto;
+  box-shadow:0 24px 60px -28px rgba(0,0,0,.7)}
+.retrato .bio{flex:1}
+.retrato .bio p{font-size:28px;line-height:1.5;margin-bottom:18px}
+.retrato .credenciales{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.retrato .credenciales span{font-family:'League Spartan',sans-serif;font-size:21px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;border:2px solid var(--teal);color:var(--teal);
+  border-radius:99px;padding:8px 20px}
+section.dark .retrato .credenciales span{border-color:var(--teal-br);color:var(--teal-br)}
+
+
+/* ── Entradas animadas: cada diapositiva arma sus piezas al llegar ───────── */
+@keyframes sube{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes entra{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes crece{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:none}}
+#stage>section.on>*{animation:sube .52s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on>*:nth-child(1){animation-delay:.04s}
+#stage>section.on>*:nth-child(2){animation-delay:.13s}
+#stage>section.on>*:nth-child(3){animation-delay:.21s}
+#stage>section.on>*:nth-child(4){animation-delay:.29s}
+#stage>section.on>*:nth-child(5){animation-delay:.36s}
+#stage>section.on>*:nth-child(6){animation-delay:.43s}
+#stage>section.on>*:nth-child(n+7){animation-delay:.5s}
+#stage>section.on .rule{animation:crece .5s cubic-bezier(.2,.75,.3,1) both .22s;transform-origin:left}
+#stage>section.on .cards>*{animation:sube .5s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on .cards>*:nth-child(1){animation-delay:.34s}
+#stage>section.on .cards>*:nth-child(2){animation-delay:.45s}
+#stage>section.on .cards>*:nth-child(3){animation-delay:.56s}
+#stage>section.on .cards>*:nth-child(4){animation-delay:.67s}
+#stage>section.on table tr{animation:entra .42s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on table tr:nth-child(1){animation-delay:.3s}
+#stage>section.on table tr:nth-child(2){animation-delay:.39s}
+#stage>section.on table tr:nth-child(3){animation-delay:.48s}
+#stage>section.on table tr:nth-child(4){animation-delay:.57s}
+#stage>section.on table tr:nth-child(5){animation-delay:.66s}
+#stage>section.on table tr:nth-child(6){animation-delay:.75s}
+#stage>section.on table tr:nth-child(n+7){animation-delay:.82s}
+#stage>section.on ul>li{animation:entra .42s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on ul>li:nth-child(1){animation-delay:.32s}
+#stage>section.on ul>li:nth-child(2){animation-delay:.41s}
+#stage>section.on ul>li:nth-child(3){animation-delay:.5s}
+#stage>section.on ul>li:nth-child(4){animation-delay:.59s}
+#stage>section.on ul>li:nth-child(n+5){animation-delay:.67s}
+body.sin-anim #stage *{animation:none !important}
+@media (prefers-reduced-motion: reduce){#stage *{animation:none !important}}
+
+html,body{margin:0;padding:0;background:#0b1220;height:100%;overflow:hidden}
+#stage{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:top left}
+#stage>section{position:absolute;inset:0;display:none;width:1920px;height:1080px;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;
+ padding:10px 16px;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);z-index:10;
+ font-family:'League Spartan',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8A94A6}
+#bar button{font:inherit;background:transparent;color:#8A94A6;border:1px solid #2E3A52;
+ border-radius:99px;padding:7px 14px;cursor:pointer}
+#bar button:hover{color:#D97757;border-color:#D97757}
+#num b{color:#D97757}
+#notes{position:fixed;right:0;bottom:46px;width:30%;max-height:40%;overflow:auto;display:none;
+ background:rgba(21,31,53,.97);color:#CDD5E2;padding:18px 20px;font-family:Inter,sans-serif;
+ font-size:14px;line-height:1.55;border-left:3px solid #D97757;z-index:11}
+#notes.on{display:block}
+body.full #bar{opacity:0;transition:opacity .3s} body.full #bar:hover{opacity:1}
+</style></head>
+<body>
+<div id="stage">
+<section data-note="Arranca en cuanto entren. Hoy salen dos cosas: la biblioteca de prompts de la notaría y el correo conectado. Antes de nada: ¿el titular ya validó la hoja? Si sí, el bloque de la hoja baja a cinco minutos." id="cover" class="dark" data-transition="fade">
+<p class="eyebrow">Helgen Technologies · Notaría 31</p>
+<h1>El Proyecto<br>y el correo conectado</h1>
+<div class="rule"></div>
+<p class="lead">Sesión 2 de 6 — dejar de explicarle quién eres cada vez, y dejar de copiar y pegar correo a mano.</p>
+<p class="foot">Dr. Leopoldo Rodríguez</p>
+</section>
+<section data-note="Esto es lo comprometido en la propuesta para esta sesión. Dilo claro: hoy sale entregable, no nada más explicación." id="hoy">
+<p class="eyebrow">Sesión 2 · lo de hoy</p>
+<h2>Lo que sale hoy</h2>
+<div class="rule"></div>
+<div class="cards">
+<div class="card"><p class="k">El entregable</p><h3>Tu Proyecto,<br>con tu biblioteca</h3><p>Un espacio por puesto, con las reglas de la notaría escritas una sola vez y tus prompts guardados dentro.</p></div>
+<div class="card good"><p class="k">Lo nuevo</p><h3>El correo<br>conectado</h3><p>Que la herramienta busque, lea, redacte y etiquete en tu bandeja, sin que copies nada a mano.</p></div>
+<div class="card"><p class="k">Lo pendiente</p><h3>La hoja,<br>cerrada</h3><p>«Qué no se sube», lista y con responsable para llevarla al titular.</p></div>
+</div>
+</section>
+<section data-note="Dedícale tiempo real al que falló. Arreglar uno en vivo enseña más que cualquier diapositiva, y le enseña al grupo que traer lo roto tiene premio, no regaño." id="tarea" class="alt">
+<p class="eyebrow">Primero</p>
+<h2>¿Funcionó tres veces?</h2>
+<div class="rule"></div>
+<p class="lead">La tarea era usar un prompt tuyo tres veces, en trabajo de verdad.</p>
+<p style="margin-top:40px"><span class="tag">¿A quién le salió?</span>&nbsp;&nbsp;<span class="tag" style="border-color:#B1552F;color:#B1552F">¿A quién se le rompió?</span></p>
+<p class="lead">El que se rompió es el que más nos sirve. Tráelo: lo arreglamos aquí en dos minutos.</p>
+<p class="foot">Repaso · 6 min</p>
+</section>
+<section data-note="No abras conectando el correo aunque sea lo vistoso. Este orden es el argumento profesional de todo el taller: la herramienta se adapta al criterio de la notaría, no al revés." id="orden" class="dark" data-transition="push">
+<p class="eyebrow">Por qué en este orden</p>
+<h2>El criterio va antes<br>que el conector</h2>
+<div class="rule"></div>
+<p class="lead">Conectar la bandeja no es pegar un texto. Hasta ahora tú decidías, párrafo por párrafo, qué veía la herramienta.</p>
+<p class="lead">Conectada, puede leer <b>lo que haya ahí dentro</b>: correos de comparecientes, identificaciones adjuntas, borradores sin firmar.</p>
+<p class="lead"><b>Por eso hoy: primero la hoja. Luego el Proyecto. Al final el conector, y en cuenta de prueba.</b></p>
+<p class="foot">4 min</p>
+</section>
+<section data-note="Cronómetro, 14 minutos. A los 7 di «mitad». No corrijas mientras llenan: la discusión viene después, y sólo sobre los renglones donde haya desacuerdo." id="hoja">
+<p class="eyebrow">Ejercicio · documento compartido</p>
+<h2>«Qué no se sube»</h2>
+<div class="rule"></div>
+<p class="lead">Quince tipos de información que pasan por sus manos. Marca dónde crees que va cada una.</p>
+<p class="lead">No busques la respuesta correcta. Quiero ver dónde <b>no coincidimos</b>: ahí está la regla que falta escribir.</p>
+<div class="code" style="margin-top:40px">14 minutos &nbsp;·&nbsp; todos en el mismo documento &nbsp;·&nbsp; una fila cada quien</div>
+<p class="foot">Entregable pendiente de la sesión 1</p>
+</section>
+<section data-note="Esa última línea es la que más se les olvida. Insiste: anonimizar es quitar la combinación que identifica, no sólo el nombre." id="columnas" class="alt">
+<p class="eyebrow">Las tres columnas</p>
+<h2>Nunca · Sólo sin datos · Libre</h2>
+<table>
+<tr><th>Columna</th><th>Qué significa</th><th>Ejemplo</th></tr>
+<tr><td><b>Nunca</b></td><td class="q">No entra, en ninguna herramienta, de ninguna forma</td><td class="q">Identificaciones y sus fotos</td></tr>
+<tr><td><b>Sólo sin datos</b></td><td class="q">Entra reescrito en abstracto, sin nada que identifique</td><td class="q">Un caso típico para consultar el procedimiento</td></tr>
+<tr><td><b>Libre</b></td><td class="q">Entra tal cual, sin pensarlo</td><td class="q">Preguntas de procedimiento general</td></tr>
+</table>
+<p class="lead">Ojo con «sin datos»: no basta quitar el nombre si quedan la fecha, el inmueble y el monto.</p>
+<p class="foot">Criterio de la casa</p>
+</section>
+<section data-note="Pide por nombre a una persona responsable de llevarle la hoja al titular. Si no tiene dueño, no pasa. Anótalo en el documento compartido delante de ellos." id="disputa">
+<p class="eyebrow">Donde no coincidimos</p>
+<h2>Los renglones difíciles</h2>
+<table>
+<tr><th>Renglón</th><th>Dónde suele caer</th></tr>
+<tr><td>Borrador de escritura sin nombres</td><td><b style="color:#0A7260">Sólo sin datos</b></td></tr>
+<tr><td>Un correo de un cliente, tal cual</td><td><b style="color:#B1552F">Nunca</b></td></tr>
+<tr><td>Ese mismo correo, reescrito en abstracto</td><td><b style="color:#0A7260">Sólo sin datos</b></td></tr>
+<tr><td>Pregunta de procedimiento general</td><td><b style="color:#0A7260">Libre</b></td></tr>
+<tr><td>Identificaciones y sus fotos</td><td><b style="color:#B1552F">Nunca, sin matices</b></td></tr>
+</table>
+<p class="lead">Esto es de la notaría, no mío. Va al titular, y cuando lo valide es la regla de la casa.</p>
+<p class="foot">Alguien tiene que llevarlo</p>
+</section>
+<section data-note="Este es el concepto que cambia su día a día. No lo apures. Si sólo se llevan una cosa de la sesión, que sea ésta." id="proyecto" class="dark">
+<p class="eyebrow">El concepto de hoy</p>
+<h2>Un Proyecto</h2>
+<div class="rule"></div>
+<p class="lead">Hasta ahora, cada chat empezaba de cero: le explicabas quién eres, cómo escribe la notaría y qué no debe hacer.</p>
+<p class="statement" style="color:#D97757;margin-top:40px">Cada vez.</p>
+<p class="lead">Un Proyecto es escribir todo eso <b>una sola vez</b>. Cada chat que abras dentro ya viene con esas reglas puestas.</p>
+<p class="foot">5 min</p>
+</section>
+<section data-note="Recalca lo último. La biblioteca sirve si está donde se trabaja, no en un documento que nadie vuelve a abrir." id="trescosas">
+<p class="eyebrow">Qué lleva dentro</p>
+<h2>Tres cosas</h2>
+<div class="rule"></div>
+<div class="cards">
+<div class="card"><p class="k">Siempre</p><h3>Instrucciones</h3><p>Cómo debe comportarse. El tono de la notaría y lo que nunca debe hacer.</p></div>
+<div class="card good"><p class="k">A la mano</p><h3>Archivos</h3><p>Listas de requisitos, machotes, correos tuyos de ejemplo.</p></div>
+<div class="card"><p class="k">Cada asunto</p><h3>Chats</h3><p>Cada conversación dentro, todas con las mismas reglas puestas.</p></div>
+</div>
+<p class="lead">Y aquí es donde van a vivir tus prompts. No en una libreta: <b>dentro del Proyecto, donde se usan.</b></p>
+<p class="foot">claude.ai/projects</p>
+</section>
+<section data-note="Léelas en voz alta mientras las pegas en tu Proyecto de ejemplo. Las dos últimas son las importantes: [FALTA] en vez de inventar, y nunca enviar." id="base" class="alt">
+<p class="eyebrow">Copia esto tal cual</p>
+<h2>Las instrucciones base</h2>
+<div class="code" style="font-size:24px;margin-top:36px">Eres asistente de una notaría pública en Querétaro, México.<br><br><span class="c">Cómo escribes:</span><br>- Formal pero cercano. Usted, nunca tú.<br>- Frases cortas. Si una pasa de dos renglones, pártela.<br><br><span class="c">Lo que NUNCA haces:</span><br>- No inventas requisitos, plazos, montos ni artículos.<br>- Si un dato no está en lo que te di, escribes [FALTA].<br>- No afirmas nada sobre la ley: [VERIFICAR CON EL TITULAR].<br>- No envías nada. Preparas el borrador y yo decido.</div>
+<p class="lead" style="font-size:26px">Completas en la hoja «Proyectos para el correo». Van en los cuatro Proyectos.</p>
+<p class="foot">Instrucciones base</p>
+</section>
+<section data-note="Pasea por el documento compartido mientras trabajan. Al que no le salga, que comparta pantalla treinta segundos. No lo resuelvas tú en privado: que lo vean todos." id="crear">
+<p class="eyebrow">Ahora ustedes · 10 min</p>
+<h2>Crea el tuyo</h2>
+<table>
+<tr><td class="n">1</td><td>Entra a <b>claude.ai/projects</b> y dale <b>Crear proyecto</b></td></tr>
+<tr><td class="n">2</td><td>Nómbralo <b>Notaría 31 — tu puesto</b></td></tr>
+<tr><td class="n">3</td><td>Pega las instrucciones base de la hoja</td></tr>
+<tr><td class="n">4</td><td>Sube un archivo que ya tengas: una lista de requisitos</td></tr>
+<tr><td class="n">5</td><td>Abre un chat dentro y pregúntale algo que sólo pueda contestar con ese archivo</td></tr>
+</table>
+<p class="foot">Ellos trabajan</p>
+</section>
+<section data-note="Lo de ChatGPT está en disputa entre las fuentes públicas: unas dicen que el conector es sólo de pago, otra que ya viene en gratuito. No lo afirmes: que cada quien lo compruebe en su cuenta y lo anotamos." id="planes">
+<p class="eyebrow">Conectar el correo</p>
+<h2>Cuál conviene, y qué cuesta</h2>
+<table>
+<tr><th>Herramienta</th><th>¿Lee tu correo?</th><th>¿En cuenta gratuita?</th></tr>
+<tr><td><b>Claude</b></td><td class="q">Sí, Gmail</td><td><b style="color:#0A7260">Sí, con límites de uso</b></td></tr>
+<tr><td><b>ChatGPT</b></td><td class="q">Sí, Gmail</td><td class="q">Depende del plan: compruébalo</td></tr>
+<tr><td><b>Gemini</b></td><td class="q">Sí, dentro de Gmail</td><td class="q">Con topes</td></tr>
+<tr><td><b>Copilot</b></td><td class="q">Sí, Outlook</td><td class="q">Con licencia de Microsoft 365</td></tr>
+</table>
+<p class="lead">Hoy empezamos con <b>Claude</b>: es la que funciona gratis y la que sabe manejar <b>etiquetas</b>.</p>
+<p class="foot">Sin comprar nada</p>
+</section>
+<section data-note="Compártelo en pantalla y hazlo despacio, con tu cuenta de prueba. Dilo en voz alta: «ésta es una cuenta de prueba, no la de Helgen»." id="pasos" class="alt">
+<p class="eyebrow">En vivo</p>
+<h2>Claude + Gmail</h2>
+<table>
+<tr><td class="n">1</td><td>Entra a <b>claude.ai</b> y firma con la cuenta de Google que quieres conectar</td></tr>
+<tr><td class="n">2</td><td>Abre <b>claude.ai/settings/connectors</b>, o perfil » Configuración » Conectores</td></tr>
+<tr><td class="n">3</td><td>Busca <b>Gmail</b> y dale <b>Conectar</b></td></tr>
+<tr><td class="n">4</td><td>Google pide permiso. <b>Lee la pantalla completa</b> antes de aceptar</td></tr>
+<tr><td class="n">5</td><td>De regreso, pregúntale algo simple para comprobar</td></tr>
+</table>
+<p class="lead" style="font-size:26px">De paso, conecta Calendar y Drive: misma pantalla, y hacen falta en las sesiones 4 y 5.</p>
+<p class="foot">claude.ai/settings/connectors</p>
+</section>
+<section data-note="Aquí es donde se gana la confianza del titular. Si ellos saben leer esa pantalla, saben qué autorizaron. Detente de verdad: cuenta hasta cinco en silencio mientras la leen." id="permisos" class="dark">
+<p class="eyebrow">El momento de detenerse</p>
+<h2>La pantalla de permisos</h2>
+<div class="rule"></div>
+<p class="lead">Esa pantalla dice exactamente qué va a poder hacer en tu bandeja.</p>
+<p class="lead">Léela tú también. No le des siguiente nada más porque yo lo hice en pantalla.</p>
+<div class="code" style="margin-top:36px">Y una que no se quita nunca:<br><span class="c">por omisión, pregunta antes de enviar cada correo.</span><br><br>Esa pausa es tu último filtro.</div>
+<p class="foot">3 min</p>
+</section>
+<section data-note="Insiste: en cuenta personal o de prueba, no la de la notaría. Eso lo decide el titular con la hoja que acabamos de llenar. Al que no le aparezca la opción, es el plan: que use Claude y anótalo." id="comprueba">
+<p class="eyebrow">Ahora ustedes · 8 min</p>
+<h2>Las tres preguntas</h2>
+<div class="code" style="font-size:24px;margin-top:36px">1. ¿Cuántos correos sin leer tengo de esta semana?<br>&nbsp;&nbsp;&nbsp;Dame sólo el conteo.<br><br>2. Busca los correos de los últimos 7 días que mencionen<br>&nbsp;&nbsp;&nbsp;[TRÁMITE]. Dame remitente, fecha y asunto. Nada más.<br><br>3. Del más reciente de esos, dime en dos líneas<br>&nbsp;&nbsp;&nbsp;qué me están pidiendo.</div>
+<p class="lead">Si la primera no sale, <b>no quedó conectado</b>. Si la primera sale y la segunda no, es cómo buscaste.</p>
+<p class="foot">En cuenta personal o de prueba</p>
+</section>
+<section data-note="Una línea por proyecto y pregunta cuál les urge. Luego profundiza sólo en los dos que pidan. Lo demás está en la hoja." id="cuatro" class="alt">
+<p class="eyebrow">Qué se puede armar</p>
+<h2>Cuatro Proyectos</h2>
+<table>
+<tr><th>Proyecto</th><th>Para quién</th><th>Qué resuelve</th></tr>
+<tr><td><b>Triaje</b></td><td class="q">Recepción</td><td class="q">Saber qué hay en diez minutos, sin leer 40 correos</td></tr>
+<tr><td><b>Etiquetado</b></td><td class="q">Control de expedientes</td><td class="q">Que la bandeja refleje el estado real</td></tr>
+<tr><td><b>Respuestas</b></td><td class="q">Todos</td><td class="q">Que el borrador ya esté cuando te sientas a contestar</td></tr>
+<tr><td><b>Seguimiento</b></td><td class="q">Dirección</td><td class="q">Los expedientes parados porque nadie se acordó</td></tr>
+</table>
+<p class="lead">¿Cuál les urge? Por ése empezamos.</p>
+<p class="foot">No los expliques los cuatro</p>
+</section>
+<section data-note="Si hay alguien de recepción en la sala, pídele que lo pruebe en vivo con su cuenta de prueba mientras los demás miran." id="triaje">
+<p class="eyebrow">Proyecto 1 · recepción</p>
+<h2>Triaje de la bandeja</h2>
+<div class="code" style="font-size:24px;margin-top:36px">Tu trabajo es clasificar correo entrante, no contestarlo.<br><br>Para cada correo dime, en una línea:<br>&nbsp;&nbsp;REMITENTE · ASUNTO · QUÉ PIDEN · URGENCIA<br><br>Clasifica en una sola categoría:<br>&nbsp;&nbsp;<span class="c">NUEVO TRÁMITE · EXPEDIENTE EN CURSO · DOCUMENTOS</span><br>&nbsp;&nbsp;<span class="c">COBRANZA · PROVEEDOR · OTRO</span><br><br>No clasifiques por el asunto solo: léelo.</div>
+<p class="lead">Y para usarlo: <b>Dame el triaje de los correos sin leer de hoy.</b></p>
+<p class="foot">Diez minutos en vez de cuarenta correos</p>
+</section>
+<section data-note="Estos nombres son propuesta, no dogma. Si ya tienen un sistema de carpetas, usa el suyo: lo importante es que la lista sea cerrada y numerada." id="etiquetas" class="alt">
+<p class="eyebrow">Proyecto 2 · primero a mano, una sola vez</p>
+<h2>Las seis etiquetas</h2>
+<div class="code" style="margin-top:36px">01-Nuevo<br>02-Documentos-pendientes<br>03-Listo-para-firma<br>04-Firmado<br>05-Cobranza<br>99-Sin-clasificar</div>
+<p class="lead">Se crean a mano en Gmail, una sola vez. Después la regla es simple: <b>una etiqueta por correo</b>, y si duda, <b>99</b>.</p>
+<p class="lead" style="font-size:26px">Nunca crea etiquetas nuevas. Nunca borra ni archiva nada.</p>
+<p class="foot">Propuesta · ajústenla a su flujo</p>
+</section>
+<section data-note="Pide la lista, corrige una a propósito en voz alta, y sólo entonces di «adelante con los que marcaste como 02». Que vean el ciclo completo: proponer, revisar, aplicar." id="freno" class="accent" data-transition="push">
+<p class="eyebrow">El hábito que les va a salvar el día</p>
+<p class="statement">Enséñame la lista<br>antes de tocar nada</p>
+<div class="rule" style="background:#5C2A12"></div>
+<p class="lead">Etiquetar mal cien correos se deshace a mano, uno por uno.</p>
+<p class="lead"><b>Esa pausa cuesta diez segundos.</b></p>
+<p class="foot">Demo en vivo</p>
+</section>
+<section data-note="Lo de subir correos propios es lo que hace la diferencia entre un borrador genérico y uno que suena a la notaría. Insiste en ese paso." id="respuestas">
+<p class="eyebrow">Proyecto 3 · todos los puestos</p>
+<h2>Respuestas</h2>
+<div class="code" style="font-size:24px;margin-top:36px">Tu trabajo es preparar borradores de respuesta.<br><br>- Déjalo como borrador en Gmail. <span class="c">Nunca envíes.</span><br>- Usa como modelo de tono los correos de ejemplo<br>&nbsp;&nbsp;que están en los archivos de este proyecto.<br>- Requisitos, montos y plazos SÓLO de esos archivos.<br>&nbsp;&nbsp;Lo que no esté, va como [FALTA].<br>- Máximo 150 palabras. Pon línea de asunto siempre.</div>
+<p class="lead">Sube dos o tres correos tuyos <b>ya enviados</b> que te gusten. De ahí saca el tono.</p>
+<p class="foot">El borrador, listo antes de sentarte</p>
+</section>
+<section data-note="Éste es el que más suele interesarle al titular. Si está en la sala, dedícale un minuto extra." id="seguimiento" class="alt">
+<p class="eyebrow">Proyecto 4 · dirección y control</p>
+<h2>Seguimiento</h2>
+<div class="code" style="font-size:24px;margin-top:36px">Dime qué está detenido y de quién depende.<br><br>Para cada asunto:<br>&nbsp;&nbsp;ASUNTO · ÚLTIMO MOVIMIENTO · DE QUIÉN DEPENDE · QUÉ FALTA<br><br>Ordena por días sin movimiento, de más a menos.<br>No inventes compromisos que no estén escritos en el hilo.<br>Si el hilo no lo dice, escribe <span class="c">[NO ESTÁ CLARO]</span>.</div>
+<p class="lead">Para usarlo: <b>¿Qué hilos llevan más de siete días sin respuesta de nuestro lado?</b></p>
+<p class="foot">Lo que se quedó parado</p>
+</section>
+<section data-note="Cuenta los prompts del documento compartido a mitad del ejercicio y di la cifra en voz alta. Ver el número subir cambia la energía del grupo." id="biblioteca">
+<p class="eyebrow">El entregable</p>
+<h2>La biblioteca, por puesto</h2>
+<table>
+<tr><th>Puesto</th><th>De dónde salen sus cinco</th></tr>
+<tr><td><b>Recepción</b></td><td class="q">Triaje · avisos de cita · acuse de documentos</td></tr>
+<tr><td><b>Escriturista</b></td><td class="q">Respuestas · resúmenes de hilo · listas de requisitos</td></tr>
+<tr><td><b>Control de expedientes</b></td><td class="q">Etiquetado · seguimiento · qué está detenido</td></tr>
+<tr><td><b>Cobranza</b></td><td class="q">Cotizaciones · recordatorios · estados de cuenta</td></tr>
+<tr><td><b>Titular y dirección</b></td><td class="q">Seguimiento · resumen semanal · lo que necesita firma</td></tr>
+</table>
+<p class="lead">Cada quien se lleva <b>los suyos</b>, no los de todos. Cinco cada uno, y entre todos pasamos de cincuenta.</p>
+<p class="foot">Guardados dentro del Proyecto</p>
+</section>
+<section data-note="Esta diapositiva es la que les da criterio para decir que no a un proveedor. Vale la pena el tiempo." id="limites" class="dark">
+<p class="eyebrow">Para que no se lleven una idea equivocada</p>
+<h2>Lo que no puede</h2>
+<ul>
+<li><b>No lee lo que dice adentro de los adjuntos.</b> Ve que existen, nada más.</li>
+<li><b>No trabaja sola mientras no estás.</b> Para que revise la bandeja cada mañana hacen falta tareas programadas, y eso sí es de plan de pago.</li>
+<li><b>Para reglas permanentes están los filtros de Gmail</b>, que son gratis y no necesitan IA.</li>
+</ul>
+<p class="lead">Lo digo para que cuando alguien les ofrezca «un agente que organiza tu correo solo», sepan qué parte es gratis y qué parte están comprando.</p>
+<p class="foot">4 min</p>
+</section>
+<section data-note="El punto 5 es el que nadie hace y el que más duele después: si mañana hay que desconectar, alguien tiene que saber qué estaba conectado." id="antes">
+<p class="eyebrow">Antes de conectar la cuenta de la notaría</p>
+<h2>Cinco condiciones</h2>
+<table>
+<tr><td class="n">1</td><td><b>El criterio escrito primero</b>, validado por el titular. Sin eso, no se conecta</td></tr>
+<tr><td class="n">2</td><td><b>Prueba en una cuenta personal.</b> Aprende el conector ahí</td></tr>
+<tr><td class="n">3</td><td><b>Revisa la privacidad de la cuenta</b> antes de conectar, no después</td></tr>
+<tr><td class="n">4</td><td><b>Deja encendida la confirmación antes de enviar.</b> Siempre</td></tr>
+<tr><td class="n">5</td><td><b>Quien conecta, lo anota:</b> qué cuenta, qué herramienta, qué día</td></tr>
+</table>
+<p class="lead" style="font-size:26px">Se desconecta en el mismo lugar donde se conectó.</p>
+<p class="foot">Decisión del titular</p>
+</section>
+<section data-note="Camina el documento compartido mientras trabajan. A mitad, di el conteo en voz alta. Al final, anota el número real: es la evidencia del entregable." id="practica" class="alt">
+<p class="eyebrow">Ahora ustedes · 14 min</p>
+<h2>Cinco prompts tuyos</h2>
+<div class="rule"></div>
+<p class="lead">De <b>tu</b> puesto, guardados <b>dentro de tu Proyecto</b>.</p>
+<p class="lead">Los de la hoja sirven de arranque. Adáptalos a lo tuyo: tus trámites, tus remitentes, tus palabras.</p>
+<div class="code" style="margin-top:36px">Entre todos tenemos que pasar de cincuenta.<br>Ésa es la biblioteca de la notaría.</div>
+<p class="foot">Documento compartido</p>
+</section>
+<section data-note="Dilo con esas palabras: eso era lo comprometido. Que quede claro que la sesión entregó lo que la propuesta decía." id="cierre">
+<p class="eyebrow">Cierre</p>
+<h2>Lo que queda hoy</h2>
+<div class="cards">
+<div class="card"><p class="k">Entregable</p><h3>La biblioteca</h3><p>Un Proyecto por puesto, con las reglas de la notaría y los prompts de cada quien dentro.</p></div>
+<div class="card good"><p class="k">Nuevo</p><h3>El correo conectado</h3><p>Probado en cuenta de prueba, con las tres preguntas de comprobación corridas.</p></div>
+<div class="card"><p class="k">Al titular</p><h3>La hoja, cerrada</h3><p>«Qué no se sube», con responsable nombrado para llevarla.</p></div>
+</div>
+<p class="lead"><b>La tarea:</b> contesta tres correos de verdad con tu Proyecto esta semana. Y si lo conectaste, pide el triaje de la mañana un día y mira si te sirve.</p>
+<p class="foot">Eso era lo comprometido</p>
+</section>
+<section data-note="Cierra aquí. Si alguien se queda con preguntas del conector, atiéndelo después de colgar, no delante del grupo." id="siguiente" class="dark" data-transition="fade">
+<p class="eyebrow">Sesión 3</p>
+<h2>De contestar correos<br>a llenar plantillas</h2>
+<div class="rule"></div>
+<p class="lead">Los correos que se repiten dejan de escribirse: cinco plantillas de la notaría, más dos de cada quien.</p>
+<p class="statement" style="color:#D97757;font-size:56px;margin-top:48px">Gracias. Nos vemos la próxima.</p>
+<p class="foot">Helgen Technologies · Notaría 31</p>
+</section>
+</div>
+<div id="bar">
+ <button id="prev">←</button><span id="num"><b>01</b> / 27</span><button id="next">→</button>
+ <span style="flex:1"></span>
+ <button id="rbtn">&#8635; Repetir</button><button id="abtn">Animaci&oacute;n</button><button id="nbtn">Notas</button><button id="fbtn">Pantalla completa</button>
+ <a href="sesion-02.pdf" download style="color:#8A94A6;text-decoration:none;border:1px solid #2E3A52;border-radius:99px;padding:7px 14px">PDF &#8595;</a>
+ <span style="opacity:.6">← → · F · N · R</span>
+</div>
+<div id="notes"></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],stage=document.getElementById('stage'),
+ num=document.getElementById('num'),notes=document.getElementById('notes');
+let i=0;
+function fit(){const s=Math.min(innerWidth/1920,(innerHeight-46)/1080);
+ stage.style.transform='scale('+s+')';
+ stage.style.left=((innerWidth-1920*s)/2)+'px';
+ stage.style.top=Math.max(0,((innerHeight-46-1080*s)/2))+'px';}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));
+ S.forEach((s,k)=>s.classList.remove('on'));
+ void S[i].offsetWidth; S[i].classList.add('on');
+ num.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b> / '+String(S.length).padStart(2,'0');
+ notes.textContent=S[i].dataset.note||'(sin notas)';
+ try{location.hash='slide='+(i+1);}catch(e){}}
+addEventListener('resize',fit);
+document.getElementById('prev').onclick=()=>go(i-1);
+document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('nbtn').onclick=()=>notes.classList.toggle('on');
+document.getElementById('fbtn').onclick=full;
+document.getElementById('rbtn').onclick=()=>go(i);
+document.getElementById('abtn').onclick=e=>{document.body.classList.toggle('sin-anim');
+ e.target.style.color=document.body.classList.contains('sin-anim')?'#8A94A6':'#D97757';};
+function full(){if(document.fullscreenElement)document.exitFullscreen();
+ else document.documentElement.requestFullscreen();}
+document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('full',!!document.fullscreenElement);setTimeout(fit,80);});
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(i+1);}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1);}
+ else if(e.key==='Home'){go(0);} else if(e.key==='End'){go(S.length-1);}
+ else if(e.key==='f'||e.key==='F'){full();}
+ else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on');}
+ else if(e.key==='r'||e.key==='R'){go(i);}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+ if(e.target.closest('a,button'))return; go(i+1);});
+addEventListener('hashchange',()=>{const m=/^#slide=(\d+)$/.exec(location.hash);
+ if(m&&parseInt(m[1])-1!==i)go(parseInt(m[1])-1);});
+let tx=null;
+addEventListener('touchstart',e=>tx=e.changedTouches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;
+ if(Math.abs(dx)>50)go(dx<0?i+1:i-1);tx=null;},{passive:true});
+const h=/^#slide=(\d+)$/.exec(location.hash);
+fit();go(h?parseInt(h[1])-1:0);
+</script></body></html>
