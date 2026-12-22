@@ -63,9 +63,11 @@ language change. Presets live in the `presets` object near the bottom of the fil
 
 ### The hamburger maker
 
-`js/burger.js` stacks the drawing from the pressed buttons. To add an ingredient, add its button in
-`index.html`, its drawing in `art`, its place in `layers()` and, if it deserves one, a line in `reasons`.
-Leo's own recipe is `PERFECT`. The `--food-*` colours sit on `.burger-view` and do not change with the theme.
+Each press of a `data-add` button puts one more layer on top, in click order; `data-set` buttons choose the bun, the toast
+and the beef. To add an ingredient, add its button in `index.html`, its drawing in `art` and a line in `reasons.layer`; a bun
+also needs its lid in `tops`. Named hamburgers are in `recipes` (`perfect` is Leo's), bottom layer first.
+"Send this burger" shares a link like `/#burger=potato.yes.80.smash-american`, so do not rename the values once links are out.
+The `--food-*` colours sit on `.burger-view` and do not change with the theme.
 
 ### The career map
 

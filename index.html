@@ -382,7 +382,7 @@
     <!-- ══════════════════════ THE BURGER ══════════════════════ -->
     <div class="section-head" id="burger">
       <h2><span class="lang-en">And hamburgers</span><span class="lang-es">Y las hamburguesas</span></h2>
-      <p class="section-note"><span class="lang-en">The thing I love to eat most is a hamburger. Build your own: choose the beef, smash it or not, and stack whatever you like on top.</span><span class="lang-es">Lo que más me gusta comer son las hamburguesas. Arma la tuya: elige la carne, aplástala o no, y ponle encima lo que quieras.</span></p>
+      <p class="section-note"><span class="lang-en">The thing I love to eat most is a hamburger. Build your own from the bottom up: pick the bun and the beef, then stack it in the order you click. Click a layer in the drawing to take it off.</span><span class="lang-es">Lo que más me gusta comer son las hamburguesas. Arma la tuya de abajo hacia arriba: elige el pan y la carne, y apílala en el orden en que hagas clic. Haz clic en una capa del dibujo para quitarla.</span></p>
     </div>
 
     <div class="demo-panel">
@@ -393,43 +393,79 @@
       <div class="burger-view">
         <svg id="burgerArt" viewBox="0 0 360 330" role="img" aria-label="Drawing of the hamburger you are building / Dibujo de la hamburguesa que estás armando"></svg>
         <div class="burger-choices">
+          <div class="demo-actions" role="group" aria-label="Recipes / Recetas">
+            <span class="demo-label"><span class="lang-en">Recipes</span><span class="lang-es">Recetas</span></span>
+            <button type="button" class="demo-btn is-primary" data-recipe="perfect"><span class="lang-en">My perfect one</span><span class="lang-es">Mi hamburguesa perfecta</span></button>
+            <button type="button" class="demo-btn" data-recipe="fieri"><span class="lang-en">Guy Fieri style</span><span class="lang-es">Al estilo Guy Fieri</span></button>
+            <button type="button" class="demo-btn" data-recipe="slater"><span class="lang-en">Slater’s 50/50 style</span><span class="lang-es">Al estilo Slater’s 50/50</span></button>
+            <button type="button" class="demo-btn" id="burgerRandom"><span class="lang-en">Surprise me</span><span class="lang-es">Sorpréndeme</span></button>
+          </div>
+          <div class="demo-actions" role="group" aria-label="Bun / Pan">
+            <span class="demo-label"><span class="lang-en">Bun</span><span class="lang-es">Pan</span></span>
+            <button type="button" class="demo-btn" data-set="bun:potato" aria-pressed="false"><span class="lang-en">Potato</span><span class="lang-es">De papa</span></button>
+            <button type="button" class="demo-btn" data-set="bun:sesame" aria-pressed="false"><span class="lang-en">Sesame, the regular one</span><span class="lang-es">Con ajonjolí, el de siempre</span></button>
+            <button type="button" class="demo-btn" data-set="bun:brioche" aria-pressed="false">Brioche</button>
+            <button type="button" class="demo-btn" data-set="bun:pretzel" aria-pressed="false">Pretzel</button>
+            <button type="button" class="demo-btn" data-set="bun:concha" aria-pressed="false">Concha</button>
+            <button type="button" class="demo-btn" data-set="bun:lettuce" aria-pressed="false"><span class="lang-en">Lettuce wrap</span><span class="lang-es">Sin pan, en lechuga</span></button>
+          </div>
+          <div class="demo-actions" role="group" aria-label="Toast / Tostado">
+            <span class="demo-label"><span class="lang-en">Toast</span><span class="lang-es">Tostado</span></span>
+            <button type="button" class="demo-btn" data-set="toast:yes" aria-pressed="false"><span class="lang-en">Toasted</span><span class="lang-es">Tostado</span></button>
+            <button type="button" class="demo-btn" data-set="toast:no" aria-pressed="false"><span class="lang-en">Soft</span><span class="lang-es">Suave</span></button>
+          </div>
           <div class="demo-actions" role="group" aria-label="Beef / Carne">
             <span class="demo-label"><span class="lang-en">Beef</span><span class="lang-es">Carne</span></span>
-            <button type="button" class="demo-btn" data-burger="beef" data-value="70" aria-pressed="false">70/30<small><span class="lang-en">fatty</span><span class="lang-es">grasosa</span></small></button>
-            <button type="button" class="demo-btn" data-burger="beef" data-value="80" aria-pressed="false">80/20<small><span class="lang-en">juicy</span><span class="lang-es">jugosa</span></small></button>
-            <button type="button" class="demo-btn" data-burger="beef" data-value="90" aria-pressed="false">90/10<small><span class="lang-en">lean</span><span class="lang-es">magra</span></small></button>
+            <button type="button" class="demo-btn" data-set="beef:70" aria-pressed="false">70/30<small><span class="lang-en">fatty</span><span class="lang-es">grasosa</span></small></button>
+            <button type="button" class="demo-btn" data-set="beef:80" aria-pressed="false">80/20<small><span class="lang-en">juicy</span><span class="lang-es">jugosa</span></small></button>
+            <button type="button" class="demo-btn" data-set="beef:90" aria-pressed="false">90/10<small><span class="lang-en">lean</span><span class="lang-es">magra</span></small></button>
+            <button type="button" class="demo-btn" data-set="beef:50" aria-pressed="false">50/50<small><span class="lang-en">beef and bacon</span><span class="lang-es">res y tocino</span></small></button>
           </div>
-          <div class="demo-actions" role="group" aria-label="Style / Estilo">
-            <span class="demo-label"><span class="lang-en">Style</span><span class="lang-es">Estilo</span></span>
-            <button type="button" class="demo-btn" data-burger="style" data-value="smash" aria-pressed="false">Smash<small><span class="lang-en">thin and crispy</span><span class="lang-es">delgada y crujiente</span></small></button>
-            <button type="button" class="demo-btn" data-burger="style" data-value="thick" aria-pressed="false"><span class="lang-en">Thick</span><span class="lang-es">Gruesa</span><small><span class="lang-en">juicy centre</span><span class="lang-es">centro jugoso</span></small></button>
-          </div>
-          <div class="demo-actions" role="group" aria-label="Patties / Carnes">
-            <span class="demo-label"><span class="lang-en">Patties</span><span class="lang-es">Carnes</span></span>
-            <button type="button" class="demo-btn" data-burger="count" data-value="1" aria-pressed="false">1</button>
-            <button type="button" class="demo-btn" data-burger="count" data-value="2" aria-pressed="false">2</button>
-            <button type="button" class="demo-btn" data-burger="count" data-value="3" aria-pressed="false">3</button>
+          <p class="burger-tip"><span class="lang-en">Now stack it. Every click goes on top of the last one.</span><span class="lang-es">Ahora apílala. Cada clic cae sobre el anterior.</span></p>
+          <div class="demo-actions" role="group" aria-label="Patty / Carnes">
+            <span class="demo-label"><span class="lang-en">Patty</span><span class="lang-es">Carnes</span></span>
+            <button type="button" class="demo-btn" data-add="smash">Smash<small><span class="lang-en">thin and crispy</span><span class="lang-es">delgada y crujiente</span></small></button>
+            <button type="button" class="demo-btn" data-add="thick"><span class="lang-en">Thick</span><span class="lang-es">Gruesa</span><small><span class="lang-en">juicy centre</span><span class="lang-es">centro jugoso</span></small></button>
           </div>
           <div class="demo-actions" role="group" aria-label="Cheese / Queso">
             <span class="demo-label"><span class="lang-en">Cheese</span><span class="lang-es">Queso</span></span>
-            <button type="button" class="demo-btn" data-burger="cheese" data-value="american" aria-pressed="false"><span class="lang-en">American</span><span class="lang-es">Americano</span></button>
-            <button type="button" class="demo-btn" data-burger="cheese" data-value="cheddar" aria-pressed="false">Cheddar</button>
-            <button type="button" class="demo-btn" data-burger="cheese" data-value="none" aria-pressed="false"><span class="lang-en">None</span><span class="lang-es">Sin queso</span></button>
+            <button type="button" class="demo-btn" data-add="american"><span class="lang-en">American</span><span class="lang-es">Americano</span></button>
+            <button type="button" class="demo-btn" data-add="cheddar">Cheddar</button>
+            <button type="button" class="demo-btn" data-add="jack">Pepper jack</button>
           </div>
           <div class="demo-actions" role="group" aria-label="Extras / Extras">
             <span class="demo-label">Extras</span>
-            <button type="button" class="demo-btn" data-burger="extras" data-value="pickles" aria-pressed="false"><span class="lang-en">Pickles</span><span class="lang-es">Pepinillos</span></button>
-            <button type="button" class="demo-btn" data-burger="extras" data-value="bacon" aria-pressed="false"><span class="lang-en">Bacon</span><span class="lang-es">Tocino</span></button>
-            <button type="button" class="demo-btn" data-burger="extras" data-value="relish" aria-pressed="false">Relish</button>
-            <button type="button" class="demo-btn" data-burger="extras" data-value="onions" aria-pressed="false"><span class="lang-en">Grilled onions</span><span class="lang-es">Cebolla asada</span></button>
-            <button type="button" class="demo-btn" data-burger="extras" data-value="sauce" aria-pressed="false"><span class="lang-en">Sauce</span><span class="lang-es">Salsa</span></button>
-            <button type="button" class="demo-btn" data-burger="extras" data-value="lettuce" aria-pressed="false"><span class="lang-en">Lettuce</span><span class="lang-es">Lechuga</span></button>
-            <button type="button" class="demo-btn" data-burger="extras" data-value="tomato" aria-pressed="false"><span class="lang-en">Tomato</span><span class="lang-es">Jitomate</span></button>
+            <button type="button" class="demo-btn" data-add="pickles"><span class="lang-en">Pickles</span><span class="lang-es">Pepinillos</span></button>
+            <button type="button" class="demo-btn" data-add="bacon"><span class="lang-en">Bacon</span><span class="lang-es">Tocino</span></button>
+            <button type="button" class="demo-btn" data-add="relish">Relish</button>
+            <button type="button" class="demo-btn" data-add="onions"><span class="lang-en">Grilled onions</span><span class="lang-es">Cebolla asada</span></button>
+            <button type="button" class="demo-btn" data-add="onion"><span class="lang-en">Raw onion</span><span class="lang-es">Cebolla cruda</span></button>
+            <button type="button" class="demo-btn" data-add="lettuce"><span class="lang-en">Lettuce</span><span class="lang-es">Lechuga</span></button>
+            <button type="button" class="demo-btn" data-add="tomato"><span class="lang-en">Tomato</span><span class="lang-es">Jitomate</span></button>
+            <button type="button" class="demo-btn" data-add="avocado"><span class="lang-en">Avocado</span><span class="lang-es">Aguacate</span></button>
+            <button type="button" class="demo-btn" data-add="jalapeno">Jalapeños</button>
+            <button type="button" class="demo-btn" data-add="egg"><span class="lang-en">Fried egg</span><span class="lang-es">Huevo estrellado</span></button>
+            <button type="button" class="demo-btn" data-add="pineapple"><span class="lang-en">Grilled pineapple</span><span class="lang-es">Piña asada</span></button>
+            <button type="button" class="demo-btn" data-add="rings"><span class="lang-en">Onion rings</span><span class="lang-es">Aros de cebolla</span></button>
+          </div>
+          <div class="demo-actions" role="group" aria-label="Sauce / Salsa">
+            <span class="demo-label"><span class="lang-en">Sauce</span><span class="lang-es">Salsa</span></span>
+            <button type="button" class="demo-btn" data-add="ketchup"><span class="lang-en">Ketchup</span><span class="lang-es">Cátsup</span></button>
+            <button type="button" class="demo-btn" data-add="mustard"><span class="lang-en">Mustard</span><span class="lang-es">Mostaza</span></button>
+            <button type="button" class="demo-btn" data-add="mayo"><span class="lang-en">Mayo</span><span class="lang-es">Mayonesa</span></button>
+            <button type="button" class="demo-btn" data-add="sauce"><span class="lang-en">Burger sauce</span><span class="lang-es">Salsa para hamburguesa</span></button>
+            <button type="button" class="demo-btn" data-add="donkey">Donkey Sauce</button>
+            <button type="button" class="demo-btn" data-add="chipotle"><span class="lang-en">Chipotle mayo</span><span class="lang-es">Mayonesa de chipotle</span></button>
           </div>
           <div class="demo-actions">
-            <button type="button" class="demo-btn is-primary" id="burgerPerfect"><span class="lang-en">My perfect one</span><span class="lang-es">Mi hamburguesa perfecta</span></button>
-            <button type="button" class="demo-btn" id="burgerRandom"><span class="lang-en">Surprise me</span><span class="lang-es">Sorpréndeme</span></button>
+            <button type="button" class="demo-btn is-primary" id="burgerSend"><span class="lang-en">Send this burger</span><span class="lang-es">Mandar esta hamburguesa</span></button>
+            <button type="button" class="demo-btn" id="burgerUndo"><span class="lang-en">Take off the last one</span><span class="lang-es">Quitar la última</span></button>
+            <button type="button" class="demo-btn" id="burgerClear"><span class="lang-en">Start over</span><span class="lang-es">Empezar de nuevo</span></button>
           </div>
+          <div class="demo-actions" id="burgerLinkRow" hidden>
+            <input type="text" id="burgerLink" readonly aria-label="Link to this hamburger / Enlace a esta hamburguesa" />
+          </div>
+          <p class="burger-tip" id="burgerNote" aria-live="polite"></p>
         </div>
       </div>
     </div>
