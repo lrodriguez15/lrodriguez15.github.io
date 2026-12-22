@@ -48,7 +48,7 @@
     }
   };
 
-  /* Two or three round areas of good mangoes in random places, bad ones everywhere else. */
+  /* Two or three round areas of good avocados in random places, bad ones everywhere else. */
   function islands(r) {
     var spots = [], count = r() < 0.5 ? 2 : 3, tries = 0;
     while (spots.length < count) {
@@ -255,7 +255,7 @@
     node(end, function (x, y) { return forward(net, x, y).p * 2 - 1; });
 
     ctx.fillStyle = colors.muted; ctx.font = colors.font; ctx.textBaseline = 'top';
-    ctx.textAlign = 'left'; ctx.fillText('Mango', 12, 10);
+    ctx.textAlign = 'left'; ctx.fillText(es ? 'Aguacate' : 'Avocado', 12, 10);
     if (n) { ctx.textAlign = 'center'; ctx.fillText(es ? 'Neuronas' : 'Neurons', d.w / 2, 10); }
     ctx.textAlign = 'left';
     ctx.fillText(es ? 'Suavidad' : 'Softness', 12, ins[0][1] - R - 24);
@@ -267,8 +267,8 @@
     var es = root.getAttribute('data-lang') === 'es';
     var right = Math.round(accuracy(net, data) * data.length);
     stateOut.textContent = es
-      ? right + ' de ' + data.length + ' mangos correctos · vuelta ' + step
-      : right + ' of ' + data.length + ' mangoes right · round ' + step;
+      ? right + ' de ' + data.length + ' aguacates correctos · vuelta ' + step
+      : right + ' of ' + data.length + ' avocados right · round ' + step;
     document.getElementById('nnHiddenV').textContent = hiddenIn.value;
     document.getElementById('nnRateV').textContent = rate().toFixed(2);
     playBtn.textContent = step >= STEPS ? (es ? 'Aprender de nuevo' : 'Learn again')

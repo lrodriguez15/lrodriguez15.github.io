@@ -44,14 +44,15 @@ with a script once and can be again.
 
 ### The home-page playground
 
-The texts are for the general public: an everyday example first (a shower, mangoes), no jargon, tú in Spanish,
+The texts are for the general public: an everyday example first (a shower, avocados), no jargon, tú in Spanish,
 and a short "Try this" list whose results must match what the demo really does.
+Buttons and sliders carry the correct technical name with the everyday one below it in `<small>`.
 
 Two demos share one section of `index.html`. `js/playground.js` shows the panel of the selected
 tab; to add a demo, add a `role="tab"` button and its `role="tabpanel"`.
 
 **Neural network** (`js/nn-demo.js`): two inputs, 0 to 8 tanh neurons, one output, trained in the
-page. The data sets are in the `makers` object, and `islands` places the random areas of "Surprise me". 0 neurons is the perceptron. It stops while its tab is hidden.
+page. The data sets are in the `makers` object, and `islands` places the random areas of the "Random" button. 0 neurons is the perceptron. It stops while its tab is hidden.
 
 **Control:** `js/pid-demo.js` runs one second-order plant with transport delay under three controllers and
 draws the step responses to a canvas. The setpoint can be dragged on the plot or set with its slider. The other sliders tune the PID, the PD shares its Kp and Kd,

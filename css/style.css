@@ -641,7 +641,7 @@ html[data-lang="en"] .lang-es, html[data-lang="es"] .lang-en { display: none; }
 .demo-panel canvas { display: block; width: 100%; height: auto; }
 
 .demo-controls {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 1rem 1.4rem; padding: 1.2rem var(--inset);
 }
 .demo-ctl label {
@@ -677,6 +677,10 @@ html[data-lang="en"] .lang-es, html[data-lang="es"] .lang-en { display: none; }
 .demo-btn:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-wash); }
 .demo-btn.is-primary { color: var(--teal); border-color: var(--teal); }
 .demo-btn.is-primary:hover { background: var(--teal-wash); color: var(--teal); }
+/* Correct name on top, everyday name below */
+.demo-btn small, .demo-ctl small { display: block; font-size: var(--fs-small); font-weight: 400; color: var(--muted); }
+.demo-btn small { margin-top: .3rem; }
+.demo-btn:has(small) { border-radius: .8rem; padding: .55rem .9rem; text-align: left; }
 .demo-btn[aria-pressed="true"] { color: var(--teal); border-color: var(--teal); }
 .demo-label { font-size: var(--fs-small); font-weight: 600; color: var(--muted); min-width: 4.2rem; }
 .demo-intro { color: var(--muted); max-width: var(--measure); }

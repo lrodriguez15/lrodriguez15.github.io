@@ -256,39 +256,39 @@
       </div>
       <div class="demo-controls">
         <div class="demo-ctl">
-          <label for="sp"><span><span class="lang-en">Goal</span><span class="lang-es">Objetivo</span></span><b id="spV">1.00</b></label>
+          <label for="sp"><span><span class="lang-en">Setpoint</span><span class="lang-es">Referencia</span><small><span class="lang-en">the goal</span><span class="lang-es">el objetivo</span></small></span><b id="spV">1.00</b></label>
           <input type="range" id="sp" min="0.25" max="1.5" step="0.05" value="1" />
         </div>
         <div class="demo-ctl">
-          <label for="kp"><span>Kp · <span class="lang-en">strength</span><span class="lang-es">fuerza</span></span><b id="kpV">6.0</b></label>
+          <label for="kp"><span><span class="lang-en">Kp, proportional</span><span class="lang-es">Kp, proporcional</span><small><span class="lang-en">strength</span><span class="lang-es">fuerza</span></small></span><b id="kpV">6.0</b></label>
           <input type="range" id="kp" min="0" max="40" step="0.5" value="6" />
         </div>
         <div class="demo-ctl">
-          <label for="ki"><span>Ki · <span class="lang-en">memory</span><span class="lang-es">memoria</span></span><b id="kiV">2.0</b></label>
+          <label for="ki"><span><span class="lang-en">Ki, integral</span><span class="lang-es">Ki, integral</span><small><span class="lang-en">memory</span><span class="lang-es">memoria</span></small></span><b id="kiV">2.0</b></label>
           <input type="range" id="ki" min="0" max="20" step="0.25" value="2" />
         </div>
         <div class="demo-ctl">
-          <label for="kd"><span>Kd · <span class="lang-en">brake</span><span class="lang-es">freno</span></span><b id="kdV">1.5</b></label>
+          <label for="kd"><span><span class="lang-en">Kd, derivative</span><span class="lang-es">Kd, derivativo</span><small><span class="lang-en">brake</span><span class="lang-es">freno</span></small></span><b id="kdV">1.5</b></label>
           <input type="range" id="kd" min="0" max="10" step="0.1" value="1.5" />
         </div>
         <div class="demo-ctl">
-          <label for="td"><span><span class="lang-en">Delay</span><span class="lang-es">Retardo</span></span><b id="tdV">0 ms</b></label>
+          <label for="td"><span><span class="lang-en">Delay</span><span class="lang-es">Retardo</span><small><span class="lang-en">how late it reacts</span><span class="lang-es">qué tan tarde reacciona</span></small></span><b id="tdV">0 ms</b></label>
           <input type="range" id="td" min="0" max="300" step="5" value="0" />
         </div>
       </div>
       <div class="demo-actions">
-        <button type="button" class="demo-btn" id="btnTuned" aria-pressed="true"><span class="lang-en">Well adjusted</span><span class="lang-es">Bien ajustado</span></button>
-        <button type="button" class="demo-btn" id="btnRing" aria-pressed="false"><span class="lang-en">Too strong</span><span class="lang-es">Demasiado fuerte</span></button>
-        <button type="button" class="demo-btn" id="btnDelay" aria-pressed="false"><span class="lang-en">Reacts late</span><span class="lang-es">Reacciona tarde</span></button>
-        <button type="button" class="demo-btn" id="btnSluggish" aria-pressed="false"><span class="lang-en">Too gentle</span><span class="lang-es">Demasiado suave</span></button>
+        <button type="button" class="demo-btn" id="btnTuned" aria-pressed="true"><span class="lang-en">Well tuned</span><span class="lang-es">Bien sintonizado</span><small><span class="lang-en">just right</span><span class="lang-es">en su punto</span></small></button>
+        <button type="button" class="demo-btn" id="btnRing" aria-pressed="false"><span class="lang-en">Oscillating</span><span class="lang-es">Con oscilación</span><small><span class="lang-en">too strong</span><span class="lang-es">demasiado fuerte</span></small></button>
+        <button type="button" class="demo-btn" id="btnDelay" aria-pressed="false"><span class="lang-en">With delay</span><span class="lang-es">Con retardo</span><small><span class="lang-en">reacts late</span><span class="lang-es">reacciona tarde</span></small></button>
+        <button type="button" class="demo-btn" id="btnSluggish" aria-pressed="false"><span class="lang-en">Slow response</span><span class="lang-es">Respuesta lenta</span><small><span class="lang-en">too gentle</span><span class="lang-es">demasiado suave</span></small></button>
       </div>
     </div>
     <div class="demo-notes">
       <h3><span class="lang-en">Try this</span><span class="lang-es">Prueba esto</span></h3>
       <ul>
-        <li><span class="lang-en">Press <b>Too strong</b>. The controller pushes so hard that it goes past the line, comes back, and goes past it again. It’s like turning the shower tap all the way each time.</span><span class="lang-es">Presiona <b>Demasiado fuerte</b>. El controlador empuja tanto que se pasa de la línea, regresa y se vuelve a pasar. Es como girar la llave de la regadera hasta el tope cada vez.</span></li>
-        <li><span class="lang-en">Press <b>Reacts late</b>. It’s the shower where the hot water takes a while to arrive: you keep correcting for something that has already changed.</span><span class="lang-es">Presiona <b>Reacciona tarde</b>. Es la regadera en la que el agua caliente tarda en llegar: corriges algo que ya cambió.</span></li>
-        <li><span class="lang-en">Press <b>Too gentle</b>. Nothing shakes, but it takes far too long to arrive.</span><span class="lang-es">Presiona <b>Demasiado suave</b>. Nada se sacude, pero tarda demasiado en llegar.</span></li>
+        <li><span class="lang-en">Press <b>Oscillating</b>. The controller pushes so hard that it goes past the line, comes back, and goes past it again. It’s like turning the shower tap all the way each time.</span><span class="lang-es">Presiona <b>Con oscilación</b>. El controlador empuja tanto que se pasa de la línea, regresa y se vuelve a pasar. Es como girar la llave de la regadera hasta el tope cada vez.</span></li>
+        <li><span class="lang-en">Press <b>With delay</b>. It’s the shower where the hot water takes a while to arrive: you keep correcting for something that has already changed.</span><span class="lang-es">Presiona <b>Con retardo</b>. Es la regadera en la que el agua caliente tarda en llegar: corriges algo que ya cambió.</span></li>
+        <li><span class="lang-en">Press <b>Slow response</b>. Nothing shakes, but it takes far too long to arrive.</span><span class="lang-es">Presiona <b>Respuesta lenta</b>. Nada se sacude, pero tarda demasiado en llegar.</span></li>
       </ul>
     </div>
     <div class="demo-notes">
@@ -302,34 +302,34 @@
     </div>
 
     <div role="tabpanel" id="panelNn" aria-labelledby="tabNn" hidden>
-      <p class="demo-intro"><span class="lang-en">How does a computer learn to pick a good mango? You show it plenty of mangoes and tell it which ones were good. Nobody gives it the rule. It has to find it from the examples, and that’s what a neural network does.</span><span class="lang-es">¿Cómo aprende una computadora a elegir un buen mango? Le muestras muchos mangos y le dices cuáles salieron buenos. Nadie le da la regla. Tiene que encontrarla a partir de los ejemplos, y eso es lo que hace una red neuronal.</span></p>
-      <p class="demo-intro"><span class="lang-en">Each dot is a mango. The further right, the softer; the higher up, the bigger. The orange ones were good and the green ones weren’t. The network starts by guessing, checks its mistakes, corrects itself a little and tries again, more than a thousand times. The line is where it separates good from bad.</span><span class="lang-es">Cada punto es un mango. Más a la derecha, más suave; más arriba, más grande. Los naranjas salieron buenos y los verdes no. La red empieza adivinando, revisa sus errores, se corrige un poco y lo vuelve a intentar, más de mil veces. La línea es donde separa los buenos de los malos.</span></p>
+      <p class="demo-intro"><span class="lang-en">How does a computer learn to pick a good avocado? You show it plenty of avocados and tell it which ones were good. Nobody gives it the rule. It has to find it from the examples, and that’s what a neural network does.</span><span class="lang-es">¿Cómo aprende una computadora a elegir un buen aguacate? Le muestras muchos aguacates y le dices cuáles salieron buenos. Nadie le da la regla. Tiene que encontrarla a partir de los ejemplos, y eso es lo que hace una red neuronal.</span></p>
+      <p class="demo-intro"><span class="lang-en">Each dot is an avocado. The further right, the softer; the higher up, the bigger. The orange ones were good and the green ones weren’t. The network starts by guessing, checks its mistakes, corrects itself a little and tries again, more than a thousand times. The line is where it separates good from bad.</span><span class="lang-es">Cada punto es un aguacate. Más a la derecha, más suave; más arriba, más grande. Los naranjas salieron buenos y los verdes no. La red empieza adivinando, revisa sus errores, se corrige un poco y lo vuelve a intentar, más de mil veces. La línea es donde separa los buenos de los malos.</span></p>
 
     <div class="demo-panel">
       <div class="demo-head">
-        <span class="demo-title"><span class="lang-en">Learning to pick mangoes</span><span class="lang-es">Aprendiendo a elegir mangos</span></span>
+        <span class="demo-title"><span class="lang-en">Learning to pick avocados</span><span class="lang-es">Aprendiendo a elegir aguacates</span></span>
         <span class="demo-state" id="nnState"></span>
       </div>
       <div class="demo-canvas-wrap nn-view">
-        <canvas id="nnPlane" role="img" aria-label="Good and bad mangoes by softness and size, and the line the network draws between them / Mangos buenos y malos según suavidad y tamaño, y la línea que la red traza entre ellos"></canvas>
+        <canvas id="nnPlane" role="img" aria-label="Good and bad avocados by softness and size, and the line the network draws between them / Aguacates buenos y malos según suavidad y tamaño, y la línea que la red traza entre ellos"></canvas>
         <canvas id="nnGraph" role="img" aria-label="Diagram of the network: inputs, neurons and output / Diagrama de la red: entradas, neuronas y salida"></canvas>
       </div>
       <div class="demo-controls">
         <div class="demo-ctl">
-          <label for="nnHidden"><span><span class="lang-en">Neurons</span><span class="lang-es">Neuronas</span></span><b id="nnHiddenV">4</b></label>
+          <label for="nnHidden"><span><span class="lang-en">Neurons</span><span class="lang-es">Neuronas</span><small><span class="lang-en">how many lines it can draw</span><span class="lang-es">cuántas líneas puede trazar</span></small></span><b id="nnHiddenV">4</b></label>
           <input type="range" id="nnHidden" min="0" max="8" step="1" value="4" />
         </div>
         <div class="demo-ctl">
-          <label for="nnRate"><span><span class="lang-en">Learning speed</span><span class="lang-es">Velocidad de aprendizaje</span></span><b id="nnRateV">0.10</b></label>
+          <label for="nnRate"><span><span class="lang-en">Learning rate</span><span class="lang-es">Tasa de aprendizaje</span><small><span class="lang-en">how much it corrects itself</span><span class="lang-es">qué tanto se corrige cada vez</span></small></span><b id="nnRateV">0.10</b></label>
           <input type="range" id="nnRate" min="-3" max="1" step="0.1" value="-1" />
         </div>
       </div>
-      <div class="demo-actions" role="group" aria-label="Mangoes / Mangos">
-        <span class="demo-label"><span class="lang-en">Mangoes</span><span class="lang-es">Mangos</span></span>
-        <button type="button" class="demo-btn" data-nn-data="blobs" aria-pressed="false"><span class="lang-en">Two piles</span><span class="lang-es">Dos montones</span></button>
-        <button type="button" class="demo-btn" data-nn-data="xor" aria-pressed="false"><span class="lang-en">Crossed</span><span class="lang-es">Cruzados</span></button>
-        <button type="button" class="demo-btn" data-nn-data="ring" aria-pressed="true"><span class="lang-en">Good ones in the middle</span><span class="lang-es">Buenos al centro</span></button>
-        <button type="button" class="demo-btn" data-nn-data="random" aria-pressed="false"><span class="lang-en">Surprise me</span><span class="lang-es">Sorpréndeme</span></button>
+      <div class="demo-actions" role="group" aria-label="Avocados / Aguacates">
+        <span class="demo-label"><span class="lang-en">Avocados</span><span class="lang-es">Aguacates</span></span>
+        <button type="button" class="demo-btn" data-nn-data="blobs" aria-pressed="false"><span class="lang-en">Linearly separable</span><span class="lang-es">Linealmente separables</span><small><span class="lang-en">two piles</span><span class="lang-es">dos montones</span></small></button>
+        <button type="button" class="demo-btn" data-nn-data="xor" aria-pressed="false"><span class="lang-en">XOR</span><span class="lang-es">XOR</span><small><span class="lang-en">in opposite corners</span><span class="lang-es">en esquinas opuestas</span></small></button>
+        <button type="button" class="demo-btn" data-nn-data="ring" aria-pressed="true"><span class="lang-en">Ring</span><span class="lang-es">Anillo</span><small><span class="lang-en">good ones in the middle</span><span class="lang-es">los buenos al centro</span></small></button>
+        <button type="button" class="demo-btn" data-nn-data="random" aria-pressed="false"><span class="lang-en">Random</span><span class="lang-es">Aleatorio</span><small><span class="lang-en">surprise me</span><span class="lang-es">sorpréndeme</span></small></button>
       </div>
       <div class="demo-actions" role="group" aria-label="Points to add / Puntos por agregar">
         <span class="demo-label"><span class="lang-en">Add</span><span class="lang-es">Agregar</span></span>
@@ -343,11 +343,11 @@
     <div class="demo-notes">
       <h3><span class="lang-en">Try this</span><span class="lang-es">Prueba esto</span></h3>
       <ul>
-        <li><span class="lang-en">Set the neurons to <b>0</b>. Now it can only split the mangoes with one straight line, and no straight line can separate the middle from what’s around it. This is a <b>perceptron</b>, one of the first neural networks, from the 1950s.</span><span class="lang-es">Pon las neuronas en <b>0</b>. Ahora solo puede dividir los mangos con una línea recta, y ninguna línea recta separa el centro de lo que lo rodea. Esto es un <b>perceptrón</b>, una de las primeras redes neuronales, de los años cincuenta.</span></li>
-        <li><span class="lang-en">Add neurons one at a time. Each one gives the network another line to work with. With three, it can close a shape around the good mangoes.</span><span class="lang-es">Agrega neuronas de una en una. Cada una le da a la red otra línea para trabajar. Con tres ya puede encerrar a los mangos buenos.</span></li>
-        <li><span class="lang-en">Press <b>Surprise me</b>. The good mangoes turn up in two or three places, different every time. If the network can’t separate them, give it more neurons.</span><span class="lang-es">Presiona <b>Sorpréndeme</b>. Los mangos buenos aparecen en dos o tres lugares, distintos cada vez. Si la red no logra separarlos, dale más neuronas.</span></li>
-        <li><span class="lang-en">Move the learning speed all the way down. It corrects itself so little each time that it runs out of rounds before it gets good.</span><span class="lang-es">Baja al mínimo la velocidad de aprendizaje. Se corrige tan poco cada vez que se le acaban las vueltas antes de hacerlo bien.</span></li>
-        <li><span class="lang-en">Click the plot to add a mango of your own, and watch the network change its mind.</span><span class="lang-es">Haz clic en la gráfica para agregar un mango y mira cómo la red cambia de opinión.</span></li>
+        <li><span class="lang-en">Set the neurons to <b>0</b>. Now it can only split the avocados with one straight line, and no straight line can separate the middle from what’s around it. This is a <b>perceptron</b>, one of the first neural networks, from the 1950s.</span><span class="lang-es">Pon las neuronas en <b>0</b>. Ahora solo puede dividir los aguacates con una línea recta, y ninguna línea recta separa el centro de lo que lo rodea. Esto es un <b>perceptrón</b>, una de las primeras redes neuronales, de los años cincuenta.</span></li>
+        <li><span class="lang-en">Add neurons one at a time. Each one gives the network another line to work with. With three, it can close a shape around the good avocados.</span><span class="lang-es">Agrega neuronas de una en una. Cada una le da a la red otra línea para trabajar. Con tres ya puede encerrar a los aguacates buenos.</span></li>
+        <li><span class="lang-en">Press <b>Random</b>. The good avocados turn up in two or three places, different every time. If the network can’t separate them, give it more neurons.</span><span class="lang-es">Presiona <b>Aleatorio</b>. Los aguacates buenos aparecen en dos o tres lugares, distintos cada vez. Si la red no logra separarlos, dale más neuronas.</span></li>
+        <li><span class="lang-en">Move the learning rate all the way down. It corrects itself so little each time that it runs out of rounds before it gets good.</span><span class="lang-es">Baja al mínimo la tasa de aprendizaje. Se corrige tan poco cada vez que se le acaban las vueltas antes de hacerlo bien.</span></li>
+        <li><span class="lang-en">Click the plot to add an avocado of your own, and watch the network change its mind.</span><span class="lang-es">Haz clic en la gráfica para agregar un aguacate y mira cómo la red cambia de opinión.</span></li>
       </ul>
     </div>
     <div class="demo-notes">
