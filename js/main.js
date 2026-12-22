@@ -17,11 +17,20 @@
     try { return localStorage.getItem(key); } catch (e) { return null; }
   }
 
-  /* ── Theme: dark unless the visitor picks light ───────────────────────────────────────────────────────────────────────────────────────── */
+  /* ── Theme: dark unless the visitor picks light ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
+    labelThemeButton();
+  }
+
+  /* The button is only an icon, so its name for screen readers follows theme and language. */
+  function labelThemeButton() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    var text = root.getAttribute('data-lang') === 'es'
+      ? (dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro')
+      : (dark ? 'Switch to light theme' : 'Switch to dark theme');
     document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
-      btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      btn.setAttribute('aria-label', text);
     });
   }
 
@@ -42,6 +51,7 @@
     document.querySelectorAll('[data-lang-set]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(btn.getAttribute('data-lang-set') === lang));
     });
+    labelThemeButton();
   }
 
   function preferredLang() {

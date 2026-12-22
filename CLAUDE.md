@@ -35,7 +35,8 @@ Only the courses *index* moved.
 
 ### The nav
 
-Every page carries the same five-item section nav. It is plain markup, repeated per page —
+Every page carries the same section nav, with each label in both languages
+(`.lang-en` / `.lang-es`), and so do Home and Teaching in the breadcrumb. It is plain markup, repeated per page —
 there is no include step. If you change it, change it everywhere; the pages were patched
 with a script once and can be again.
 
