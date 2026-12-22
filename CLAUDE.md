@@ -24,6 +24,8 @@ lrodriguez15.github.io/
 ├── css/style.css           # The whole stylesheet
 └── js/
     ├── main.js             # Theme + language toggles, every page
+    ├── playground.js       # Tabs that switch between the home-page demos
+    ├── nn-demo.js          # The home-page neural network
     ├── pid-demo.js         # The home-page controller comparison (PID, PD, LQR)
     ├── career-map.js       # The home-page career map
     └── career-map-geo.js   # Map outlines (generated, do not edit)
@@ -40,9 +42,15 @@ Every page carries the same section nav, with each label in both languages
 there is no include step. If you change it, change it everywhere; the pages were patched
 with a script once and can be again.
 
-### The home-page demo
+### The home-page playground
 
-`js/pid-demo.js` runs one second-order plant with transport delay under three controllers and
+Two demos share one section of `index.html`. `js/playground.js` shows the panel of the selected
+tab; to add a demo, add a `role="tab"` button and its `role="tabpanel"`.
+
+**Neural network** (`js/nn-demo.js`): two inputs, 0 to 8 tanh neurons, one output, trained in the
+page. The data sets are in the `makers` object. 0 neurons is the perceptron. It stops while its tab is hidden.
+
+**Control:** `js/pid-demo.js` runs one second-order plant with transport delay under three controllers and
 draws the step responses to a canvas. The setpoint can be dragged on the plot or set with its slider. The other sliders tune the PID, the PD shares its Kp and Kd,
 and the LQR (observer + predictor) has fixed gains and a model that is 15% wrong on purpose.
 No libraries. It reads its colours from the stylesheet at draw time and redraws on theme or

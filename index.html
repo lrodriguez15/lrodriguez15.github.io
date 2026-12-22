@@ -227,10 +227,18 @@
 
     <!-- ══════════════════════ THE DEMO ══════════════════════ -->
     <div class="section-head">
-      <h2><span class="lang-en">Control theory playground</span><span class="lang-es">Teoría de control</span></h2>
-      <p class="section-note"><span class="lang-en">One thing I really like is control theory. This is a playground where you can see a bit of what I do.</span><span class="lang-es">Una de las áreas que más me gustan es la teoría de control. Este es un espacio interactivo para conocer un poco de lo que hago.</span></p>
-      <p class="section-note"><span class="lang-en">The goal is to reach a setpoint, which is the value you want, and stay there. Cruise control does it with the speed of your car, and a thermostat with the temperature of a room. Drag the setpoint line up or down and see how each controller gets there.</span><span class="lang-es">El objetivo es llegar a una referencia, es decir, el valor deseado, y mantenerse en ella. Así funciona el control de crucero con la velocidad de un automóvil, o un termostato con la temperatura de una habitación. Arrastre la línea de referencia hacia arriba o hacia abajo y observe cómo llega cada controlador.</span></p>
+      <h2><span class="lang-en">Playground</span><span class="lang-es">Demostraciones interactivas</span></h2>
+      <p class="section-note"><span class="lang-en">Control theory and neural networks, two topics you can try right here.</span><span class="lang-es">Teoría de control y redes neuronales: dos temas que puede probar aquí mismo.</span></p>
     </div>
+
+    <div class="demo-tabs" role="tablist" aria-label="Playground / Demostraciones">
+      <button type="button" role="tab" id="tabControl" aria-controls="panelControl" aria-selected="true"><span class="lang-en">Control theory</span><span class="lang-es">Teoría de control</span></button>
+      <button type="button" role="tab" id="tabNn" aria-controls="panelNn" aria-selected="false" tabindex="-1"><span class="lang-en">Neural network</span><span class="lang-es">Red neuronal</span></button>
+    </div>
+
+    <div role="tabpanel" id="panelControl" aria-labelledby="tabControl">
+    <p class="demo-intro"><span class="lang-en">One thing I really like is control theory. This is a playground where you can see a bit of what I do.</span><span class="lang-es">Una de las áreas que más me gustan es la teoría de control. Este es un espacio interactivo para conocer un poco de lo que hago.</span></p>
+    <p class="demo-intro"><span class="lang-en">The goal is to reach a setpoint, which is the value you want, and stay there. Cruise control does it with the speed of your car, and a thermostat with the temperature of a room. Drag the setpoint line up or down and see how each controller gets there.</span><span class="lang-es">El objetivo es llegar a una referencia, es decir, el valor deseado, y mantenerse en ella. Así funciona el control de crucero con la velocidad de un automóvil, o un termostato con la temperatura de una habitación. Arrastre la línea de referencia hacia arriba o hacia abajo y observe cómo llega cada controlador.</span></p>
 
     <div class="demo-panel">
       <div class="demo-head">
@@ -279,6 +287,51 @@
       <span class="lang-en">The sliders tune the PID. The PD shares its Kp and Kd, and the LQR gains are fixed. <b>PD</b> has no integral term, so it settles below the setpoint. <b>PID</b> corrects that error, but with 300&nbsp;ms of delay the same gains no longer settle. <b>LQR</b> uses a model to estimate where the plant is now, so delay affects it less. Its model is 15% off the real plant, as it would be in practice.</span>
       <span class="lang-es">Los controles ajustan el PID. El PD usa los mismos valores de Kp y Kd, y las ganancias del LQR son fijas. El <b>PD</b> no tiene término integral y se queda por debajo de la referencia. El <b>PID</b> corrige ese error, pero con 300&nbsp;ms de retardo las mismas ganancias ya no logran estabilizarlo. El <b>LQR</b> usa un modelo para estimar la posición actual de la planta, por lo que el retardo le afecta menos. El modelo tiene un error de 15% respecto a la planta, como sucedería en la práctica.</span>
     </p>
+    </div>
+
+    <div role="tabpanel" id="panelNn" aria-labelledby="tabNn" hidden>
+    <p class="demo-intro"><span class="lang-en">A neural network learns from examples. This one has to tell two groups of points apart, and nobody gives it the rule. Each neuron draws one straight line, and the network combines those lines into a shape.</span><span class="lang-es">Una red neuronal aprende a partir de ejemplos. Esta debe distinguir dos grupos de puntos sin que nadie le dé la regla. Cada neurona traza una línea recta, y la red combina esas líneas para formar una figura.</span></p>
+    <p class="demo-intro"><span class="lang-en">Choose the data, change the number of neurons, or click the plot to add your own points.</span><span class="lang-es">Elija los datos, cambie el número de neuronas o haga clic en la gráfica para agregar sus propios puntos.</span></p>
+
+    <div class="demo-panel">
+      <div class="demo-head">
+        <span class="demo-title"><span class="lang-en">Training</span><span class="lang-es">Entrenamiento</span></span>
+        <span class="demo-state" id="nnState"></span>
+      </div>
+      <div class="demo-canvas-wrap nn-view">
+        <canvas id="nnPlane" role="img" aria-label="Two groups of points and the areas the network assigns to each / Dos grupos de puntos y las zonas que la red asigna a cada uno"></canvas>
+        <canvas id="nnGraph" role="img" aria-label="Diagram of the network: inputs, neurons and output / Diagrama de la red: entradas, neuronas y salida"></canvas>
+      </div>
+      <div class="demo-controls">
+        <div class="demo-ctl">
+          <label for="nnHidden"><span><span class="lang-en">Neurons</span><span class="lang-es">Neuronas</span></span><b id="nnHiddenV">4</b></label>
+          <input type="range" id="nnHidden" min="0" max="8" step="1" value="4" />
+        </div>
+        <div class="demo-ctl">
+          <label for="nnRate"><span><span class="lang-en">Learning rate</span><span class="lang-es">Tasa de aprendizaje</span></span><b id="nnRateV">0.10</b></label>
+          <input type="range" id="nnRate" min="-3" max="1" step="0.1" value="-1" />
+        </div>
+      </div>
+      <div class="demo-actions" role="group" aria-label="Data / Datos">
+        <span class="demo-label"><span class="lang-en">Data</span><span class="lang-es">Datos</span></span>
+        <button type="button" class="demo-btn" data-nn-data="blobs" aria-pressed="false"><span class="lang-en">Two groups</span><span class="lang-es">Dos grupos</span></button>
+        <button type="button" class="demo-btn" data-nn-data="xor" aria-pressed="false"><span class="lang-en">Crossed (XOR)</span><span class="lang-es">Cruzados (XOR)</span></button>
+        <button type="button" class="demo-btn" data-nn-data="ring" aria-pressed="true"><span class="lang-en">Ring</span><span class="lang-es">Anillo</span></button>
+      </div>
+      <div class="demo-actions" role="group" aria-label="Points to add / Puntos por agregar">
+        <span class="demo-label"><span class="lang-en">Add</span><span class="lang-es">Agregar</span></span>
+        <button type="button" class="demo-btn" data-nn-group="1" aria-pressed="true"><i class="nn-dot"></i><span class="lang-en">Orange</span><span class="lang-es">Naranja</span></button>
+        <button type="button" class="demo-btn" data-nn-group="0" aria-pressed="false"><i class="nn-dot is-square"></i><span class="lang-en">Green</span><span class="lang-es">Verde</span></button>
+      </div>
+      <div class="demo-actions">
+        <button type="button" class="demo-btn is-primary" id="nnPlay"></button>
+      </div>
+    </div>
+    <p class="demo-caption">
+      <span class="lang-en">With 0 neurons in the middle, this is a <b>perceptron</b>, the simplest network. It can only draw one straight line, which is enough for the two groups but not for the crossed points or the ring. The coloured background is the network’s answer at each place. In the diagram, a thicker line is a larger weight, and its colour is the group it pushes towards.</span>
+      <span class="lang-es">Con 0 neuronas en medio, esto es un <b>perceptrón</b>, la red más sencilla. Solo puede trazar una línea recta, lo que basta para los dos grupos, pero no para los puntos cruzados ni para el anillo. El color de fondo es la respuesta de la red en cada lugar. En el diagrama, una línea más gruesa es un peso mayor, y su color indica hacia qué grupo empuja.</span>
+    </p>
+    </div>
 
     <!-- ══════════════════════ SECTIONS ══════════════════════ -->
     <div class="section-head">
@@ -316,7 +369,9 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/playground.js"></script>
   <script src="js/pid-demo.js"></script>
+  <script src="js/nn-demo.js"></script>
   <script src="js/career-map-geo.js"></script>
   <script src="js/career-map.js"></script>
 </body>
