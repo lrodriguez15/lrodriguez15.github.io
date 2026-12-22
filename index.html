@@ -379,6 +379,65 @@
       </a>
     </div>
 
+    <!-- ══════════════════════ THE BURGER ══════════════════════ -->
+    <div class="section-head" id="burger">
+      <h2><span class="lang-en">And hamburgers</span><span class="lang-es">Y las hamburguesas</span></h2>
+      <p class="section-note"><span class="lang-en">The thing I love to eat most is a hamburger. Build your own: choose the beef, smash it or not, and stack whatever you like on top.</span><span class="lang-es">Lo que más me gusta comer son las hamburguesas. Arma la tuya: elige la carne, aplástala o no, y ponle encima lo que quieras.</span></p>
+    </div>
+
+    <div class="demo-panel">
+      <div class="demo-head">
+        <span class="demo-title"><span class="lang-en">Hamburger maker</span><span class="lang-es">Arma tu hamburguesa</span></span>
+        <span class="demo-state" id="burgerVerdict" aria-live="polite"></span>
+      </div>
+      <div class="burger-view">
+        <svg id="burgerArt" viewBox="0 0 360 330" role="img" aria-label="Drawing of the hamburger you are building / Dibujo de la hamburguesa que estás armando"></svg>
+        <div class="burger-choices">
+          <div class="demo-actions" role="group" aria-label="Beef / Carne">
+            <span class="demo-label"><span class="lang-en">Beef</span><span class="lang-es">Carne</span></span>
+            <button type="button" class="demo-btn" data-burger="beef" data-value="70" aria-pressed="false">70/30<small><span class="lang-en">fatty</span><span class="lang-es">grasosa</span></small></button>
+            <button type="button" class="demo-btn" data-burger="beef" data-value="80" aria-pressed="false">80/20<small><span class="lang-en">juicy</span><span class="lang-es">jugosa</span></small></button>
+            <button type="button" class="demo-btn" data-burger="beef" data-value="90" aria-pressed="false">90/10<small><span class="lang-en">lean</span><span class="lang-es">magra</span></small></button>
+          </div>
+          <div class="demo-actions" role="group" aria-label="Style / Estilo">
+            <span class="demo-label"><span class="lang-en">Style</span><span class="lang-es">Estilo</span></span>
+            <button type="button" class="demo-btn" data-burger="style" data-value="smash" aria-pressed="false">Smash<small><span class="lang-en">thin and crispy</span><span class="lang-es">delgada y crujiente</span></small></button>
+            <button type="button" class="demo-btn" data-burger="style" data-value="thick" aria-pressed="false"><span class="lang-en">Thick</span><span class="lang-es">Gruesa</span><small><span class="lang-en">juicy centre</span><span class="lang-es">centro jugoso</span></small></button>
+          </div>
+          <div class="demo-actions" role="group" aria-label="Patties / Carnes">
+            <span class="demo-label"><span class="lang-en">Patties</span><span class="lang-es">Carnes</span></span>
+            <button type="button" class="demo-btn" data-burger="count" data-value="1" aria-pressed="false">1</button>
+            <button type="button" class="demo-btn" data-burger="count" data-value="2" aria-pressed="false">2</button>
+            <button type="button" class="demo-btn" data-burger="count" data-value="3" aria-pressed="false">3</button>
+          </div>
+          <div class="demo-actions" role="group" aria-label="Cheese / Queso">
+            <span class="demo-label"><span class="lang-en">Cheese</span><span class="lang-es">Queso</span></span>
+            <button type="button" class="demo-btn" data-burger="cheese" data-value="american" aria-pressed="false"><span class="lang-en">American</span><span class="lang-es">Americano</span></button>
+            <button type="button" class="demo-btn" data-burger="cheese" data-value="cheddar" aria-pressed="false">Cheddar</button>
+            <button type="button" class="demo-btn" data-burger="cheese" data-value="none" aria-pressed="false"><span class="lang-en">None</span><span class="lang-es">Sin queso</span></button>
+          </div>
+          <div class="demo-actions" role="group" aria-label="Extras / Extras">
+            <span class="demo-label">Extras</span>
+            <button type="button" class="demo-btn" data-burger="extras" data-value="pickles" aria-pressed="false"><span class="lang-en">Pickles</span><span class="lang-es">Pepinillos</span></button>
+            <button type="button" class="demo-btn" data-burger="extras" data-value="bacon" aria-pressed="false"><span class="lang-en">Bacon</span><span class="lang-es">Tocino</span></button>
+            <button type="button" class="demo-btn" data-burger="extras" data-value="relish" aria-pressed="false">Relish</button>
+            <button type="button" class="demo-btn" data-burger="extras" data-value="onions" aria-pressed="false"><span class="lang-en">Grilled onions</span><span class="lang-es">Cebolla asada</span></button>
+            <button type="button" class="demo-btn" data-burger="extras" data-value="sauce" aria-pressed="false"><span class="lang-en">Sauce</span><span class="lang-es">Salsa</span></button>
+            <button type="button" class="demo-btn" data-burger="extras" data-value="lettuce" aria-pressed="false"><span class="lang-en">Lettuce</span><span class="lang-es">Lechuga</span></button>
+            <button type="button" class="demo-btn" data-burger="extras" data-value="tomato" aria-pressed="false"><span class="lang-en">Tomato</span><span class="lang-es">Jitomate</span></button>
+          </div>
+          <div class="demo-actions">
+            <button type="button" class="demo-btn is-primary" id="burgerPerfect"><span class="lang-en">My perfect one</span><span class="lang-es">Mi hamburguesa perfecta</span></button>
+            <button type="button" class="demo-btn" id="burgerRandom"><span class="lang-en">Surprise me</span><span class="lang-es">Sorpréndeme</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-notes">
+      <h3><span class="lang-en">Why it works</span><span class="lang-es">Por qué funciona</span></h3>
+      <ul id="burgerWhy"></ul>
+    </div>
+
     <div class="section-head" id="contact">
       <h2><span class="lang-en">Get in touch</span><span class="lang-es">Contacto</span></h2>
     </div>
@@ -398,6 +457,7 @@
   <script src="js/playground.js"></script>
   <script src="js/pid-demo.js"></script>
   <script src="js/nn-demo.js"></script>
+  <script src="js/burger.js"></script>
   <script src="js/career-map-geo.js"></script>
   <script src="js/career-map.js"></script>
 </body>

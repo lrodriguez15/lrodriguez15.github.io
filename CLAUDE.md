@@ -27,6 +27,7 @@ lrodriguez15.github.io/
     ├── playground.js       # Tabs that switch between the home-page demos
     ├── nn-demo.js          # The home-page neural network
     ├── pid-demo.js         # The home-page controller comparison (PID, PD, LQR)
+    ├── burger.js           # The home-page hamburger maker
     ├── career-map.js       # The home-page career map
     └── career-map-geo.js   # Map outlines (generated, do not edit)
 ```
@@ -59,6 +60,12 @@ draws the step responses to a canvas. The setpoint can be dragged on the plot or
 and the LQR (observer + predictor) has fixed gains and a model that is 15% wrong on purpose.
 No libraries. It reads its colours from the stylesheet at draw time and redraws on theme or
 language change. Presets live in the `presets` object near the bottom of the file.
+
+### The hamburger maker
+
+`js/burger.js` stacks the drawing from the pressed buttons. To add an ingredient, add its button in
+`index.html`, its drawing in `art`, its place in `layers()` and, if it deserves one, a line in `reasons`.
+Leo's own recipe is `PERFECT`. The `--food-*` colours sit on `.burger-view` and do not change with the theme.
 
 ### The career map
 
@@ -110,7 +117,7 @@ palette blocks at the top of `css/style.css`.
 
 - Dark palette lives on `:root`.
 - Light palette lives on `html[data-theme="light"]`.
-- The nav bar and footer stay navy in light: they reuse the dark values, so change both.
+- The footer stays navy in light: it reuses the dark values, so change both. The nav bar follows the theme.
 - Orange marks what you can click plus the short labels; teal green marks highlights (title
   rules, list markers, card edges, code).
 - The operating system's setting is ignored on purpose: everyone starts in dark.
