@@ -43,6 +43,18 @@
     </div>
   </nav>
 
+  <!-- The parts of this page. js/submenu.js marks the one in view. -->
+  <nav class="sub-nav" aria-label="On this page / En esta página">
+    <div class="sub-inner">
+      <a href="#about"><span class="lang-en">About me</span><span class="lang-es">Semblanza</span></a>
+      <a href="#map"><span class="lang-en">Map</span><span class="lang-es">Mapa</span></a>
+      <a href="#playground"><span class="lang-en">Playground</span><span class="lang-es">Demostraciones</span></a>
+      <a href="#more"><span class="lang-en">Also here</span><span class="lang-es">También aquí</span></a>
+      <a href="#burger"><span class="lang-en">Hamburgers</span><span class="lang-es">Hamburguesas</span></a>
+      <a href="#contact"><span class="lang-en">Contact</span><span class="lang-es">Contacto</span></a>
+    </div>
+  </nav>
+
   <main class="home-main">
 
     <header class="home-hero has-portrait">
@@ -226,7 +238,7 @@
     </section>
 
     <!-- ══════════════════════ THE DEMO ══════════════════════ -->
-    <div class="section-head">
+    <div class="section-head" id="playground">
       <h2><span class="lang-en">Playground</span><span class="lang-es">Demostraciones interactivas</span></h2>
       <p class="section-note"><span class="lang-en">Control theory and neural networks, two things I like. Play with them. You don’t need any maths.</span><span class="lang-es">Teoría de control y redes neuronales, dos cosas que me gustan. Juega con ellas, no necesitas saber matemáticas.</span></p>
     </div>
@@ -360,7 +372,7 @@
     </div>
 
     <!-- ══════════════════════ SECTIONS ══════════════════════ -->
-    <div class="section-head">
+    <div class="section-head" id="more">
       <h2><span class="lang-en">Also on this site</span><span class="lang-es">También en este sitio</span></h2>
     </div>
 
@@ -490,6 +502,7 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/submenu.js"></script>
   <script src="js/playground.js"></script>
   <script src="js/pid-demo.js"></script>
   <script src="js/nn-demo.js"></script>
