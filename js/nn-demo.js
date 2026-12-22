@@ -48,10 +48,32 @@
     }
   };
 
-  function makeData(name) {
-    var r = random(7), out = [];
+  /* Two or three round areas of good mangoes in random places, bad ones everywhere else. */
+  function islands(r) {
+    var spots = [], count = r() < 0.5 ? 2 : 3, tries = 0;
+    while (spots.length < count) {
+      if (++tries % 50 === 0) spots = [];       // no room left for the next one: start over
+      var s = { x: r() * 1.3 - 0.65, y: r() * 1.3 - 0.65, r: 0.2 + r() * 0.1 };
+      if (spots.every(function (o) { return Math.hypot(o.x - s.x, o.y - s.y) > 0.8; })) spots.push(s);
+    }
+    var turn = 0;
+    return function (r, k) {
+      if (k) {
+        var s = spots[turn++ % count], a = r() * 2 * Math.PI, d = Math.sqrt(r()) * s.r;
+        return [s.x + d * Math.cos(a), s.y + d * Math.sin(a)];
+      }
+      for (;;) {
+        var x = r() * 1.88 - 0.94, y = r() * 1.88 - 0.94;
+        if ((x < -0.25 && y > 0.8) || (x > 0.25 && y < -0.8)) continue;   // keep the axis labels clear
+        if (spots.every(function (o) { return Math.hypot(o.x - x, o.y - y) > o.r + 0.14; })) return [x, y];
+      }
+    };
+  }
+
+  function makeData(name, seed) {
+    var r = random(seed || 7), make = makers[name] || islands(r), out = [];
     for (var i = 0; i < 80; i++) {
-      var k = i % 2, p = makers[name](r, k);
+      var k = i % 2, p = make(r, k);
       out.push({ x: p[0], y: p[1], k: k });
     }
     return out;
@@ -295,7 +317,7 @@
   dataBtns.forEach(function (b) {
     b.addEventListener('click', function () {
       press(dataBtns, b);
-      data = makeData(b.getAttribute('data-nn-data'));
+      data = makeData(b.getAttribute('data-nn-data'), 1 + Math.floor(Math.random() * 1e9));
       restart();
     });
   });
