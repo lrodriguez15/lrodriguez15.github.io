@@ -160,7 +160,7 @@
     var accent = cssVar('--accent-bright', '#d97757');
     var teal   = cssVar('--teal', '#0a7260');
     var colors = { pid: accent, pd: cssVar('--blue', '#1d4f91'), lqr: teal };
-    var mono   = '600 10px "JetBrains Mono", ui-monospace, monospace';
+    var small  = '600 ' + parseFloat(cssVar('--fs-small', '1rem')) * 16 + 'px ' + cssVar('--font-sans', 'sans-serif');
 
     ctx.clearRect(0, 0, W, H);
 
@@ -170,7 +170,7 @@
     var sy = function (val) { return y1 - ((val - yMin) / (yMax - yMin)) * (y1 - y0); };
 
     /* grid */
-    ctx.strokeStyle = border; ctx.lineWidth = 1; ctx.font = mono;
+    ctx.strokeStyle = border; ctx.lineWidth = 1; ctx.font = small;
     ctx.fillStyle = muted; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
     [0, 0.5, 1, 1.5, 2, 2.5].forEach(function (val) {
       var py = Math.round(sy(val)) + 0.5;
@@ -197,8 +197,8 @@
     ctx.strokeStyle = muted; ctx.lineWidth = 1.5; ctx.setLineDash([2, 4]);
     ctx.beginPath(); ctx.moveTo(x0, sy(SETPOINT)); ctx.lineTo(x1, sy(SETPOINT)); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = muted; ctx.font = mono; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
-    ctx.fillText(es ? 'REFERENCIA' : 'SETPOINT', x1 - 26, sy(SETPOINT) - 7);
+    ctx.fillStyle = muted; ctx.font = small; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+    ctx.fillText(es ? 'Referencia' : 'Setpoint', x1 - 26, sy(SETPOINT) - 7);
     plot.line = sy(SETPOINT);
     grip.style.transform = 'translate(' + x1 + 'px,' + plot.line + 'px)';
 
@@ -227,7 +227,7 @@
     ctx.setLineDash([]);
 
     ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-    ctx.fillText(es ? 'POSICIÓN' : 'POSITION', x0 + 6, y0 + 2);
+    ctx.fillText(es ? 'Posición' : 'Position', x0 + 6, y0 + 2);
   }
 
   /* ── Readout ───────────────────────────────────────────────────────────── */
@@ -342,11 +342,13 @@
     if (current) { draw(current, 1); report(current); }
   }).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-lang'] });
 
-  var rt;
-  window.addEventListener('resize', function () {
-    clearTimeout(rt);
-    rt = setTimeout(function () { if (current) draw(current, 1); }, 120);
-  });
+  /* Redraw when the width changes, whatever the cause. */
+  var drawnAt = canvas.clientWidth;
+  new ResizeObserver(function () {
+    if (!current || canvas.clientWidth === drawnAt) return;
+    drawnAt = canvas.clientWidth;
+    draw(current, 1);
+  }).observe(canvas.parentNode);
 
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () { if (current) draw(current, 1); });

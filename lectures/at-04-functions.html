@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lecture 04: Functions — a named promise — Algorithmic Thinking</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" />
   <link rel="stylesheet" href="../css/style.css" />
   <script>
@@ -14,7 +11,7 @@
       var r = document.documentElement;
       try {
         var t = localStorage.getItem('lr-theme');
-        r.setAttribute('data-theme', t || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+        r.setAttribute('data-theme', t || 'dark');
         var l = localStorage.getItem('lr-lang');
         if (l !== 'en' && l !== 'es') l = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
         r.setAttribute('data-lang', l); r.setAttribute('lang', l);
@@ -28,10 +25,10 @@
     <div class="nav-inner">
       <a href="../index.html" class="nav-brand">Leopoldo Rodríguez</a>
       <div class="nav-links">
-        <a href="../index.html#about">About</a>
-        <a href="../teaching/index.html" class="is-current">Teaching</a>
-        <a href="../publications.html">Publications</a>
-        <a href="../writing.html">Writing</a>
+        <a href="../index.html#about"><span class="lang-en">About</span><span class="lang-es">Semblanza</span></a>
+        <a href="../teaching/index.html" class="is-current"><span class="lang-en">Teaching</span><span class="lang-es">Docencia</span></a>
+        <a href="../publications.html"><span class="lang-en">Publications</span><span class="lang-es">Publicaciones</span></a>
+        <a href="../writing.html"><span class="lang-en">Writing</span><span class="lang-es">Escritos</span></a>
       </div>
       <div class="nav-tools">
         <div class="tgl-seg" role="group" aria-label="Language / Idioma">
@@ -47,9 +44,9 @@
 
   <main>
     <nav class="breadcrumb">
-      <a href="../index.html">Home</a>
+      <a href="../index.html"><span class="lang-en">Home</span><span class="lang-es">Inicio</span></a>
       <span class="sep">/</span>
-      <a href="../teaching/index.html">Teaching</a>
+      <a href="../teaching/index.html"><span class="lang-en">Teaching</span><span class="lang-es">Docencia</span></a>
       <span class="sep">/</span>
       <a href="../algorithmic-thinking.html">Algorithmic Thinking</a>
       <span class="sep">/</span>

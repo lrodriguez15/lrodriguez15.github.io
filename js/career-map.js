@@ -33,19 +33,12 @@
     var p = Math.sin((1 - t) * w) / Math.sin(w), q = Math.sin(t * w) / Math.sin(w);
     return [a[0] * p + b[0] * q, a[1] * p + b[1] * q, a[2] * p + b[2] * q];
   }
-  function nowYear() { var d = new Date(); return d.getFullYear() + d.getMonth() / 12; }
-  function text(el) {                              // text in the visible language
-    var es = root.getAttribute('data-lang') === 'es';
-    var one = el.querySelector(es ? '.lang-es' : '.lang-en');
-    return (one || el).textContent.trim();
-  }
 
   var stops = [].map.call(list.querySelectorAll('.stop'), function (li, i) {
     var d = li.dataset;
     return {
       li: li, i: i, v: vec(+d.lon, +d.lat), lat: +d.lat, zoom: +d.zoom,
-      from: +d.from, to: d.to === 'now' ? nowYear() : +d.to,
-      label: d.label, bar: d.bar, group: d.group || 's' + i, key: d.lon + ',' + d.lat,
+      label: d.label, year: d.year, org: d.org, key: d.lon + ',' + d.lat,
       towns: (d.towns || '').split(';').filter(Boolean).map(function (t) {
         var p = t.split(','); return { name: p[0], v: vec(+p[1], +p[2]), side: p[3] };
       })
@@ -300,56 +293,37 @@
     select(all[overview || at < 0 ? 0 : (at + 1) % all.length].i);
   }
 
-  /* ── Timeline ──────────────────────────────────────────────────────────── */
-  var T0 = Math.floor(stops[0].from), T1 = nowYear() + 0.25, bars = [], lanes = [];
-  function pct(y) { return (y - T0) / (T1 - T0) * 100; }
-  var track = document.createElement('div');
+  /* ── Timeline: one equal step per stop, numbered like the pins ─────────── */
+  var track = document.createElement('div'), steps = [];
   track.className = 'time-track';
   time.appendChild(track);
   stops.forEach(function (s) {
-    if (bars.some(function (b) { return b.group === s.group; })) return;
-    var lane = 0;
-    while (lanes[lane] > s.from + 0.01) lane++;
-    lanes[lane] = Math.max(s.to, s.from + 0.6);
     var el = document.createElement('button');
     el.type = 'button';
-    el.className = 'time-bar' + (s.from === s.to ? ' is-point' : '');
-    el.style.left = pct(s.from) + '%';
-    if (s.from !== s.to) el.style.width = 'calc(' + (pct(s.to) - pct(s.from)) + '% - 2px)';
-    el.style.top = lane * 32 + 'px';
-    el.innerHTML = '<span></span>';
-    el.firstChild.textContent = s.bar;
+    el.className = 'time-step';
+    [['i', s.i + 1], ['time', s.year], ['b', s.label], ['small', s.org]].forEach(function (part) {
+      var e = document.createElement(part[0]);
+      e.textContent = part[1];
+      el.appendChild(e);
+    });
     el.addEventListener('click', function () { stop(); select(s.i); });
     track.appendChild(el);
-    bars.push({ el: el, group: s.group, stop: s });
+    steps.push(el);
   });
-  track.style.height = lanes.length * 32 + 'px';
-  var years = document.createElement('div');
-  years.className = 'time-years';
-  for (var yr = T0 + T0 % 2; yr < T1; yr += 2) {
-    var tick = document.createElement('span');
-    tick.style.left = pct(yr) + '%'; tick.textContent = yr;
-    years.appendChild(tick);
-  }
-  time.appendChild(years);
-
-  function label() {
-    bars.forEach(function (b) {
-      var name = b.stop.bar + ', ' + text(b.stop.li.querySelector('.stop-date'));
-      b.el.title = name; b.el.setAttribute('aria-label', name);
-    });
-    setPlay();
+  function reveal() {                              // on narrow screens the row scrolls sideways
+    var el = steps[active];
+    track.scrollTo({ left: el.offsetLeft - (track.clientWidth - el.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
   }
 
   /* ── Selection and controls ────────────────────────────────────────────── */
   function mark() {
     allBtn.hidden = overview;
     stops.forEach(function (s) { s.li.hidden = s.i !== active; });
-    bars.forEach(function (b) {
-      var on = b.group === stops[active].group;
-      b.el.classList.toggle('is-active', on);
-      b.el.setAttribute('aria-pressed', String(on));
+    steps.forEach(function (el, i) {
+      el.classList.toggle('is-active', i === active);
+      el.setAttribute('aria-pressed', String(i === active));
     });
+    reveal();
   }
   function select(i) {
     active = (i + stops.length) % stops.length; overview = false;
@@ -392,10 +366,8 @@
 
   view.hidden = time.hidden = bar.hidden = false;
   box.classList.add('is-live');
-  readInk(); mark(); label(); resize();
+  readInk(); setPlay(); resize(); mark();
   window.addEventListener('resize', resize);
   function recolour() { readInk(); paint(); }
   new MutationObserver(recolour).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolour);
-  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
 })();

@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Word Profesional sin Complicaciones — ESFE Querétaro</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <style>
     /* ── QR de la encuesta ── */
@@ -17,7 +14,7 @@
     .qr-link img{width:190px;height:190px;display:block}
     .qr-side{flex:1 1 15rem;min-width:14rem}
     .qr-side p{margin:.3rem 0 .9rem}
-    .qr-url{font-family:"JetBrains Mono",monospace;font-size:.8rem;opacity:.6;word-break:break-all}
+    .qr-url{font-size:var(--fs-small);opacity:.6;word-break:break-all}
     @media (max-width:560px){ .qr-link img{width:150px;height:150px} }
 
     /* ── El formulario embebido va plegado: así no atrapa el scroll ── */
@@ -38,7 +35,7 @@
       var r = document.documentElement;
       try {
         var t = localStorage.getItem('lr-theme');
-        r.setAttribute('data-theme', t || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+        r.setAttribute('data-theme', t || 'dark');
         var l = localStorage.getItem('lr-lang');
         if (l !== 'en' && l !== 'es') l = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
         r.setAttribute('data-lang', l); r.setAttribute('lang', l);
@@ -52,10 +49,10 @@
     <div class="nav-inner">
       <a href="index.html" class="nav-brand">Leopoldo Rodríguez</a>
       <div class="nav-links">
-        <a href="index.html#about">About</a>
-        <a href="teaching/index.html" class="is-current">Teaching</a>
-        <a href="publications.html">Publications</a>
-        <a href="writing.html">Writing</a>
+        <a href="index.html#about"><span class="lang-en">About</span><span class="lang-es">Semblanza</span></a>
+        <a href="teaching/index.html" class="is-current"><span class="lang-en">Teaching</span><span class="lang-es">Docencia</span></a>
+        <a href="publications.html"><span class="lang-en">Publications</span><span class="lang-es">Publicaciones</span></a>
+        <a href="writing.html"><span class="lang-en">Writing</span><span class="lang-es">Escritos</span></a>
       </div>
       <div class="nav-tools">
         <div class="tgl-seg" role="group" aria-label="Language / Idioma">
@@ -71,9 +68,9 @@
 
   <main>
     <nav class="breadcrumb">
-      <a href="index.html">Inicio</a>
+      <a href="index.html"><span class="lang-en">Home</span><span class="lang-es">Inicio</span></a>
       <span class="sep">/</span>
-      <a href="teaching/index.html">Teaching</a>
+      <a href="teaching/index.html"><span class="lang-en">Teaching</span><span class="lang-es">Docencia</span></a>
       <span class="sep">/</span>
       <span class="current">Word Profesional sin Complicaciones</span>
     </nav>
@@ -168,7 +165,7 @@
       El procedimiento completo está <a href="#paso-a-paso">en esta misma página, más abajo</a>:
       los diez pasos, con las pantallas de Word. Se lee aquí, sin descargar.</p>
 
-      <p style="margin-top:1rem"><span style="color:var(--muted);font-size:.875rem">¿Quiere todo
+      <p style="margin-top:1rem"><span style="color:var(--muted)">¿Quiere todo
       de una vez y sabe abrir un ZIP? Está más abajo, en <em>Material de la sesión 2</em>.
       Si no sabe abrirlo, no lo necesita: con los cuatro de arriba tiene lo mismo.</span></p>
     </section>

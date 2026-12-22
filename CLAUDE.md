@@ -35,7 +35,8 @@ Only the courses *index* moved.
 
 ### The nav
 
-Every page carries the same five-item section nav. It is plain markup, repeated per page —
+Every page carries the same section nav, with each label in both languages
+(`.lang-en` / `.lang-es`), and so do Home and Teaching in the breadcrumb. It is plain markup, repeated per page —
 there is no include step. If you change it, change it everywhere; the pages were patched
 with a script once and can be again.
 
@@ -51,8 +52,8 @@ language change. Presets live in the `presets` object near the bottom of the fil
 
 The stops are the `<li class="stop">` items in `index.html`. Edit dates and texts there;
 `js/career-map.js` builds the pins, route and timeline from them and draws the
-globe on a canvas (orthographic, colours from the `--map-*` variables on `.cmap-view`). `data-from` / `data-to` are
-decimal years, `data-group` makes several stops share one timeline bar.
+globe on a canvas (orthographic, colours from the `--map-*` variables on `.cmap-view`). `data-year`,
+`data-label` and `data-org` are the short texts on the timeline.
 
 ## Adding a New Lecture
 
@@ -91,40 +92,58 @@ Prism autoloader handles the C++ grammar automatically.
 
 ## Theme and CSS variables (css/style.css)
 
-The site is **light editorial by default, with a dark theme**. Every colour comes from a
-CSS variable, so nothing hard-codes a hex value outside the palette blocks at the top of
-`css/style.css`.
+The site is **dark navy, orange and white by default, with a light theme** on the sun/moon button.
+Every colour comes from a CSS variable, so nothing hard-codes a hex value outside the two
+palette blocks at the top of `css/style.css`.
 
-- Light palette lives on `:root`.
-- Dark palette lives on `html[data-theme="dark"]`, and is repeated inside a
-  `@media (prefers-color-scheme: dark)` block for `html:not([data-theme="light"])`, so a
-  visitor who has not chosen a theme follows their operating system with no flash.
-- `js/main.js` writes the choice to `localStorage` under `lr-theme`.
+- Dark palette lives on `:root`.
+- Light palette lives on `html[data-theme="light"]`.
+- The nav bar and footer stay navy in light: they reuse the dark values, so change both.
+- Orange marks what you can click plus the short labels; teal green marks highlights (title
+  rules, list markers, card edges, code).
+- The operating system's setting is ignored on purpose: everyone starts in dark.
+- `js/main.js` writes the choice to `localStorage` under `lr-theme`. The short script in each
+  page's `<head>` applies it before the first paint.
 
 | Variable       | Light     | Dark      | Usage                         |
 |----------------|-----------|-----------|-------------------------------|
-| `--bg`         | `#faf8f4` | `#121110` | Page background               |
-| `--bg-alt`     | `#f2eee7` | `#191715` | About block, table heads      |
-| `--surface`    | `#ffffff` | `#1b1917` | Cards, step panels            |
-| `--border`     | `#e3ddd2` | `#322d28` | Borders, dividers             |
-| `--accent`     | `#c2410c` | `#fb923c` | Links, rules, eyebrows, chips |
-| `--text`       | `#1b1917` | `#e7e2da` | Body text                     |
-| `--heading`    | `#0f0e0d` | `#faf8f4` | Headings                      |
-| `--muted`      | `#6d665c` | `#9c938a` | Secondary text, labels        |
-| `--font-sans`  | Inter 400–800        || Body and headings             |
-| `--font-mono`  | JetBrains Mono       || Eyebrows, labels, code, CTAs  |
-| `--max-w`      | `880px`              || Max content width             |
+| `--bg`         | `#f7f5f0` | `#0e1524` | Page background               |
+| `--bg-alt`     | `#e8ecf4` | `#151f35` | About block, table heads      |
+| `--surface`    | `#fffefb` | `#16203a` | Cards, step panels            |
+| `--border`     | `#d3d9e5` | `#283350` | Borders, dividers             |
+| `--accent`     | `#b0461a` | `#f0885f` | Links, rules, eyebrows, chips |
+| `--text`       | `#1f2c48` | `#e6eaf2` | Body text                     |
+| `--heading`    | `#151f35` | `#ffffff` | Headings                      |
+| `--muted`      | `#4f5d78` | `#a7b3c7` | Secondary text, labels        |
+| `--max-w`      | `1080px`             || Page width, nav, main, footer |
+| `--measure`    | `44rem`              || Width of every text column    |
+| `--inset`      | `1.5rem`             || Left edge inside every panel  |
 
-Inter and JetBrains Mono are pulled in by an `@import` at the top of `style.css`, so a page
-needs no font `<link>` of its own.
+## Type: one font, five sizes
+
+League Spartan, Helgen's title font (Guía de Estilos v1.5), is the only font on the site.
+It is served from `css/fonts/` in 400, 600 and 700. Helgen's body font, MADE Evolve Sans,
+is not used because the copy we have is licensed for personal use only. Code blocks keep
+the system monospace (`--font-code`).
+
+| Token        | Size         | Used for                                    |
+|--------------|--------------|---------------------------------------------|
+| `--fs-h1`    | 2.5–3.75rem  | Page title                                  |
+| `--fs-h2`    | 2rem         | Section title                               |
+| `--fs-h3`    | 1.5rem       | Card, entry and stop titles                 |
+| `--fs-body`  | 1.25rem      | All reading text                            |
+| `--fs-small` | 1.0625rem    | Labels, buttons, chips, dates, chart text   |
+
+Do not write a raw `font-size`, a second font, uppercase labels or letter-spacing. Text is
+left-aligned everywhere; only numbers in table columns go right.
 
 ## House style
 
 - **Eyebrow** above a title: `<p class="hero-eyebrow">` or `<span class="card-num">` —
-  mono, uppercase, wide letter-spacing, accent colour.
-- `h1` and `h2` grow a short accent rule underneath automatically. Suppress it with
+  small, semibold, accent colour.
+- `h1` and `h2` grow a short teal rule underneath automatically. Suppress it with
   `class="no-rule"`.
-- **Call to action**: `<a class="card-link">` — mono, uppercase, accent, arrow at the end.
+- **Call to action**: `<a class="card-link">` — small, semibold, accent, arrow at the end.
 - Card status flag: `<span class="card-status status-live|status-done|status-upcoming">`.
 
 ## Bilingual content (EN / ES)
@@ -168,7 +187,6 @@ Replace the placeholder in the slides section with a real link:
 | Prism CSS        | `cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css` |
 | Prism core JS    | `cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js` |
 | Prism autoloader | `cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js` |
-| Google Fonts     | Inter + JetBrains Mono via `fonts.googleapis.com`   |
 
 ## Deployment
 

@@ -6,12 +6,9 @@
   <title>Sesión 1: Herramientas de IA — IA generativa y agentes — IA para textos científicos</title>
   <link rel="alternate" hreflang="en" href="https://lrodriguez15.github.io/lectures/aisw-01-intro-genai-agents.html" />
   <link rel="alternate" hreflang="es" href="https://lrodriguez15.github.io/lectures/aisw-01-intro-genai-agents-es.html" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
   <style>
-    .lang-switch{display:inline-flex;gap:0;border:1px solid var(--border,#30363d);border-radius:999px;overflow:hidden;font-size:.85rem;margin:.25rem 0 1rem}
+    .lang-switch{display:inline-flex;gap:0;border:1px solid var(--border,#30363d);border-radius:999px;overflow:hidden;font-size:var(--fs-small);margin:.25rem 0 1rem}
     .lang-switch a,.lang-switch span{padding:.25rem .8rem;text-decoration:none}
     .lang-switch .on{background:var(--accent,#1f6feb);color:#fff;font-weight:600}
   </style>
@@ -20,7 +17,7 @@
       var r = document.documentElement;
       try {
         var t = localStorage.getItem('lr-theme');
-        r.setAttribute('data-theme', t || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+        r.setAttribute('data-theme', t || 'dark');
         var l = localStorage.getItem('lr-lang');
         if (l !== 'en' && l !== 'es') l = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
         r.setAttribute('data-lang', l); r.setAttribute('lang', l);
@@ -34,10 +31,10 @@
     <div class="nav-inner">
       <a href="../index.html" class="nav-brand">Leopoldo Rodríguez</a>
       <div class="nav-links">
-        <a href="../index.html#about">About</a>
-        <a href="../teaching/index.html" class="is-current">Teaching</a>
-        <a href="../publications.html">Publications</a>
-        <a href="../writing.html">Writing</a>
+        <a href="../index.html#about"><span class="lang-en">About</span><span class="lang-es">Semblanza</span></a>
+        <a href="../teaching/index.html" class="is-current"><span class="lang-en">Teaching</span><span class="lang-es">Docencia</span></a>
+        <a href="../publications.html"><span class="lang-en">Publications</span><span class="lang-es">Publicaciones</span></a>
+        <a href="../writing.html"><span class="lang-en">Writing</span><span class="lang-es">Escritos</span></a>
       </div>
       <div class="nav-tools">
         <div class="tgl-seg" role="group" aria-label="Language / Idioma">
@@ -53,9 +50,9 @@
 
   <main>
     <nav class="breadcrumb">
-      <a href="../index.html">Inicio</a>
+      <a href="../index.html"><span class="lang-en">Home</span><span class="lang-es">Inicio</span></a>
       <span class="sep">/</span>
-      <a href="../teaching/index.html">Teaching</a>
+      <a href="../teaching/index.html"><span class="lang-en">Teaching</span><span class="lang-es">Docencia</span></a>
       <span class="sep">/</span>
       <a href="../ai-scientific-writing-es.html">IA para textos científicos</a>
       <span class="sep">/</span>

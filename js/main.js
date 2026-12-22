@@ -17,24 +17,24 @@
     try { return localStorage.getItem(key); } catch (e) { return null; }
   }
 
-  /* ── Theme ─────────────────────────────────────────────────────────────── */
-  function systemTheme() {
-    return window.matchMedia &&
-           window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-
+  /* ── Theme: dark unless the visitor picks light ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
+    labelThemeButton();
+  }
+
+  /* The button is only an icon, so its name for screen readers follows theme and language. */
+  function labelThemeButton() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    var text = root.getAttribute('data-lang') === 'es'
+      ? (dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro')
+      : (dark ? 'Switch to light theme' : 'Switch to dark theme');
     document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
-      btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-      var icon = btn.querySelector('[data-theme-icon]');
-      if (icon) icon.textContent = theme === 'dark' ? '☀' : '☾';
-      var label = btn.querySelector('[data-theme-label]');
-      if (label) label.textContent = theme === 'dark' ? 'Light' : 'Dark';
+      btn.setAttribute('aria-label', text);
     });
   }
 
-  applyTheme(read(THEME_KEY) || systemTheme());
+  applyTheme(read(THEME_KEY) || 'dark');
 
   document.addEventListener('click', function (ev) {
     var btn = ev.target.closest && ev.target.closest('[data-theme-toggle]');
@@ -51,6 +51,7 @@
     document.querySelectorAll('[data-lang-set]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(btn.getAttribute('data-lang-set') === lang));
     });
+    labelThemeButton();
   }
 
   function preferredLang() {
