@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Sesión 3 · Workshop de IA — Notaría 31</title>
+<meta name="description" content="Presentación de la sesión 3 del Workshop de IA para la Notaría 31: WhatsApp Business, las cinco plantillas de la notaría y cómo se automatiza el aviso al cliente."/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap"/>
+<style>
+:root{
+  --ink:#151F35; --paper:#F7F5F0; --paper2:#EEEAE0;
+  --orange:#D97757; --orange-dk:#B1552F; --teal:#0A7260; --teal-br:#0AC5A8;
+  --body:#4A5568; --body-dk:#C3CCDA;
+}
+section{background:var(--paper);color:var(--ink);font-family:'Inter',Arial,sans-serif;padding:128px}
+section.dark{background:var(--ink);color:var(--paper)}
+section.alt{background:var(--paper2)}
+section.accent{background:var(--orange);color:#1B1008}
+h1,h2,h3{font-family:'League Spartan','Trebuchet MS',sans-serif;margin:0}
+h1{font-size:104px;font-weight:800;line-height:1.02;letter-spacing:-.03em}
+h2{font-size:64px;font-weight:700;line-height:1.08;letter-spacing:-.025em}
+h3{font-size:34px;font-weight:600;line-height:1.2}
+p{margin:0;font-size:30px;line-height:1.5;color:var(--body)}
+section.dark p{color:var(--body-dk)}
+section.accent p{color:#3B1C0C}
+.eyebrow{font-size:24px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-dk);margin:0 0 28px}
+section.dark .eyebrow{color:var(--orange)}
+section.accent .eyebrow{color:#5C2A12}
+.rule{width:96px;height:8px;background:var(--orange);border-radius:4px;margin:32px 0 40px}
+.lead{font-size:38px;line-height:1.4;max-width:1300px;margin-top:36px}
+.foot{position:absolute;left:128px;bottom:64px;font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:#6B7280}
+section.dark .foot{color:#8A94A6}
+section.accent .foot{color:#5C2A12}
+ul{margin:36px 0 0;padding-left:40px}
+li{font-size:30px;line-height:1.45;color:var(--body);margin-bottom:20px}
+section.dark li{color:var(--body-dk)}
+li::marker{color:var(--orange)}
+table{width:100%;border-collapse:collapse;margin-top:40px}
+th{font-family:'League Spartan',sans-serif;font-size:22px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);text-align:left;padding:0 20px 18px 0;border-bottom:3px solid var(--ink)}
+section.dark th{color:var(--teal-br);border-bottom-color:var(--paper)}
+td{font-size:27px;line-height:1.35;color:var(--ink);padding:20px 20px 20px 0;border-bottom:1px solid #D6D0C4;vertical-align:top}
+section.dark td{color:var(--paper);border-bottom-color:#2E3A52}
+td.n{font-family:'League Spartan',sans-serif;font-weight:700;color:var(--orange-dk);width:70px}
+section.dark td.n{color:var(--orange)}
+td.q{color:var(--body);font-size:25px}
+section.dark td.q{color:var(--body-dk)}
+.cards{display:flex;gap:28px;margin-top:48px}
+.card{flex:1;background:#FFFEFB;border:1px solid #DED8CA;border-left:7px solid var(--orange);border-radius:8px;padding:36px 32px}
+section.dark .card{background:#1B2540;border-color:#2E3A52;border-left-color:var(--orange)}
+.card .k{font-size:22px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 16px}
+section.dark .card .k{color:var(--teal-br)}
+.card p{font-size:25px;line-height:1.4;margin-top:14px}
+.big{font-size:150px;font-weight:800;font-family:'League Spartan',sans-serif;line-height:1;letter-spacing:-.04em;color:var(--orange)}
+.statement{font-size:76px;font-weight:800;font-family:'League Spartan',sans-serif;line-height:1.1;letter-spacing:-.03em;max-width:1500px}
+.code{background:#1B2540;color:#E7E2DA;border-radius:10px;padding:32px 36px;font-family:'Courier New',monospace;font-size:25px;line-height:1.5;margin-top:32px}
+.code .c{color:var(--teal-br)}
+.bad{border-left:7px solid #B3261E}
+.good{border-left:7px solid var(--teal)}
+.tag{display:inline-block;font-size:21px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:99px;padding:8px 22px;border:2px solid var(--teal);color:var(--teal)}
+
+/* Retrato del instructor */
+.retrato{display:flex;gap:56px;align-items:center;margin-top:44px}
+.retrato img{width:420px;height:420px;object-fit:cover;border-radius:12px;flex:0 0 auto;
+  box-shadow:0 24px 60px -28px rgba(0,0,0,.7)}
+.retrato .bio{flex:1}
+.retrato .bio p{font-size:28px;line-height:1.5;margin-bottom:18px}
+.retrato .credenciales{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.retrato .credenciales span{font-family:'League Spartan',sans-serif;font-size:21px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;border:2px solid var(--teal);color:var(--teal);
+  border-radius:99px;padding:8px 20px}
+section.dark .retrato .credenciales span{border-color:var(--teal-br);color:var(--teal-br)}
+
+
+/* ── Entradas animadas: cada diapositiva arma sus piezas al llegar ───────── */
+@keyframes sube{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes entra{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes crece{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:none}}
+#stage>section.on>*{animation:sube .52s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on>*:nth-child(1){animation-delay:.04s}
+#stage>section.on>*:nth-child(2){animation-delay:.13s}
+#stage>section.on>*:nth-child(3){animation-delay:.21s}
+#stage>section.on>*:nth-child(4){animation-delay:.29s}
+#stage>section.on>*:nth-child(5){animation-delay:.36s}
+#stage>section.on>*:nth-child(6){animation-delay:.43s}
+#stage>section.on>*:nth-child(n+7){animation-delay:.5s}
+#stage>section.on .rule{animation:crece .5s cubic-bezier(.2,.75,.3,1) both .22s;transform-origin:left}
+#stage>section.on .cards>*{animation:sube .5s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on .cards>*:nth-child(1){animation-delay:.34s}
+#stage>section.on .cards>*:nth-child(2){animation-delay:.45s}
+#stage>section.on .cards>*:nth-child(3){animation-delay:.56s}
+#stage>section.on .cards>*:nth-child(4){animation-delay:.67s}
+#stage>section.on table tr{animation:entra .42s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on table tr:nth-child(1){animation-delay:.3s}
+#stage>section.on table tr:nth-child(2){animation-delay:.39s}
+#stage>section.on table tr:nth-child(3){animation-delay:.48s}
+#stage>section.on table tr:nth-child(4){animation-delay:.57s}
+#stage>section.on table tr:nth-child(5){animation-delay:.66s}
+#stage>section.on table tr:nth-child(6){animation-delay:.75s}
+#stage>section.on table tr:nth-child(n+7){animation-delay:.82s}
+#stage>section.on ul>li{animation:entra .42s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on ul>li:nth-child(1){animation-delay:.32s}
+#stage>section.on ul>li:nth-child(2){animation-delay:.41s}
+#stage>section.on ul>li:nth-child(3){animation-delay:.5s}
+#stage>section.on ul>li:nth-child(4){animation-delay:.59s}
+#stage>section.on ul>li:nth-child(n+5){animation-delay:.67s}
+body.sin-anim #stage *{animation:none !important}
+@media (prefers-reduced-motion: reduce){#stage *{animation:none !important}}
+
+html,body{margin:0;padding:0;background:#0b1220;height:100%;overflow:hidden}
+#stage{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:top left}
+#stage>section{position:absolute;inset:0;display:none;width:1920px;height:1080px;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;
+ padding:10px 16px;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);z-index:10;
+ font-family:'League Spartan',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8A94A6}
+#bar button{font:inherit;background:transparent;color:#8A94A6;border:1px solid #2E3A52;
+ border-radius:99px;padding:7px 14px;cursor:pointer}
+#bar button:hover{color:#D97757;border-color:#D97757}
+#num b{color:#D97757}
+#notes{position:fixed;right:0;bottom:46px;width:30%;max-height:40%;overflow:auto;display:none;
+ background:rgba(21,31,53,.97);color:#CDD5E2;padding:18px 20px;font-family:Inter,sans-serif;
+ font-size:14px;line-height:1.55;border-left:3px solid #D97757;z-index:11}
+#notes.on{display:block}
+body.full #bar{opacity:0;transition:opacity .3s} body.full #bar:hover{opacity:1}
+</style></head>
+<body>
+<div id="stage">
+<section data-note="Arranca fuerte. La frase de que hoy no conectamos nada tiene que salir en los primeros diez minutos o pasan hora y media esperando que llegue." id="cover" class="dark" data-transition="fade">
+<p class="eyebrow">Helgen Technologies · Notaría 31</p>
+<h1>WhatsApp:<br>plantillas y avisos</h1>
+<div class="rule"></div>
+<p class="lead">Sesión 3 de 6 — de escribir cada mensaje a disparar una plantilla, y cómo se automatiza el aviso al cliente.</p>
+<p class="foot">Dr. Leopoldo Rodríguez</p>
+</section>
+<section data-note="Esto es lo comprometido en la propuesta: 5 plantillas de la notaría más 2 por participante. Hoy salen en dos versiones cada una, así que el entregable se cumple completo aunque el canal haya cambiado." id="hoy">
+<p class="eyebrow">Sesión 3 · lo de hoy</p>
+<h2>Lo que sale hoy</h2>
+<div class="rule"></div>
+<div class="cards">
+<div class="card"><p class="k">El entregable</p><h3>Cinco plantillas<br>de la notaría</h3><p>Acuse, cita, faltan, listo y prospecto. Cada una en versión WhatsApp y versión correo.</p></div>
+<div class="card good"><p class="k">Tuyas</p><h3>Dos más,<br>de tu puesto</h3><p>Sacadas de tus propios mensajes y cargadas en el teléfono como respuesta rápida.</p></div>
+<div class="card"><p class="k">Criterio</p><h3>Qué no sale<br>de WhatsApp</h3><p>El canal por donde de verdad entran las identificaciones.</p></div>
+</div>
+</section>
+<section data-note="Dos minutos. Si alguien conectó el correo y le funcionó, que lo cuente él: vende mejor que tú." id="tarea" class="alt">
+<p class="eyebrow">Primero</p>
+<h2>¿Contestaron tres correos?</h2>
+<div class="rule"></div>
+<p class="lead">La tarea era usar el Proyecto en trabajo de verdad: tres correos contestados esta semana.</p>
+<p class="lead">¿Y quién pidió el triaje de la mañana? ¿Sirvió o estorbó?</p>
+<p class="foot">Repaso · 5 min</p>
+</section>
+<section data-note="Seis minutos de cronómetro. Cuenta cuántos de cada uno y dilo en voz alta: ese número decide cómo das el resto de la sesión." id="diagnostico">
+<p class="eyebrow">Ahora ustedes · 6 min</p>
+<h2>¿Qué cuenta tienes?</h2>
+<div class="rule"></div>
+<p class="lead">Saquen el teléfono. Abran WhatsApp, los tres puntos de arriba.</p>
+<div class="code" style="margin-top:36px">¿Ven <span class="c">«Herramientas para empresas»</span>?<br><br>Sí  »  ya tienen cuenta Business<br>No  »  tienen cuenta normal</div>
+<p class="lead">Escriban cuál en el documento compartido. De ahí depende el resto de la sesión.</p>
+<p class="foot">El diagnóstico</p>
+</section>
+<section data-note="Dilo sin dramatizar y pasa rápido a la parte buena. Lo que importa no es la prohibición, es que lo que ellos necesitan sí está permitido." id="reves" class="dark" data-transition="push">
+<p class="eyebrow">Por qué hoy no conectamos nada</p>
+<h2>Esta sesión<br>es al revés</h2>
+<div class="rule"></div>
+<p class="lead">Desde el <b>15 de enero de 2026</b> Meta prohíbe los asistentes de IA de propósito general en la plataforma de WhatsApp Business. ChatGPT, Copilot y Perplexity salieron.</p>
+<p class="lead"><b>Pero Meta sí permite que una empresa le avise a sus propios clientes sobre sus propios trámites.</b> O sea, exactamente lo que hace una notaría.</p>
+<p class="lead">Lo prohibido es poner un «pregúntame lo que quieras» en el número de la notaría — que de todos modos ustedes no querrían.</p>
+<p class="foot">6 min</p>
+</section>
+<section data-note="El marco de toda la sesión. Si se lo aprenden, el resto se explica solo. Dilo despacio y repítelo al cierre." id="marco" class="accent" data-transition="push">
+<p class="eyebrow">El marco de hoy</p>
+<p class="statement">La IA escribe los textos afuera.<br>WhatsApp los guarda y los dispara.<br>Ustedes los mandan.</p>
+<div class="rule" style="background:#5C2A12"></div>
+<p class="lead">Es menos vistoso que conectar la bandeja, y les va a ahorrar más tiempo.</p>
+<p class="foot">El marco</p>
+</section>
+<section data-note="Si casi todos están en cuenta normal, este bloque es el corazón de la sesión. Si casi todos ya están en Business, acórtalo y gasta el tiempo en plantillas." id="cuentas" class="alt">
+<p class="eyebrow">La diferencia</p>
+<h2>Normal y Business</h2>
+<table>
+<tr><th></th><th>Cuenta normal</th><th>Cuenta Business</th></tr>
+<tr><td>Perfil con dirección y horario</td><td class="q">No</td><td><b style="color:#0A7260">Sí</b></td></tr>
+<tr><td>Respuestas rápidas</td><td class="q">No</td><td><b style="color:#0A7260">Sí, hasta 50</b></td></tr>
+<tr><td>Etiquetas para ordenar chats</td><td class="q">No</td><td><b style="color:#0A7260">Sí, hasta 20</b></td></tr>
+<tr><td>Mensaje de bienvenida y de ausencia</td><td class="q">No</td><td><b style="color:#0A7260">Sí</b></td></tr>
+<tr><td>Costo</td><td class="q">Gratis</td><td><b style="color:#0A7260">Gratis</b></td></tr>
+</table>
+<p class="lead">No hay razón para quedarse en la normal.</p>
+<p class="foot">Las dos son gratis</p>
+</section>
+<section data-note="Compártelo en pantalla con el teléfono de prueba y hazlo despacio. La advertencia del número es la que más preguntas levanta: dila antes de que la pregunten." id="convertir">
+<p class="eyebrow">En vivo</p>
+<h2>Convertir a Business</h2>
+<table>
+<tr><td class="n">1</td><td>Descarga <b>WhatsApp Business</b> de la tienda. Es una app aparte</td></tr>
+<tr><td class="n">2</td><td>Ábrela con <b>el mismo número</b>. Te ofrece migrar chats y medios</td></tr>
+<tr><td class="n">3</td><td>Acepta la migración. Tarda unos minutos</td></tr>
+<tr><td class="n">4</td><td>Llena el perfil: nombre, dirección, horario, descripción</td></tr>
+</table>
+<p class="lead"><b>Un número vive en una sola app a la vez.</b> Si lo pasan a Business, deja de estar en la app normal en ese teléfono. No pierden chats.</p>
+<p class="foot">Ellos lo hacen · 8 min</p>
+</section>
+<section data-note="El bloque incómodo. Dilo derecho y sin regaño. Si el titular ya decidió, preséntalo como hecho y no como recomendación: cambia el tono de todo el bloque." id="numero" class="dark">
+<p class="eyebrow">La pregunta incómoda</p>
+<h2>¿Al número de la notaría<br>o al celular de cada quien?</h2>
+<ul>
+<li>Los expedientes viven en teléfonos que <b>la notaría no controla</b></li>
+<li>Cuando alguien se va, <b>se va con la conversación</b></li>
+<li>Nadie más puede retomar un asunto</li>
+<li>El criterio de qué no se sube <b>no se puede hacer cumplir</b></li>
+</ul>
+<p class="lead">La salida: un número de la notaría, en Business, y el equipo entrando por <b>WhatsApp Web</b> desde su computadora. Un número, varios navegadores.</p>
+<p class="lead">Pero eso lo decide el titular, no nosotros aquí.</p>
+<p class="foot">Decisión del titular</p>
+</section>
+<section data-note="Éste es el concepto de la sesión. Si sólo se llevan uno, que sea éste. No lo apures." id="ventana">
+<p class="eyebrow">El concepto de hoy</p>
+<h2>La ventana de 24 horas</h2>
+<table>
+<tr><td class="n">1</td><td><b>El cliente te escribe</b></td><td class="q">Se abre una ventana de 24 horas. Contestas lo que sea</td></tr>
+<tr><td class="n">2</td><td><b>Pasan 24 horas sin que escriba</b></td><td class="q">La ventana se cierra</td></tr>
+<tr><td class="n">3</td><td><b>Ventana cerrada</b></td><td class="q">Ya no puedes mandar texto libre. Sólo una plantilla aprobada por Meta</td></tr>
+</table>
+<p class="foot">7 min · despacio</p>
+</section>
+<section data-note="Deja el silencio después de la pregunta. Que contesten ellos. Cuando digan «cerrada», ya entendieron por qué la sesión va de plantillas." id="ventana2" class="accent">
+<p class="eyebrow">Ahora piensen</p>
+<p class="statement">«Su escritura está lista»<br>llega tres semanas después<br>del último mensaje del cliente.</p>
+<div class="rule" style="background:#5C2A12"></div>
+<p class="lead"><b>¿La ventana está abierta o cerrada?</b></p>
+<p class="lead">Cerrada. Siempre. Por eso los avisos de una notaría viven en las plantillas.</p>
+<p class="foot">El veinte</p>
+</section>
+<section data-note="Nómbralas, no las leas. Están completas en la hoja que les mandaste antes de la sesión." id="cinco" class="alt">
+<p class="eyebrow">El entregable</p>
+<h2>Las cinco plantillas</h2>
+<table>
+<tr><th>Atajo</th><th>Para qué</th></tr>
+<tr><td><b>/acuse</b></td><td class="q">Recibimos sus documentos, y esto es lo que falta</td></tr>
+<tr><td><b>/cita</b></td><td class="q">Confirmación de cita de firma, con qué traer</td></tr>
+<tr><td><b>/faltan</b></td><td class="q">Su trámite está detenido por estos documentos</td></tr>
+<tr><td><b>/lista</b></td><td class="q">Su trámite ya está listo, puede pasar</td></tr>
+<tr><td><b>/costos</b></td><td class="q">Primer contacto con un prospecto</td></tr>
+</table>
+<p class="lead">El atajo lo van a teclear cien veces. <b>Corto.</b></p>
+<p class="foot">Cada una en dos versiones</p>
+</section>
+<section data-note="La regla de los corchetes es la misma de la sesión 1 y la 2. Repetirla aquí es a propósito: es la columna vertebral del curso." id="doscanales">
+<p class="eyebrow">Por qué dos versiones</p>
+<h2>Mismo contenido,<br>distinto tono</h2>
+<div class="cards">
+<div class="card good"><p class="k">WhatsApp</p><h3>Una pantalla</h3><p>Cabe sin hacer scroll. Pide <b>una sola cosa</b>. Sin «estimado señor». Si hay que deslizar, no la leen.</p></div>
+<div class="card"><p class="k">Correo</p><h3>Con asunto</h3><p>Espacio para el detalle, la lista completa y el contexto. Línea de asunto siempre.</p></div>
+</div>
+<p class="lead">Y la regla que vale en las dos: <b>lo que no tengan se queda en corchetes.</b> No se inventa un monto ni una fecha.</p>
+<p class="foot">Dos canales, un contenido</p>
+</section>
+<section data-note="Enseña una de verdad para que vean el tono. Que noten los corchetes y que son sólo ocho renglones." id="acuse" class="alt">
+<p class="eyebrow">Así se ve una · atajo /acuse</p>
+<h2>Acuse de documentos</h2>
+<div class="code" style="font-size:24px;margin-top:36px">Buen día, <span class="c">[NOMBRE]</span>. Recibimos los documentos que nos envió<br>para su <span class="c">[TRÁMITE]</span>.<br><br>Ya quedaron en su expediente. Nos falta todavía:<br><span class="c">[LISTA DE LO QUE FALTA]</span><br><br>En cuanto lo tengamos completo le confirmamos fecha de firma.<br>Cualquier duda, por aquí estamos.<br><br>Notaría 31</div>
+<p class="lead" style="font-size:26px">Ocho renglones. Una sola petición. Todo lo que cambia, en corchetes.</p>
+<p class="foot">El mensaje que más tranquiliza y menos se manda</p>
+</section>
+<section data-note="Estas cinco reglas son el criterio para juzgar las plantillas que ellos escriban en la práctica. Tenlas a mano para corregir." id="reglas">
+<p class="eyebrow">Cómo se juzga una plantilla</p>
+<h2>Cinco reglas</h2>
+<ul>
+<li><b>Una sola petición por mensaje.</b> Dos peticiones devuelven media respuesta</li>
+<li><b>Lo que cambia, entre corchetes.</b> Si no, la reescriben cada vez</li>
+<li><b>Nunca un dato que no tengan.</b> [FALTA] antes que un número inventado</li>
+<li><b>La de WhatsApp cabe en una pantalla.</b> Si hay scroll, no la leen</li>
+<li><b>Ningún dato sensible de vuelta.</b> No repitan la CURP ni el domicilio del cliente</li>
+</ul>
+<p class="foot">El criterio</p>
+</section>
+<section data-note="Haz la demo con tu Proyecto de la sesión 2 abierto. Si saca algo que no estaba en tus ejemplos, señálalo en voz alta y bórralo: esa corrección vale más que la plantilla." id="demo" class="dark">
+<p class="eyebrow">En vivo · con tu Proyecto</p>
+<h2>De tres mensajes<br>a una plantilla</h2>
+<div class="code" style="font-size:22px;margin-top:32px">Te pego tres ejemplos de cómo he escrito este mensaje:<br><br><span class="c">[TRES MENSAJES TUYOS, REESCRITOS SIN DATOS]</span><br><br>Conviértelos en UNA plantilla:<br>- Versión WhatsApp: máximo 8 renglones, una sola petición<br>- Versión correo: con línea de asunto<br>- Todo lo que cambie, en [CORCHETES]<br>- No agregues nada que no esté en mis ejemplos<br>- Si algo falta y debería ir, dímelo aparte; no lo inventes dentro</div>
+<p class="lead" style="font-size:26px">No le pedí que inventara una plantilla. Le di tres mensajes míos y le pedí que encontrara <b>lo que se repite</b>. Por eso suena a mí.</p>
+<p class="foot">7 min</p>
+</section>
+<section data-note="Enséñalo en el teléfono compartido. El atajo corto es el detalle que más agradecen después." id="rapidas">
+<p class="eyebrow">Dónde viven las plantillas</p>
+<h2>Respuestas rápidas</h2>
+<div class="rule"></div>
+<p class="lead">Herramientas para empresas » <b>Respuestas rápidas</b> » agregar. Caben <b>50</b>.</p>
+<p class="lead">Se disparan escribiendo <b>«/»</b> en cualquier chat.</p>
+<div class="code" style="margin-top:36px">/acuse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;acuse de documentos recibidos<br>/cita&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;confirmación de cita de firma<br>/faltan&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;documentos que faltan<br>/lista&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;la escritura ya está lista<br>/costos&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;qué incluye y qué sigue</div>
+<p class="foot">Hasta 50 respuestas rápidas</p>
+</section>
+<section data-note="Quince minutos. A mitad, di cuántas llevan entre todos. Al final anota el número real: es la evidencia del entregable." id="practica" class="alt">
+<p class="eyebrow">Ahora ustedes · 15 min</p>
+<h2>Tus dos plantillas</h2>
+<div class="rule"></div>
+<p class="lead">De los mensajes que <b>tú</b> más repites. Sácalas con el prompt de la hoja, dentro de tu Proyecto.</p>
+<p class="lead">Y luego <b>cárgalas en el teléfono</b> como respuesta rápida, con su atajo corto.</p>
+<div class="code" style="margin-top:36px">Cinco de la notaría + dos de cada quien.<br>Ésa es la biblioteca de mensajes de la Notaría 31.</div>
+<p class="foot">Documento compartido</p>
+</section>
+<section data-note="Lo importante es que use la misma lista cerrada del correo, para que los dos canales digan lo mismo. Aquí se ponen a mano: no hay IA que las aplique." id="etiquetas">
+<p class="eyebrow">Las mismas del correo</p>
+<h2>Seis etiquetas, a mano</h2>
+<div class="code" style="margin-top:32px">01-Nuevo<br>02-Documentos-pendientes<br>03-Listo-para-firma<br>04-Firmado<br>05-Cobranza<br>99-Sin-clasificar</div>
+<p class="lead">Caben 20. Usen las mismas seis del correo, <b>para que los dos canales digan lo mismo</b>.</p>
+<p class="lead" style="font-size:26px">A diferencia del correo, aquí las ponen ustedes: no hay IA que las aplique sola. El valor es que de un vistazo saben a quién toca aviso.</p>
+<p class="foot">Mismo criterio en los dos canales</p>
+</section>
+<section data-note="La primera trampa es la que duele. Dale todo el peso: para una cita de firma es inaceptable que el aviso simplemente no llegue y nadie te avise." id="difusion" class="dark">
+<p class="eyebrow">Listas de difusión</p>
+<h2>Tres trampas</h2>
+<table>
+<tr><th>Trampa</th><th>Qué significa en la práctica</th></tr>
+<tr><td><b style="color:#D97757">Sólo llega a quien guardó tu número</b></td><td class="q">Si el cliente no los tiene agendados, no le llega — y a ustedes nadie les avisa</td></tr>
+<tr><td><b>256 contactos por lista</b></td><td class="q">Más que eso, hay que partirla</td></tr>
+<tr><td><b>Sólo desde el teléfono</b></td><td class="q">No funcionan en WhatsApp Web, Windows ni Mac</td></tr>
+</table>
+<p class="lead">Para un aviso que <b>tiene</b> que llegar —una cita de firma, una escritura lista— la lista de difusión no es el canal.</p>
+<p class="foot">6 min</p>
+</section>
+<section data-note="El bloque de criterio, y es más fuerte que el del correo. No lo apures. La frase final es la que tienen que poder repetir de memoria." id="nosale" class="accent" data-transition="push">
+<p class="eyebrow">El criterio de esta sesión</p>
+<h2>Lo que no sale<br>de WhatsApp</h2>
+<p class="lead">WhatsApp es por donde de verdad les llegan las identificaciones y los comprobantes. En fotos, sin que nadie las pida así. <b>Es el canal donde más dato sensible entra a la notaría.</b></p>
+<p class="statement" style="font-size:52px;margin-top:40px">De WhatsApp a la IA sólo viaja<br>texto que ustedes volvieron a escribir.</p>
+<p class="lead"><b>Nunca una imagen. Nunca un reenvío.</b></p>
+<p class="foot">6 min</p>
+</section>
+<section data-note="Rápido. Lo importante es que vean que el nivel 2 cubre casi todo y es gratis, y que el 3 no es magia sino desarrollo." id="niveles">
+<p class="eyebrow">Automatizar de verdad</p>
+<h2>Tres niveles</h2>
+<table>
+<tr><th>Nivel</th><th>Qué automatiza</th><th>Costo</th></tr>
+<tr><td><b>1 · Respuestas rápidas</b></td><td class="q">El tecleo. Alguien abre el chat y dispara</td><td><b style="color:#0A7260">Cero</b></td></tr>
+<tr><td><b>2 · Semiautomático</b></td><td class="q">El tecleo y a quién toca avisar. La IA genera el lote</td><td><b style="color:#0A7260">Cero</b></td></tr>
+<tr><td><b>3 · API con plantillas</b></td><td class="q">Todo. El sistema dispara solo al cambiar el estado</td><td class="q">Por mensaje + proveedor</td></tr>
+</table>
+<p class="lead">Para una notaría de este tamaño, <b>el nivel 2 cubre casi todo</b>. El 1 se monta esta semana.</p>
+<p class="foot">Primero el proceso, después el fierro</p>
+</section>
+<section data-note="Lo clave es que las plantillas tienen que llevar variables: Meta rechaza las genéricas. Y que casi todo lo de una notaría cae en la categoría barata." id="aprobadas" class="alt">
+<p class="eyebrow">Nivel 3 · cómo funciona</p>
+<h2>Una plantilla aprobada</h2>
+<table>
+<tr><td class="n">1</td><td>Se redacta con <b>nombre, idioma, categoría y variables</b></td></tr>
+<tr><td class="n">2</td><td>Se registra en el Administrador de WhatsApp de Meta</td></tr>
+<tr><td class="n">3</td><td><b>Meta la revisa:</b> normalmente minutos, máximo 24 horas</td></tr>
+<tr><td class="n">4</td><td>Aprobada, se envía rellenando las variables</td></tr>
+</table>
+<p class="lead">Meta <b>no aprueba plantillas genéricas</b>: tienen que llevar variables. «Su trámite avanzó» se rechaza; con [NOMBRE] y [TRÁMITE], pasa.</p>
+<p class="lead" style="font-size:26px">Casi todo lo de una notaría cae en la categoría <b>utilidad</b>, que es la barata. Eso es suerte.</p>
+<p class="foot">Nivel 3</p>
+</section>
+<section data-note="Este número es el que les da criterio. Dilo despacio y repite la segunda frase: el costo de los mensajes no es el obstáculo." id="costos" class="dark">
+<p class="eyebrow">Avisarle a 200 clientes que su escritura está lista</p>
+<p class="big" style="color:#D97757">$31</p>
+<p class="lead" style="font-size:40px;margin-top:8px">pesos. En total.</p>
+<div class="rule"></div>
+<p class="lead">Tarifa de Meta en México desde el 1 de octubre de 2026: <b>$0.1565 por mensaje de utilidad</b>, más IVA y más lo que cobre el proveedor.</p>
+<p class="lead"><b>El costo de los mensajes no es el obstáculo.</b> El obstáculo es el desarrollo y quién lo mantiene. Que nadie les venda lo contrario.</p>
+<p class="foot">Nivel 3 · lo que de verdad cuesta</p>
+</section>
+<section data-note="Si preguntan si Helgen lo hace: sí, y se cotiza aparte. No lo vendas aquí; di que lo ves con el titular." id="proveedor">
+<p class="eyebrow">Si alguien les ofrece montarlo</p>
+<h2>Nueve preguntas</h2>
+<ul>
+<li>¿Usan la <b>API oficial</b> de Meta o un conector no oficial?</li>
+<li>¿A nombre de quién queda la <b>cuenta de Meta Business</b>? ¿Y el número?</li>
+<li>¿Qué pasa con nuestras conversaciones y plantillas <b>si cancelamos</b>?</li>
+<li>¿Cuánto cobran <b>ustedes</b>, aparte de lo que cobra Meta?</li>
+<li>¿Quién mantiene las plantillas cuando Meta rechace una?</li>
+<li>¿Dónde se guardan los datos y <b>quién tiene acceso</b>?</li>
+<li>¿Pueden enseñarnos una notaría donde ya lo hayan montado?</li>
+</ul>
+<p class="lead"><b>Nunca acepten un conector «no oficial».</b> Viola los términos de Meta y el riesgo es perder el número, con las conversaciones dentro.</p>
+<p class="foot">Si no contestan, no es proveedor: es vendedor</p>
+</section>
+<section data-note="Dilo con esas palabras: eso era lo comprometido. Y que la tarea trae un número, porque ese número abre la sesión 4." id="cierre">
+<p class="eyebrow">Cierre</p>
+<h2>Lo que queda hoy</h2>
+<div class="cards">
+<div class="card"><p class="k">Entregable</p><h3>Siete plantillas</h3><p>Cinco de la notaría y dos de cada quien, en versión WhatsApp y versión correo.</p></div>
+<div class="card good"><p class="k">Montado</p><h3>Cuenta Business</h3><p>Perfil completo, respuestas rápidas cargadas y las seis etiquetas.</p></div>
+<div class="card"><p class="k">Criterio</p><h3>Qué no sale</h3><p>Sólo texto reescrito por ustedes. Nunca una imagen, nunca un reenvío.</p></div>
+</div>
+<p class="lead"><b>La tarea:</b> usen sus respuestas rápidas esta semana, de verdad, y <b>cuenten cuántas veces las dispararon</b>. Ese número es lo que vamos a mirar la próxima.</p>
+<p class="foot">Eso era lo comprometido</p>
+</section>
+<section data-note="Cierra aquí. Si alguien se queda con preguntas de automatización, atiéndelo después de colgar y pásale el tema al titular por escrito." id="siguiente" class="dark" data-transition="fade">
+<p class="eyebrow">Sesión 4</p>
+<h2>La agenda<br>y los recordatorios</h2>
+<div class="rule"></div>
+<p class="lead">Que los recordatorios de cita salgan solos, en el calendario de verdad: tablero de expedientes y cinco recordatorios activos.</p>
+<p class="statement" style="color:#D97757;font-size:56px;margin-top:48px">Gracias. Nos vemos la próxima.</p>
+<p class="foot">Helgen Technologies · Notaría 31</p>
+</section>
+</div>
+<div id="bar">
+ <button id="prev">←</button><span id="num"><b>01</b> / 27</span><button id="next">→</button>
+ <span style="flex:1"></span>
+ <button id="rbtn">&#8635; Repetir</button><button id="abtn">Animaci&oacute;n</button><button id="nbtn">Notas</button><button id="fbtn">Pantalla completa</button>
+ <a href="sesion-03.pdf" download style="color:#8A94A6;text-decoration:none;border:1px solid #2E3A52;border-radius:99px;padding:7px 14px">PDF &#8595;</a>
+ <span style="opacity:.6">← → · F · N · R</span>
+</div>
+<div id="notes"></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],stage=document.getElementById('stage'),
+ num=document.getElementById('num'),notes=document.getElementById('notes');
+let i=0;
+function fit(){const s=Math.min(innerWidth/1920,(innerHeight-46)/1080);
+ stage.style.transform='scale('+s+')';
+ stage.style.left=((innerWidth-1920*s)/2)+'px';
+ stage.style.top=Math.max(0,((innerHeight-46-1080*s)/2))+'px';}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));
+ S.forEach((s,k)=>s.classList.remove('on'));
+ void S[i].offsetWidth; S[i].classList.add('on');
+ num.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b> / '+String(S.length).padStart(2,'0');
+ notes.textContent=S[i].dataset.note||'(sin notas)';
+ try{location.hash='slide='+(i+1);}catch(e){}}
+addEventListener('resize',fit);
+document.getElementById('prev').onclick=()=>go(i-1);
+document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('nbtn').onclick=()=>notes.classList.toggle('on');
+document.getElementById('fbtn').onclick=full;
+document.getElementById('rbtn').onclick=()=>go(i);
+document.getElementById('abtn').onclick=e=>{document.body.classList.toggle('sin-anim');
+ e.target.style.color=document.body.classList.contains('sin-anim')?'#8A94A6':'#D97757';};
+function full(){if(document.fullscreenElement)document.exitFullscreen();
+ else document.documentElement.requestFullscreen();}
+document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('full',!!document.fullscreenElement);setTimeout(fit,80);});
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(i+1);}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1);}
+ else if(e.key==='Home'){go(0);} else if(e.key==='End'){go(S.length-1);}
+ else if(e.key==='f'||e.key==='F'){full();}
+ else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on');}
+ else if(e.key==='r'||e.key==='R'){go(i);}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+ if(e.target.closest('a,button'))return; go(i+1);});
+addEventListener('hashchange',()=>{const m=/^#slide=(\d+)$/.exec(location.hash);
+ if(m&&parseInt(m[1])-1!==i)go(parseInt(m[1])-1);});
+let tx=null;
+addEventListener('touchstart',e=>tx=e.changedTouches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;
+ if(Math.abs(dx)>50)go(dx<0?i+1:i-1);tx=null;},{passive:true});
+const h=/^#slide=(\d+)$/.exec(location.hash);
+fit();go(h?parseInt(h[1])-1:0);
+</script></body></html>
