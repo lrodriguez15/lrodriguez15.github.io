@@ -44,7 +44,7 @@ with a script once and can be again.
 
 ### The home-page playground
 
-The texts are for the general public: an everyday example first (a shower, mangoes), no jargon,
+The texts are for the general public: an everyday example first (a shower, mangoes), no jargon, tú in Spanish,
 and a short "Try this" list whose results must match what the demo really does.
 
 Two demos share one section of `index.html`. `js/playground.js` shows the panel of the selected
