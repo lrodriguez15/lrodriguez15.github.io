@@ -51,8 +51,8 @@ language change. Presets live in the `presets` object near the bottom of the fil
 
 The stops are the `<li class="stop">` items in `index.html`. Edit dates and texts there;
 `js/career-map.js` builds the pins, route and timeline from them and draws the
-globe on a canvas (orthographic, colours from the `--map-*` variables on `.cmap-view`). `data-from` / `data-to` are
-decimal years, `data-group` makes several stops share one timeline bar.
+globe on a canvas (orthographic, colours from the `--map-*` variables on `.cmap-view`). `data-year`,
+`data-label` and `data-org` are the short texts on the timeline.
 
 ## Adding a New Lecture
 
