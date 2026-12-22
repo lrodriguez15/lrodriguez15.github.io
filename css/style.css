@@ -18,7 +18,7 @@
 
 /* ── Palette ───────────────────────────────────────────────────────────────
    Helgen's navy, orange and white, with teal green for highlights:
-     navy    the background in dark; the bar, the footer and the text in light.
+     navy    the background in dark; the footer and the text in light.
      orange  anything to click or select, and the short labels above titles.
      teal    highlights: rules under titles, markers, card edges, code.
    Light values are deepened so body-size text clears WCAG AA on paper.
@@ -108,8 +108,8 @@ html[data-theme="light"] {
   --shadow-lift:0 1px 2px rgba(21,31,53,.06), 0 18px 40px -22px rgba(21,31,53,.34);
 }
 
-/* The bar and the footer stay navy in the light theme. Keep in step with :root. */
-html[data-theme="light"] :is(.site-nav, footer) {
+/* The footer stays navy in the light theme. Keep in step with :root. */
+html[data-theme="light"] footer {
   color-scheme: dark; color: var(--text);
   --bg:         #0e1524;
   --bg-alt:     #151f35;
@@ -127,8 +127,6 @@ html[data-theme="light"] :is(.site-nav, footer) {
   --heading:    #ffffff;
   --muted:      #a7b3c7;
 }
-
-html[data-theme="light"] .site-nav { background: var(--bg-alt); }
 
 /* ── Reset ─────────────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -541,7 +539,7 @@ footer {
 }
 
 /* On dark, solid accent fills are light — ink sits on them, not white. */
-.site-nav .tgl-seg button[aria-pressed="true"],
+html:not([data-theme="light"]) .tgl-seg button[aria-pressed="true"],
 html:not([data-theme="light"]) .home-cta,
 html:not([data-theme="light"]) .demo-tabs button[aria-selected="true"],
 html:not([data-theme="light"]) .slide-btn,
@@ -702,6 +700,55 @@ html[data-lang="en"] .lang-es, html[data-lang="es"] .lang-en { display: none; }
 @media (max-width: 680px) { .nn-view { grid-template-columns: 1fr; } .nn-view #nnGraph { height: 21rem; } .demo-label { flex-basis: 100%; } }
 .nn-dot { display: inline-block; width: .7rem; height: .7rem; margin-right: .45rem; border-radius: 50%; background: var(--accent-bright); }
 .nn-dot.is-square { border-radius: 0; background: var(--teal); }
+
+/* Hamburger maker. Food keeps its own colours in both themes. */
+.burger-view {
+  --food-bun: #d9934a; --food-crumb: #f6dcae; --food-beef: #6b3a24; --food-crust: #43210f;
+  --food-american: #ffb52e; --food-cheddar: #f08a24; --food-lettuce: #6fb544; --food-tomato: #d8432f;
+  --food-bacon: #a8372b; --food-fat: #f0b9a0; --food-onion: #d9a05b; --food-pickle: #7f9a35;
+  --food-pickle-skin: #4f6a1f; --food-relish: #a5b73c; --food-sauce: #f3a07c;
+  --food-toast: #a8642a; --food-potato: #ecb552; --food-brioche: #b9692a; --food-pretzel: #6f3b1c;
+  --food-sugar: #f2a3b8; --food-shell: #cf6f8b; --food-leaf: #8ccb5e; --food-jack: #f7ecc4; --food-mix: #93493a;
+  --food-ring: #b77fb0; --food-avocado: #b9cf6a; --food-avocado-skin: #5d7a2b; --food-chile: #3f8f3a;
+  --food-white: #fdf8ee; --food-yolk: #f9b21e; --food-pineapple: #f6cf4a; --food-char: #a36a1c;
+  --food-fried: #c98436; --food-chipotle: #d3622f;
+  --food-ketchup: #c4261d; --food-mustard: #e8b800; --food-mayo: #fbf3d9; --food-donkey: #ead9a4;
+  display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+}
+.burger-view { background: linear-gradient(var(--bg-alt), var(--bg-alt)) 0 0 / min(24rem, 100%) 100% no-repeat; }
+#burgerArt { display: block; position: sticky; top: var(--nav-h); width: 100%; height: 28rem; background: var(--bg-alt); }
+#burgerArt .layer { transition: transform .45s cubic-bezier(.3, 1.3, .6, 1), opacity .25s; }
+.demo-panel:has(.burger-view) { overflow: clip; }           /* so the drawing can stay in sight */
+.burger-choices { padding-top: 1.2rem; }
+.burger-choices .demo-actions { padding-bottom: 1rem; }
+.f-bun { fill: var(--food-bun); } .f-crumb { fill: var(--food-crumb); }
+.f-beef { fill: var(--food-beef); } .f-crust { fill: var(--food-crust); }
+[data-beef="50"] .f-beef { fill: var(--food-mix); }
+.f-american { fill: var(--food-american); } .f-cheddar { fill: var(--food-cheddar); } .f-jack { fill: var(--food-jack); }
+.f-lettuce { fill: var(--food-lettuce); } .f-tomato { fill: var(--food-tomato); }
+.f-pickle { fill: var(--food-pickle); stroke: var(--food-pickle-skin); stroke-width: 1.5; }
+.f-relish { fill: var(--food-relish); } .f-sauce { fill: var(--food-sauce); }
+.f-bacon, .f-fat, .f-onion { fill: none; stroke-linecap: round; }
+.f-bacon { stroke: var(--food-bacon); stroke-width: 9; } .f-fat { stroke: var(--food-fat); stroke-width: 2.5; }
+.f-onion { stroke: var(--food-onion); stroke-width: 4; }
+.is-potato .f-bun { fill: var(--food-potato); } .is-brioche .f-bun { fill: var(--food-brioche); } .is-pretzel .f-bun { fill: var(--food-pretzel); }
+.f-toast { fill: var(--food-toast); } .f-leaf { fill: var(--food-leaf); } .f-sugar { fill: var(--food-sugar); }
+.f-shine, .f-cut, .f-shell, .f-vein, .f-ring, .f-char { fill: none; stroke-linecap: round; }
+.f-shine { stroke: var(--food-white); stroke-width: 5; opacity: .4; } .f-cut { stroke: var(--food-crumb); stroke-width: 5; }
+.f-shell { stroke: var(--food-shell); stroke-width: 2.5; } .f-vein { stroke: var(--food-lettuce); stroke-width: 3; }
+.f-ring { stroke: var(--food-ring); stroke-width: 3; } .f-char { stroke: var(--food-char); stroke-width: 3; }
+.f-avocado { fill: var(--food-avocado); stroke: var(--food-avocado-skin); stroke-width: 1.5; } .f-chile { fill: var(--food-chile); }
+.f-white, .f-salt { fill: var(--food-white); } .f-yolk { fill: var(--food-yolk); } .f-pineapple { fill: var(--food-pineapple); }
+.f-fried { fill: var(--food-fried); } .f-chipotle { fill: var(--food-chipotle); }
+.f-ketchup { fill: var(--food-ketchup); } .f-mustard { fill: var(--food-mustard); } .f-mayo { fill: var(--food-mayo); }
+.f-donkey { fill: var(--food-donkey); } .f-char-dot { fill: var(--food-char); }
+#burgerArt [data-layer] { cursor: pointer; } #burgerArt [data-layer]:hover { filter: brightness(1.15); }
+.burger-tip { margin: 0; padding: 0 var(--inset) 1rem; color: var(--heading); font-weight: 600; } .burger-tip:empty { display: none; }
+#burgerLink { flex: 1; min-width: 0; padding: .55rem .9rem; font: inherit; font-size: var(--fs-small); color: var(--text); background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius); }
+.demo-btn.is-in { color: var(--teal); border-color: var(--teal); } .demo-btn:disabled { opacity: .45; cursor: default; }
+#burgerLinkRow[hidden] { display: none; } #burger { scroll-margin-top: calc(var(--nav-h) + 1rem); }
+@media (max-width: 680px) { .burger-view { grid-template-columns: 1fr; background: none; } #burgerArt { height: 17rem; z-index: 1; } }
+@media (prefers-reduced-motion: reduce) { #burgerArt .layer { transition: none; } }
 
 .demo-notes { color: var(--muted); max-width: var(--measure); margin-bottom: 1.8rem; }
 .demo-notes li { margin: .6rem 0; }
