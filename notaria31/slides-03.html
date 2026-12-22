@@ -326,51 +326,177 @@ body.full #bar{opacity:0;transition:opacity .3s} body.full #bar:hover{opacity:1}
 <p class="lead"><b>Nunca una imagen. Nunca un reenvío.</b></p>
 <p class="foot">6 min</p>
 </section>
-<section data-note="Rápido. Lo importante es que vean que el nivel 2 cubre casi todo y es gratis, y que el 3 no es magia sino desarrollo." id="niveles">
-<p class="eyebrow">Automatizar de verdad</p>
-<h2>Tres niveles</h2>
-<table>
-<tr><th>Nivel</th><th>Qué automatiza</th><th>Costo</th></tr>
-<tr><td><b>1 · Respuestas rápidas</b></td><td class="q">El tecleo. Alguien abre el chat y dispara</td><td><b style="color:#0A7260">Cero</b></td></tr>
-<tr><td><b>2 · Semiautomático</b></td><td class="q">El tecleo y a quién toca avisar. La IA genera el lote</td><td><b style="color:#0A7260">Cero</b></td></tr>
-<tr><td><b>3 · API con plantillas</b></td><td class="q">Todo. El sistema dispara solo al cambiar el estado</td><td class="q">Por mensaje + proveedor</td></tr>
-</table>
-<p class="lead">Para una notaría de este tamaño, <b>el nivel 2 cubre casi todo</b>. El 1 se monta esta semana.</p>
-<p class="foot">Primero el proceso, después el fierro</p>
+<section data-note="Empieza preguntando qué quieren de verdad. Casi siempre contestan «que se guarden solos los documentos». Eso aterriza el bloque entero." id="niveles">
+<p class="eyebrow">Lo que de verdad quieren</p>
+<h2>Que se guarden solos</h2>
+<div class="rule"></div>
+<p class="lead">«Que cuando el cliente mande un documento por WhatsApp se guarde en su expediente, se ordene, y salga el recordatorio de lo que falta.»</p>
+<p class="lead"><b>Sí se puede.</b> Y no es lo que Meta prohíbe: lo prohibido es un asistente de propósito general en el número. Recibir los documentos de tus clientes es uso normal de negocio.</p>
+<p class="lead" style="font-size:30px"><b>La clave: la IA nunca toca WhatsApp.</b> WhatsApp sólo entrega el archivo a un programa de la notaría. Lo demás pasa en el servidor, sobre lo ya guardado.</p>
+<p class="foot">Nivel 3 · lo que se cotiza aparte</p>
 </section>
-<section data-note="Lo clave es que las plantillas tienen que llevar variables: Meta rechaza las genéricas. Y que casi todo lo de una notaría cae en la categoría barata." id="aprobadas" class="alt">
-<p class="eyebrow">Nivel 3 · cómo funciona</p>
-<h2>Una plantilla aprobada</h2>
-<table>
-<tr><td class="n">1</td><td>Se redacta con <b>nombre, idioma, categoría y variables</b></td></tr>
-<tr><td class="n">2</td><td>Se registra en el Administrador de WhatsApp de Meta</td></tr>
-<tr><td class="n">3</td><td><b>Meta la revisa:</b> normalmente minutos, máximo 24 horas</td></tr>
-<tr><td class="n">4</td><td>Aprobada, se envía rellenando las variables</td></tr>
-</table>
-<p class="lead">Meta <b>no aprueba plantillas genéricas</b>: tienen que llevar variables. «Su trámite avanzó» se rechaza; con [NOMBRE] y [TRÁMITE], pasa.</p>
-<p class="lead" style="font-size:26px">Casi todo lo de una notaría cae en la categoría <b>utilidad</b>, que es la barata. Eso es suerte.</p>
-<p class="foot">Nivel 3</p>
+<section data-note="Ésta es la diapositiva más importante del bloque. Camina primero la fila de arriba: así conectamos el correo la sesión pasada, la IA entra a la bandeja. Luego la de abajo, y señala el hueco: la IA no entra a WhatsApp, trabaja sobre lo que ya se guardó. Ese hueco es lo que hace que todo esto sea legal y limpio." id="recap" class="alt">
+<p class="eyebrow">Repaso · por qué no es lo mismo</p>
+<h2>Correo y WhatsApp no se conectan igual</h2>
+<svg viewBox="0 0 1664 525" style="width:100%;height:auto;margin-top:28px" role="img" aria-label="Diagrama comparando la conexión del correo, donde la IA entra a la bandeja, con la de WhatsApp, donde la IA queda fuera y sólo trabaja sobre el expediente ya guardado">
+  <defs>
+    <marker id="f1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#151F35"/>
+    </marker>
+    <marker id="f2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0A7260"/>
+    </marker>
+  </defs>
+
+  <!-- ░░ Fila 1 · el correo ░░ -->
+  <text x="0" y="26" font-family="'League Spartan',sans-serif" font-size="25" font-weight="700" fill="#B1552F" letter-spacing="3">SESIÓN 2 · EL CORREO</text>
+
+  <rect x="267" y="52" width="230" height="92" rx="8" fill="#FFFEFB" stroke="#151F35" stroke-width="2.5"/>
+  <text x="382" y="106" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="27" font-weight="600" fill="#151F35">Tú</text>
+
+  <line x1="497" y1="98" x2="557" y2="98" stroke="#151F35" stroke-width="2.5" marker-end="url(#f1)"/>
+
+  <rect x="567" y="52" width="230" height="92" rx="8" fill="#D97757" stroke="#B1552F" stroke-width="2.5"/>
+  <text x="682" y="106" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="27" font-weight="700" fill="#2B1206">La IA</text>
+
+  <line x1="797" y1="98" x2="857" y2="98" stroke="#151F35" stroke-width="2.5" marker-end="url(#f1)"/>
+  <line x1="867" y1="98" x2="807" y2="98" stroke="#151F35" stroke-width="2.5" marker-end="url(#f1)"/>
+
+  <rect x="867" y="52" width="230" height="92" rx="8" fill="#FFFEFB" stroke="#151F35" stroke-width="2.5"/>
+  <text x="982" y="92" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="25" font-weight="600" fill="#151F35">Conector</text>
+  <text x="982" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="22" fill="#5D6A7D">de Gmail</text>
+
+  <line x1="1097" y1="98" x2="1157" y2="98" stroke="#151F35" stroke-width="2.5" marker-end="url(#f1)"/>
+  <line x1="1167" y1="98" x2="1107" y2="98" stroke="#151F35" stroke-width="2.5" marker-end="url(#f1)"/>
+
+  <rect x="1167" y="52" width="230" height="92" rx="8" fill="#FFFEFB" stroke="#151F35" stroke-width="2.5"/>
+  <text x="1282" y="106" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="27" font-weight="600" fill="#151F35">Tu bandeja</text>
+
+  <text x="1664" y="106" text-anchor="end" font-family="Inter,sans-serif" font-size="23" font-style="italic" fill="#5D6A7D">La IA entra y lee</text>
+
+  <line x1="0" y1="200" x2="1664" y2="200" stroke="#D6D0C4" stroke-width="2"/>
+
+  <!-- ░░ Fila 2 · WhatsApp ░░ -->
+  <text x="0" y="258" font-family="'League Spartan',sans-serif" font-size="25" font-weight="700" fill="#0A7260" letter-spacing="3">SESIÓN 3 · WHATSAPP</text>
+
+  <rect x="0" y="284" width="190" height="92" rx="8" fill="#FFFEFB" stroke="#151F35" stroke-width="2.5"/>
+  <text x="95" y="338" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="26" font-weight="600" fill="#151F35">Cliente</text>
+
+  <line x1="190" y1="330" x2="250" y2="330" stroke="#151F35" stroke-width="2.5" marker-end="url(#f1)"/>
+
+  <rect x="260" y="284" width="230" height="92" rx="8" fill="#FFFEFB" stroke="#151F35" stroke-width="2.5"/>
+  <text x="375" y="338" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="26" font-weight="600" fill="#151F35">WhatsApp</text>
+
+  <line x1="490" y1="330" x2="560" y2="330" stroke="#151F35" stroke-width="2.5" marker-end="url(#f1)"/>
+  <text x="525" y="312" text-anchor="middle" font-family="Inter,sans-serif" font-size="20" fill="#5D6A7D">avisa</text>
+
+  <rect x="570" y="284" width="290" height="92" rx="8" fill="#FFFEFB" stroke="#0A7260" stroke-width="3"/>
+  <text x="715" y="324" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="25" font-weight="600" fill="#151F35">Nuestro servidor</text>
+  <text x="715" y="352" text-anchor="middle" font-family="Inter,sans-serif" font-size="21" fill="#5D6A7D">baja el archivo</text>
+
+  <line x1="860" y1="330" x2="930" y2="330" stroke="#0A7260" stroke-width="2.5" marker-end="url(#f2)"/>
+  <text x="895" y="312" text-anchor="middle" font-family="Inter,sans-serif" font-size="20" fill="#5D6A7D">guarda</text>
+
+  <rect x="940" y="284" width="250" height="92" rx="8" fill="#FFFEFB" stroke="#151F35" stroke-width="2.5"/>
+  <text x="1065" y="338" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="26" font-weight="600" fill="#151F35">Expediente</text>
+
+  <line x1="1190" y1="330" x2="1250" y2="330" stroke="#B1552F" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#f1)"/>
+
+  <rect x="1260" y="284" width="230" height="92" rx="8" fill="#D97757" stroke="#B1552F" stroke-width="2.5"/>
+  <text x="1375" y="338" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="27" font-weight="700" fill="#2B1206">La IA</text>
+
+  <!-- el camino que la IA NO tiene -->
+  <path d="M 1375 376 C 1375 470, 375 470, 375 376" fill="none" stroke="#B1552F" stroke-width="2.5" stroke-dasharray="9 7"/>
+  <circle cx="875" cy="446" r="23" fill="#F2EEE5" stroke="#B1552F" stroke-width="2.5"/>
+  <line x1="865" y1="436" x2="885" y2="456" stroke="#B1552F" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="885" y1="436" x2="865" y2="456" stroke="#B1552F" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="832" y="505" text-anchor="end" font-family="'League Spartan',sans-serif" font-size="24" font-weight="600" fill="#B1552F">La IA nunca entra a WhatsApp</text>
+  <text x="918" y="505" font-family="Inter,sans-serif" font-size="22" fill="#5D6A7D">sólo trabaja sobre lo que ya se guardó</text>
+</svg>
+<p class="foot">Ese hueco es lo que lo vuelve legal y limpio</p>
 </section>
-<section data-note="Este número es el que les da criterio. Dilo despacio y repite la segunda frase: el costo de los mensajes no es el obstáculo." id="costos" class="dark">
+<section data-note="Cuatro etapas, no siete pasos. Lo que tiene que quedar es la segunda: Meta no manda el archivo, manda un folio, y ese folio caduca. Por eso el servidor tiene que estar prendido siempre." id="flujo">
+<p class="eyebrow">Qué pasa cuando el cliente manda una foto</p>
+<h2>Cuatro etapas</h2>
+<svg viewBox="0 0 1664 450" style="width:100%;height:auto;margin-top:24px" role="img" aria-label="Diagrama de cuatro etapas: llega el documento, Meta avisa con un folio, el servidor baja y guarda el archivo, y si falta algo se dispara el recordatorio">
+  <defs>
+    <marker id="g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#B1552F"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="40" width="370" height="230" rx="10" fill="#FFFEFB" stroke="#DED8CA" stroke-width="2"/>
+  <rect x="0" y="40" width="370" height="7" rx="3" fill="#D97757"/>
+  <text x="32" y="106" font-family="'League Spartan',sans-serif" font-size="48" font-weight="700" fill="#D97757">1</text>
+  <text x="32" y="162" font-family="'League Spartan',sans-serif" font-size="30" font-weight="600" fill="#151F35">Llega</text>
+  <text x="32" y="204" font-family="Inter,sans-serif" font-size="23" fill="#5D6A7D">El cliente manda el</text>
+  <text x="32" y="236" font-family="Inter,sans-serif" font-size="23" fill="#5D6A7D">comprobante por WhatsApp</text>
+
+  <line x1="382" y1="155" x2="422" y2="155" stroke="#B1552F" stroke-width="3" marker-end="url(#g1)"/>
+
+  <rect x="432" y="40" width="370" height="230" rx="10" fill="#FFFEFB" stroke="#DED8CA" stroke-width="2"/>
+  <rect x="432" y="40" width="370" height="7" rx="3" fill="#D97757"/>
+  <text x="464" y="106" font-family="'League Spartan',sans-serif" font-size="48" font-weight="700" fill="#D97757">2</text>
+  <text x="464" y="162" font-family="'League Spartan',sans-serif" font-size="30" font-weight="600" fill="#151F35">Meta avisa</text>
+  <text x="464" y="204" font-family="Inter,sans-serif" font-size="23" fill="#B1552F" font-weight="600">No manda el archivo:</text>
+  <text x="464" y="236" font-family="Inter,sans-serif" font-size="23" fill="#B1552F" font-weight="600">manda un folio</text>
+
+  <line x1="814" y1="155" x2="854" y2="155" stroke="#B1552F" stroke-width="3" marker-end="url(#g1)"/>
+
+  <rect x="864" y="40" width="370" height="230" rx="10" fill="#FFFEFB" stroke="#DED8CA" stroke-width="2"/>
+  <rect x="864" y="40" width="370" height="7" rx="3" fill="#0A7260"/>
+  <text x="896" y="106" font-family="'League Spartan',sans-serif" font-size="48" font-weight="700" fill="#0A7260">3</text>
+  <text x="896" y="162" font-family="'League Spartan',sans-serif" font-size="30" font-weight="600" fill="#151F35">Baja y guarda</text>
+  <text x="896" y="204" font-family="Inter,sans-serif" font-size="23" fill="#5D6A7D">El servidor pide la liga</text>
+  <text x="896" y="236" font-family="Inter,sans-serif" font-size="23" fill="#5D6A7D">y lo mete al expediente</text>
+
+  <line x1="1246" y1="155" x2="1286" y2="155" stroke="#B1552F" stroke-width="3" marker-end="url(#g1)"/>
+
+  <rect x="1294" y="40" width="370" height="230" rx="10" fill="#FFFEFB" stroke="#DED8CA" stroke-width="2"/>
+  <rect x="1294" y="40" width="370" height="7" rx="3" fill="#0A7260"/>
+  <text x="1326" y="106" font-family="'League Spartan',sans-serif" font-size="48" font-weight="700" fill="#0A7260">4</text>
+  <text x="1326" y="162" font-family="'League Spartan',sans-serif" font-size="30" font-weight="600" fill="#151F35">Avisa</text>
+  <text x="1326" y="204" font-family="Inter,sans-serif" font-size="23" fill="#5D6A7D">Si falta algo, sale el</text>
+  <text x="1326" y="236" font-family="Inter,sans-serif" font-size="23" fill="#5D6A7D">recordatorio con plantilla</text>
+
+  <rect x="0" y="316" width="1664" height="98" rx="8" fill="#F2EEE5" stroke="#B1552F" stroke-width="2.5"/>
+  <text x="40" y="357" font-family="'League Spartan',sans-serif" font-size="26" font-weight="600" fill="#B1552F">El folio vive 7 días. La liga de descarga, 5 minutos.</text>
+  <text x="40" y="392" font-family="Inter,sans-serif" font-size="23" fill="#28313F">Si nadie baja el archivo en ese plazo, se perdió: WhatsApp no lo guarda. Por eso esto tiene que estar prendido siempre.</text>
+</svg>
+<p class="foot">WhatsApp no es el archivero</p>
+</section>
+<section data-note="Comparte pantalla y hazlo de verdad. Tres cosas, tres momentos. Si el wifi falla, el servidor corre contra un graph falso en local y la demo sigue en pie." id="demoapi" class="dark">
+<p class="eyebrow">En vivo · con el número de prueba de Meta</p>
+<h2>Lo que van a ver</h2>
+<table>
+<tr><td class="n">1</td><td><b>Meta verifica el servidor</b></td><td class="q">Aparece un renglón en la consola</td></tr>
+<tr><td class="n">2</td><td><b>Mando una foto desde mi celular</b></td><td class="q">Al número de prueba, delante de ustedes</td></tr>
+<tr><td class="n">3</td><td><b>El archivo aparece guardado</b></td><td class="q">En su carpeta, con fecha y registro</td></tr>
+</table>
+<p class="lead">El número de prueba es <b>gratis</b>, lo da Meta al instante y no pide verificar la empresa. Manda a cinco teléfonos registrados.</p>
+<p class="lead" style="font-size:27px">El programa que lo hace son unas ciento setenta líneas. Se los dejo para que lo vean.</p>
+<p class="foot">Demo · 8 min</p>
+</section>
+<section data-note="Este número es el que les da criterio. Dilo despacio y repite la segunda frase: el costo de los mensajes no es el obstáculo." id="costos">
 <p class="eyebrow">Avisarle a 200 clientes que su escritura está lista</p>
-<p class="big" style="color:#D97757">$31</p>
+<p class="big" style="color:#B1552F">$31</p>
 <p class="lead" style="font-size:40px;margin-top:8px">pesos. En total.</p>
 <div class="rule"></div>
-<p class="lead">Tarifa de Meta en México desde el 1 de octubre de 2026: <b>$0.1565 por mensaje de utilidad</b>, más IVA y más lo que cobre el proveedor.</p>
-<p class="lead"><b>El costo de los mensajes no es el obstáculo.</b> El obstáculo es el desarrollo y quién lo mantiene. Que nadie les venda lo contrario.</p>
-<p class="foot">Nivel 3 · lo que de verdad cuesta</p>
+<p class="lead"><b>Recibir no cuesta nada.</b> Se cobra lo que la notaría manda: $0.1565 por mensaje de utilidad en México, más IVA.</p>
+<p class="lead"><b>El costo de los mensajes no es el obstáculo.</b> El obstáculo es el desarrollo y quién lo mantiene prendido. Que nadie les venda lo contrario.</p>
+<p class="foot">Tarifa de Meta desde el 1 de octubre de 2026</p>
 </section>
-<section data-note="Si preguntan si Helgen lo hace: sí, y se cotiza aparte. No lo vendas aquí; di que lo ves con el titular." id="proveedor">
+<section data-note="Si preguntan si Helgen lo hace: sí, y se cotiza aparte. No lo vendas aquí; di que lo ves con el titular." id="proveedor" class="alt">
 <p class="eyebrow">Si alguien les ofrece montarlo</p>
-<h2>Nueve preguntas</h2>
+<h2>Siete preguntas</h2>
 <ul>
 <li>¿Usan la <b>API oficial</b> de Meta o un conector no oficial?</li>
-<li>¿A nombre de quién queda la <b>cuenta de Meta Business</b>? ¿Y el número?</li>
-<li>¿Qué pasa con nuestras conversaciones y plantillas <b>si cancelamos</b>?</li>
+<li>¿A nombre de quién queda la <b>cuenta de Meta</b>? ¿Y el número?</li>
+<li>¿<b>Dónde se guardan</b> los documentos y quién puede abrir esa carpeta?</li>
+<li>¿Qué pasa con todo <b>si cancelamos</b>?</li>
 <li>¿Cuánto cobran <b>ustedes</b>, aparte de lo que cobra Meta?</li>
-<li>¿Quién mantiene las plantillas cuando Meta rechace una?</li>
-<li>¿Dónde se guardan los datos y <b>quién tiene acceso</b>?</li>
-<li>¿Pueden enseñarnos una notaría donde ya lo hayan montado?</li>
+<li>¿Qué pasa si el servicio <b>se cae un día</b>?</li>
+<li>¿Pueden enseñarnos <b>una notaría</b> donde ya lo hayan montado?</li>
 </ul>
 <p class="lead"><b>Nunca acepten un conector «no oficial».</b> Viola los términos de Meta y el riesgo es perder el número, con las conversaciones dentro.</p>
 <p class="foot">Si no contestan, no es proveedor: es vendedor</p>
@@ -396,7 +522,7 @@ body.full #bar{opacity:0;transition:opacity .3s} body.full #bar:hover{opacity:1}
 </section>
 </div>
 <div id="bar">
- <button id="prev">←</button><span id="num"><b>01</b> / 27</span><button id="next">→</button>
+ <button id="prev">←</button><span id="num"><b>01</b> / 29</span><button id="next">→</button>
  <span style="flex:1"></span>
  <button id="rbtn">&#8635; Repetir</button><button id="abtn">Animaci&oacute;n</button><button id="nbtn">Notas</button><button id="fbtn">Pantalla completa</button>
  <a href="sesion-03.pdf" download style="color:#8A94A6;text-decoration:none;border:1px solid #2E3A52;border-radius:99px;padding:7px 14px">PDF &#8595;</a>
