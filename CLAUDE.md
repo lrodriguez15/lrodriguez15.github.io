@@ -42,7 +42,7 @@ with a script once and can be again.
 ### The home-page demo
 
 `js/pid-demo.js` runs one second-order plant with transport delay under three controllers and
-draws the step responses to a canvas. The sliders tune the PID, the PD shares its Kp and Kd,
+draws the step responses to a canvas. The setpoint can be dragged on the plot or set with its slider. The other sliders tune the PID, the PD shares its Kp and Kd,
 and the LQR (observer + predictor) has fixed gains and a model that is 15% wrong on purpose.
 No libraries. It reads its colours from the stylesheet at draw time and redraws on theme or
 language change. Presets live in the `presets` object near the bottom of the file.
@@ -50,7 +50,8 @@ language change. Presets live in the `presets` object near the bottom of the fil
 ### The career map
 
 The stops are the `<li class="stop">` items in `index.html`. Edit dates and texts there;
-`js/career-map.js` builds the pins, route and timeline from them. `data-from` / `data-to` are
+`js/career-map.js` builds the pins, route and timeline from them and draws the
+globe on a canvas (orthographic, colours from the `--map-*` variables on `.cmap-view`). `data-from` / `data-to` are
 decimal years, `data-group` makes several stops share one timeline bar.
 
 ## Adding a New Lecture

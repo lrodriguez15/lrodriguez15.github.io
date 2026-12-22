@@ -7,6 +7,7 @@
        PD:      the same Kp and Kd, no integral
        LQR:     state feedback on a predicted state, see simulateLqr()
 
+   The setpoint r is a slider and can also be dragged on the plot.
    Simulated with semi-implicit Euler at 4 ms over 8 s. No libraries. Colours
    are read from the stylesheet at draw time, so it follows the theme.
    ─────────────────────────────────────────────────────────────────────────── */
@@ -20,9 +21,9 @@
   var root   = document.documentElement;
 
   var DT = 0.004, T_END = 8, N = Math.round(T_END / DT);
-  var SETPOINT = 1, U_MAX = 30, Y_RUNAWAY = 3;
+  var SETPOINT = 1, U_MAX = 30, RUNAWAY = 3;       // unstable beyond 3 setpoints
 
-  var ids = ['kp', 'ki', 'kd', 'td'];
+  var ids = ['sp', 'kp', 'ki', 'kd', 'td'];
   var inputs = {}, valueEls = {};
   var shown = { pid: true, pd: true, lqr: true }, rows = {};
   [].forEach.call(document.querySelectorAll('.ctl-row'), function (el) {
@@ -36,7 +37,7 @@
   /* ── Simulation ────────────────────────────────────────────────────────── */
   /* Runs the plant against any controller: control(yMeasured, uPrevious) → u. */
   function simulate(control, deadMs) {
-    var c = 1.2, k = 1;
+    var c = 1.2, k = 1, Y_RUNAWAY = RUNAWAY * SETPOINT;
     var y = 0, v = 0, u = 0;
     var delaySteps = Math.round((deadMs / 1000) / DT);
     var buf = new Float64Array(delaySteps + 1);   // measurement delay line
@@ -73,7 +74,7 @@
       unstable: unstable,
       overshoot: Math.max(0, (peak - SETPOINT) / SETPOINT * 100),
       settle: settleIdx >= N ? null : settleIdx * DT,
-      finalErr: Math.abs(SETPOINT - ys[N])
+      finalErr: Math.abs(SETPOINT - ys[N]) / SETPOINT
     };
   }
 
@@ -144,6 +145,9 @@
     return { w: wCss, h: hCss };
   }
 
+  var Y_MIN = -0.35, Y_MAX = 2.7;
+  var grip = document.getElementById('spGrip'), plot = null;
+
   function draw(sims, progress) {
     var es = root.getAttribute('data-lang') === 'es';
     var dim = layout();
@@ -160,14 +164,15 @@
 
     ctx.clearRect(0, 0, W, H);
 
-    var yMin = -0.35, yMax = 2.1;
+    var yMin = Y_MIN, yMax = Y_MAX;
+    plot = { top: y0, bottom: y1, line: 0 };
     var sx = function (t) { return x0 + (t / T_END) * (x1 - x0); };
     var sy = function (val) { return y1 - ((val - yMin) / (yMax - yMin)) * (y1 - y0); };
 
     /* grid */
     ctx.strokeStyle = border; ctx.lineWidth = 1; ctx.font = mono;
     ctx.fillStyle = muted; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-    [0, 0.5, 1, 1.5, 2].forEach(function (val) {
+    [0, 0.5, 1, 1.5, 2, 2.5].forEach(function (val) {
       var py = Math.round(sy(val)) + 0.5;
       ctx.globalAlpha = 0.5;
       ctx.beginPath(); ctx.moveTo(x0, py); ctx.lineTo(x1, py); ctx.stroke();
@@ -193,7 +198,9 @@
     ctx.beginPath(); ctx.moveTo(x0, sy(SETPOINT)); ctx.lineTo(x1, sy(SETPOINT)); ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = muted; ctx.font = mono; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
-    ctx.fillText(es ? 'REFERENCIA' : 'SETPOINT', x1 - 6, sy(SETPOINT) - 7);
+    ctx.fillText(es ? 'REFERENCIA' : 'SETPOINT', x1 - 26, sy(SETPOINT) - 7);
+    plot.line = sy(SETPOINT);
+    grip.style.transform = 'translate(' + x1 + 'px,' + plot.line + 'px)';
 
     /* axes */
     ctx.strokeStyle = border; ctx.lineWidth = 1;
@@ -231,7 +238,7 @@
       return es ? 'Se estabiliza en ' + sim.settle.toFixed(1) + ' s · sobreimpulso ' + over
                 : 'Settles in ' + sim.settle.toFixed(1) + ' s · overshoot ' + over;
     }
-    if (sim.swing < 0.01) {                           // came to rest, but off target
+    if (sim.swing < 0.01 * SETPOINT) {                           // came to rest, but off target
       var off = Math.round(sim.finalErr * 100) + '%';
       return es ? 'Se detiene a ' + off + ' de la referencia · sobreimpulso ' + over
                 : 'Stops ' + off + ' away from the setpoint · overshoot ' + over;
@@ -252,9 +259,11 @@
   var current = null, animId = null;
 
   function run(animate) {
+    SETPOINT = +inputs.sp.value;
     var kp = +inputs.kp.value, ki = +inputs.ki.value,
         kd = +inputs.kd.value, td = +inputs.td.value;
 
+    valueEls.sp.textContent = SETPOINT.toFixed(2);
     valueEls.kp.textContent = kp.toFixed(1);
     valueEls.ki.textContent = ki.toFixed(2).replace(/\.00$/, '.0');
     valueEls.kd.textContent = kd.toFixed(1);
@@ -280,6 +289,28 @@
   }
 
   ids.forEach(function (id) { inputs[id].addEventListener('input', function () { run(false); }); });
+
+  /* Drag the setpoint: the grip works with touch and mouse, the line itself with a mouse. */
+  var dragging = false;
+  function near(ev) { return Math.abs(ev.clientY - canvas.getBoundingClientRect().top - plot.line) < 12; }
+  function moveTo(ev) {
+    var y = ev.clientY - canvas.getBoundingClientRect().top;
+    inputs.sp.value = Y_MIN + (plot.bottom - y) / (plot.bottom - plot.top) * (Y_MAX - Y_MIN);  // the slider clamps it
+    run(false);
+  }
+  [grip, canvas].forEach(function (el) {
+    el.addEventListener('pointerdown', function (ev) {
+      if (el === canvas && (ev.pointerType !== 'mouse' || !near(ev))) return;
+      dragging = true; el.setPointerCapture(ev.pointerId); ev.preventDefault();
+    });
+    el.addEventListener('pointermove', function (ev) {
+      if (dragging) moveTo(ev);
+      else if (el === canvas) canvas.style.cursor = near(ev) ? 'ns-resize' : '';
+    });
+    ['pointerup', 'pointercancel'].forEach(function (type) {
+      el.addEventListener(type, function () { dragging = false; });
+    });
+  });
 
   function preset(kp, ki, kd, td) {
     inputs.kp.value = kp; inputs.ki.value = ki;

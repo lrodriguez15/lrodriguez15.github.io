@@ -229,8 +229,9 @@
 
     <!-- ══════════════════════ THE DEMO ══════════════════════ -->
     <div class="section-head">
-      <h2><span class="lang-en">Three controllers, one plant</span><span class="lang-es">Comparación de controladores</span></h2>
-      <p class="section-note"><span class="lang-en">The sliders tune the PID. The PD uses the same Kp and Kd. The LQR is a modern, model-based design with fixed gains. Add delay to see the difference.</span><span class="lang-es">Los controles ajustan el PID. El PD usa los mismos valores de Kp y Kd. El LQR es un diseño moderno basado en un modelo, con ganancias fijas. Aumente el retardo para ver la diferencia.</span></p>
+      <h2><span class="lang-en">Control theory playground</span><span class="lang-es">Teoría de control</span></h2>
+      <p class="section-note"><span class="lang-en">One thing I really like is control theory. This is a playground where you can see a bit of what I do.</span><span class="lang-es">Una de las áreas que más me gustan es la teoría de control. Este es un espacio interactivo para conocer un poco de lo que hago.</span></p>
+      <p class="section-note"><span class="lang-en">The goal is to reach a setpoint, which is the value you want, and stay there. Cruise control does it with the speed of your car, and a thermostat with the temperature of a room. Drag the setpoint line up or down and see how each controller gets there.</span><span class="lang-es">El objetivo es llegar a una referencia, es decir, el valor deseado, y mantenerse en ella. Así funciona el control de crucero con la velocidad de un automóvil, o un termostato con la temperatura de una habitación. Arrastre la línea de referencia hacia arriba o hacia abajo y observe cómo llega cada controlador.</span></p>
     </div>
 
     <div class="demo-panel">
@@ -240,6 +241,7 @@
       <div class="demo-canvas-wrap">
         <canvas id="pidCanvas" width="1200" height="420" role="img"
                 aria-label="Step response of the same second-order plant under PID, PD and LQR control"></canvas>
+        <div class="sp-grip" id="spGrip" aria-hidden="true">↕</div>
       </div>
       <div class="demo-legend" role="group" aria-label="Controllers / Controladores">
         <button type="button" class="ctl-row" data-ctl="pid" aria-pressed="true"><i></i><b>PID</b><span class="ctl-out" id="outPid"></span></button>
@@ -247,6 +249,10 @@
         <button type="button" class="ctl-row" data-ctl="lqr" aria-pressed="true"><i></i><b>LQR</b><span class="ctl-out" id="outLqr"></span></button>
       </div>
       <div class="demo-controls">
+        <div class="demo-ctl">
+          <label for="sp"><span><span class="lang-en">Setpoint</span><span class="lang-es">Referencia</span></span><b id="spV">1.00</b></label>
+          <input type="range" id="sp" min="0.25" max="1.5" step="0.05" value="1" />
+        </div>
         <div class="demo-ctl">
           <label for="kp"><span>Kp</span><b id="kpV">6.0</b></label>
           <input type="range" id="kp" min="0" max="40" step="0.5" value="6" />
@@ -271,8 +277,8 @@
         <button type="button" class="demo-btn" id="btnSluggish"><span class="lang-en">Too timid</span><span class="lang-es">Respuesta lenta</span></button>
       </div>
       <p class="demo-caption" style="padding:0 1.4rem 1.4rem;">
-        <span class="lang-en"><b>PD</b> has no integral term, so it settles below the setpoint. <b>PID</b> corrects that error, but with 300&nbsp;ms of delay the same gains no longer settle. <b>LQR</b> uses a model to estimate where the plant is now, so delay affects it less. Its model is 15% off the real plant, as it would be in practice.</span>
-        <span class="lang-es">El <b>PD</b> no tiene término integral y se queda por debajo de la referencia. El <b>PID</b> corrige ese error, pero con 300&nbsp;ms de retardo las mismas ganancias ya no logran estabilizarlo. El <b>LQR</b> usa un modelo para estimar la posición actual de la planta, por lo que el retardo le afecta menos. El modelo tiene un error de 15% respecto a la planta, como sucedería en la práctica.</span>
+        <span class="lang-en">The sliders tune the PID. The PD shares its Kp and Kd, and the LQR gains are fixed. <b>PD</b> has no integral term, so it settles below the setpoint. <b>PID</b> corrects that error, but with 300&nbsp;ms of delay the same gains no longer settle. <b>LQR</b> uses a model to estimate where the plant is now, so delay affects it less. Its model is 15% off the real plant, as it would be in practice.</span>
+        <span class="lang-es">Los controles ajustan el PID. El PD usa los mismos valores de Kp y Kd, y las ganancias del LQR son fijas. El <b>PD</b> no tiene término integral y se queda por debajo de la referencia. El <b>PID</b> corrige ese error, pero con 300&nbsp;ms de retardo las mismas ganancias ya no logran estabilizarlo. El <b>LQR</b> usa un modelo para estimar la posición actual de la planta, por lo que el retardo le afecta menos. El modelo tiene un error de 15% respecto a la planta, como sucedería en la práctica.</span>
       </p>
     </div>
 
