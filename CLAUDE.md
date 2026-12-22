@@ -111,20 +111,35 @@ CSS variable, so nothing hard-codes a hex value outside the palette blocks at th
 | `--text`       | `#1b1917` | `#e7e2da` | Body text                     |
 | `--heading`    | `#0f0e0d` | `#faf8f4` | Headings                      |
 | `--muted`      | `#6d665c` | `#9c938a` | Secondary text, labels        |
-| `--font-sans`  | Inter 400–800        || Body and headings             |
-| `--font-mono`  | JetBrains Mono       || Eyebrows, labels, code, CTAs  |
-| `--max-w`      | `880px`              || Max content width             |
+| `--max-w`      | `1080px`             || Page width, nav, main, footer |
+| `--measure`    | `44rem`              || Width of every text column    |
+| `--inset`      | `1.5rem`             || Left edge inside every panel  |
 
-Inter and JetBrains Mono are pulled in by an `@import` at the top of `style.css`, so a page
-needs no font `<link>` of its own.
+## Type: one font, five sizes
+
+League Spartan, Helgen's title font (Guía de Estilos v1.5), is the only font on the site.
+It is served from `css/fonts/` in 400, 600 and 700. Helgen's body font, MADE Evolve Sans,
+is not used because the copy we have is licensed for personal use only. Code blocks keep
+the system monospace (`--font-code`).
+
+| Token        | Size         | Used for                                    |
+|--------------|--------------|---------------------------------------------|
+| `--fs-h1`    | 2.5–3.75rem  | Page title                                  |
+| `--fs-h2`    | 2rem         | Section title                               |
+| `--fs-h3`    | 1.5rem       | Card, entry and stop titles                 |
+| `--fs-body`  | 1.25rem      | All reading text                            |
+| `--fs-small` | 1.0625rem    | Labels, buttons, chips, dates, chart text   |
+
+Do not write a raw `font-size`, a second font, uppercase labels or letter-spacing. Text is
+left-aligned everywhere; only numbers in table columns go right.
 
 ## House style
 
 - **Eyebrow** above a title: `<p class="hero-eyebrow">` or `<span class="card-num">` —
-  mono, uppercase, wide letter-spacing, accent colour.
+  small, semibold, accent colour.
 - `h1` and `h2` grow a short accent rule underneath automatically. Suppress it with
   `class="no-rule"`.
-- **Call to action**: `<a class="card-link">` — mono, uppercase, accent, arrow at the end.
+- **Call to action**: `<a class="card-link">` — small, semibold, accent, arrow at the end.
 - Card status flag: `<span class="card-status status-live|status-done|status-upcoming">`.
 
 ## Bilingual content (EN / ES)
@@ -168,7 +183,6 @@ Replace the placeholder in the slides section with a real link:
 | Prism CSS        | `cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css` |
 | Prism core JS    | `cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js` |
 | Prism autoloader | `cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js` |
-| Google Fonts     | Inter + JetBrains Mono via `fonts.googleapis.com`   |
 
 ## Deployment
 
