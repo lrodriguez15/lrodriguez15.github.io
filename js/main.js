@@ -17,24 +17,15 @@
     try { return localStorage.getItem(key); } catch (e) { return null; }
   }
 
-  /* ── Theme ─────────────────────────────────────────────────────────────── */
-  function systemTheme() {
-    return window.matchMedia &&
-           window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-
+  /* ── Theme: dark unless the visitor picks light ───────────────────────────────────────────────────────────────────────────────────────── */
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
     document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
       btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-      var icon = btn.querySelector('[data-theme-icon]');
-      if (icon) icon.textContent = theme === 'dark' ? '☀' : '☾';
-      var label = btn.querySelector('[data-theme-label]');
-      if (label) label.textContent = theme === 'dark' ? 'Light' : 'Dark';
     });
   }
 
-  applyTheme(read(THEME_KEY) || systemTheme());
+  applyTheme(read(THEME_KEY) || 'dark');
 
   document.addEventListener('click', function (ev) {
     var btn = ev.target.closest && ev.target.closest('[data-theme-toggle]');

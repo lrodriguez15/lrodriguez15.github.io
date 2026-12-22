@@ -370,5 +370,4 @@
   window.addEventListener('resize', resize);
   function recolour() { readInk(); paint(); }
   new MutationObserver(recolour).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolour);
 })();

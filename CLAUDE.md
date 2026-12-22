@@ -91,26 +91,26 @@ Prism autoloader handles the C++ grammar automatically.
 
 ## Theme and CSS variables (css/style.css)
 
-The site is **light editorial by default, with a dark theme**. Every colour comes from a
-CSS variable, so nothing hard-codes a hex value outside the palette blocks at the top of
-`css/style.css`.
+The site is **dark navy with orange by default, with a light theme** on the sun/moon button.
+Every colour comes from a CSS variable, so nothing hard-codes a hex value outside the two
+palette blocks at the top of `css/style.css`.
 
-- Light palette lives on `:root`.
-- Dark palette lives on `html[data-theme="dark"]`, and is repeated inside a
-  `@media (prefers-color-scheme: dark)` block for `html:not([data-theme="light"])`, so a
-  visitor who has not chosen a theme follows their operating system with no flash.
-- `js/main.js` writes the choice to `localStorage` under `lr-theme`.
+- Dark palette lives on `:root`.
+- Light palette lives on `html[data-theme="light"]`.
+- The operating system's setting is ignored on purpose: everyone starts in dark.
+- `js/main.js` writes the choice to `localStorage` under `lr-theme`. The short script in each
+  page's `<head>` applies it before the first paint.
 
 | Variable       | Light     | Dark      | Usage                         |
 |----------------|-----------|-----------|-------------------------------|
-| `--bg`         | `#faf8f4` | `#121110` | Page background               |
-| `--bg-alt`     | `#f2eee7` | `#191715` | About block, table heads      |
-| `--surface`    | `#ffffff` | `#1b1917` | Cards, step panels            |
-| `--border`     | `#e3ddd2` | `#322d28` | Borders, dividers             |
-| `--accent`     | `#c2410c` | `#fb923c` | Links, rules, eyebrows, chips |
-| `--text`       | `#1b1917` | `#e7e2da` | Body text                     |
-| `--heading`    | `#0f0e0d` | `#faf8f4` | Headings                      |
-| `--muted`      | `#6d665c` | `#9c938a` | Secondary text, labels        |
+| `--bg`         | `#f7f5f0` | `#0e1524` | Page background               |
+| `--bg-alt`     | `#eeeae0` | `#151f35` | About block, table heads      |
+| `--surface`    | `#fffefb` | `#16203a` | Cards, step panels            |
+| `--border`     | `#ded8ca` | `#283350` | Borders, dividers             |
+| `--accent`     | `#b1552f` | `#e59273` | Links, rules, eyebrows, chips |
+| `--text`       | `#28313f` | `#cdd5e2` | Body text                     |
+| `--heading`    | `#151f35` | `#f4f2ec` | Headings                      |
+| `--muted`      | `#5d6a7d` | `#8a97ab` | Secondary text, labels        |
 | `--max-w`      | `1080px`             || Page width, nav, main, footer |
 | `--measure`    | `44rem`              || Width of every text column    |
 | `--inset`      | `1.5rem`             || Left edge inside every panel  |

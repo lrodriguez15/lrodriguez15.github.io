@@ -35,7 +35,7 @@
       var r = document.documentElement;
       try {
         var t = localStorage.getItem('lr-theme');
-        r.setAttribute('data-theme', t || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+        r.setAttribute('data-theme', t || 'dark');
         var l = localStorage.getItem('lr-lang');
         if (l !== 'en' && l !== 'es') l = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
         r.setAttribute('data-lang', l); r.setAttribute('lang', l);
