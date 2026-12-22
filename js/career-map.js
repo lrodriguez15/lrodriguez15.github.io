@@ -16,7 +16,7 @@
   var root = document.documentElement;
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var view = box.querySelector('.cmap-view'), time = box.querySelector('.cmap-time');
-  var bar = box.querySelector('.cmap-bar'), list = box.querySelector('.stops');
+  var bar = box.querySelector('.cmap-bar'), allBtn = box.querySelector('.cmap-all'), list = box.querySelector('.stops');
 
   function px(lon) { return lon * UNIT; }
   function py(lat) { return -Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) * 180 / Math.PI * UNIT; }
@@ -156,12 +156,20 @@
       var many = g.places.length > 1;
       el.className = 'pin' + (many ? ' is-many' : '') + (!many && g.places[0].stops[0].towns.length ? ' lab-below' : '') +
         (nums.length > 1 && !many ? ' is-wide' : '') +
-        (!many && g.places[0].side === 'left' ? ' lab-left' : '');
+        (g.places[0].side === 'left' ? ' lab-left' : '');
       var dot = document.createElement('i');
       dot.textContent = many ? '+' + g.places.length : nums.join('·');
       el.appendChild(dot);
       var lab = document.createElement('span');
-      lab.textContent = many ? '' : g.places[0].label;
+      var region = g.places[0].stops[0].li.dataset.region;
+      if (!many) lab.textContent = g.places[0].label;
+      else if (region && g.places.every(function (p) { return p.stops[0].li.dataset.region === region; })) {
+        ['en', 'es'].forEach(function (lang, n) {     // a cluster is named after its country
+          var name = document.createElement('em');
+          name.className = 'lang-' + lang; name.textContent = region.split('|')[n];
+          lab.appendChild(name);
+        });
+      }
       el.appendChild(lab);
       el.setAttribute('aria-label', g.places.map(function (p) { return p.label; }).join(', '));
       el.addEventListener('click', function () { pick(g); });
@@ -188,7 +196,7 @@
   }
 
   /* ── Timeline ──────────────────────────────────────────────────────────── */
-  var T0 = 2009, T1 = nowYear() + 0.25, bars = [], lanes = [];
+  var T0 = Math.floor(stops[0].from), T1 = nowYear() + 0.25, bars = [], lanes = [];
   function pct(y) { return (y - T0) / (T1 - T0) * 100; }
   var track = document.createElement('div');
   track.className = 'time-track';
@@ -213,7 +221,7 @@
   track.style.height = lanes.length * 32 + 'px';
   var years = document.createElement('div');
   years.className = 'time-years';
-  for (var yr = 2010; yr < T1; yr += 2) {
+  for (var yr = T0 + T0 % 2; yr < T1; yr += 2) {
     var tick = document.createElement('span');
     tick.style.left = pct(yr) + '%'; tick.textContent = yr;
     years.appendChild(tick);
@@ -230,6 +238,7 @@
 
   /* ── Selection and controls ────────────────────────────────────────────── */
   function mark() {
+    allBtn.hidden = overview;
     stops.forEach(function (s) { s.li.hidden = s.i !== active; });
     bars.forEach(function (b) {
       var on = b.group === stops[active].group;
@@ -256,7 +265,7 @@
       else { stop(); overview = true; mark(); goTo(); }
     }, 3400);
   }
-  bar.addEventListener('click', function (ev) {
+  box.addEventListener('click', function (ev) {
     var btn = ev.target.closest('[data-act]');
     if (!btn) return;
     var act = btn.getAttribute('data-act'), playing = !!timer;
