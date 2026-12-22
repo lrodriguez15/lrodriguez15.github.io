@@ -10,8 +10,8 @@ Hosted on GitHub Pages. No build step, no framework, no npm — plain HTML/CSS/J
 
 ```
 lrodriguez15.github.io/
-├── index.html              # Personal home page + the PID demo
-├── about.html              # Biography and career
+├── index.html              # Personal home page: about, career map, controller demo
+├── about.html              # Forwards to index.html#about, keeps old links working
 ├── projects.html           # Helgen engineering work
 ├── publications.html       # Research record
 ├── writing.html            # Talks and essays (empty state for now)
@@ -24,7 +24,9 @@ lrodriguez15.github.io/
 ├── css/style.css           # The whole stylesheet
 └── js/
     ├── main.js             # Theme + language toggles, every page
-    └── pid-demo.js         # The home-page control-loop demo
+    ├── pid-demo.js         # The home-page controller comparison (PID, PD, LQR)
+    ├── career-map.js       # The home-page career map
+    └── career-map-geo.js   # Map outlines (generated, do not edit)
 ```
 
 The course hubs and `lectures/` stay at the repo root on purpose: moving them under
@@ -39,10 +41,18 @@ with a script once and can be again.
 
 ### The home-page demo
 
-`js/pid-demo.js` simulates a PID-controlled second-order plant with transport delay and
-draws the step response to a canvas. No libraries. It reads its colours from the stylesheet
-at draw time and redraws on theme or language change, so it needs no theming of its own.
-Presets live in the `presets` object near the bottom of the file.
+`js/pid-demo.js` runs one second-order plant with transport delay under three controllers and
+draws the step responses to a canvas. The setpoint can be dragged on the plot or set with its slider. The other sliders tune the PID, the PD shares its Kp and Kd,
+and the LQR (observer + predictor) has fixed gains and a model that is 15% wrong on purpose.
+No libraries. It reads its colours from the stylesheet at draw time and redraws on theme or
+language change. Presets live in the `presets` object near the bottom of the file.
+
+### The career map
+
+The stops are the `<li class="stop">` items in `index.html`. Edit dates and texts there;
+`js/career-map.js` builds the pins, route and timeline from them and draws the
+globe on a canvas (orthographic, colours from the `--map-*` variables on `.cmap-view`). `data-from` / `data-to` are
+decimal years, `data-group` makes several stops share one timeline bar.
 
 ## Adding a New Lecture
 
