@@ -92,7 +92,7 @@
     <section id="map">
       <div class="section-head">
         <h2><span class="lang-en">Where I've lived and worked</span><span class="lang-es">Dónde he vivido y trabajado</span></h2>
-        <p class="section-note"><span class="lang-en">Select a place on the map or on the timeline. The dates are those of the work or the degree in each place.</span><span class="lang-es">Seleccione un lugar en el mapa o en la línea de tiempo. Las fechas corresponden al trabajo o a los estudios en cada lugar.</span></p>
+        <p class="section-note"><span class="lang-en">Select a place on the map or on the timeline. The dates are those of the work or the degree in each place.</span><span class="lang-es">Selecciona un lugar en el mapa o en la línea de tiempo. Las fechas corresponden al trabajo o a los estudios en cada lugar.</span></p>
       </div>
       <div class="cmap" id="careerMap">
         <div class="cmap-view" hidden>
@@ -227,14 +227,22 @@
 
     <!-- ══════════════════════ THE DEMO ══════════════════════ -->
     <div class="section-head">
-      <h2><span class="lang-en">Control theory playground</span><span class="lang-es">Teoría de control</span></h2>
-      <p class="section-note"><span class="lang-en">One thing I really like is control theory. This is a playground where you can see a bit of what I do.</span><span class="lang-es">Una de las áreas que más me gustan es la teoría de control. Este es un espacio interactivo para conocer un poco de lo que hago.</span></p>
-      <p class="section-note"><span class="lang-en">The goal is to reach a setpoint, which is the value you want, and stay there. Cruise control does it with the speed of your car, and a thermostat with the temperature of a room. Drag the setpoint line up or down and see how each controller gets there.</span><span class="lang-es">El objetivo es llegar a una referencia, es decir, el valor deseado, y mantenerse en ella. Así funciona el control de crucero con la velocidad de un automóvil, o un termostato con la temperatura de una habitación. Arrastre la línea de referencia hacia arriba o hacia abajo y observe cómo llega cada controlador.</span></p>
+      <h2><span class="lang-en">Playground</span><span class="lang-es">Demostraciones interactivas</span></h2>
+      <p class="section-note"><span class="lang-en">Control theory and neural networks, two things I like. Play with them. You don’t need any maths.</span><span class="lang-es">Teoría de control y redes neuronales, dos cosas que me gustan. Juega con ellas, no necesitas saber matemáticas.</span></p>
     </div>
+
+    <div class="demo-tabs" role="tablist" aria-label="Playground / Demostraciones">
+      <button type="button" role="tab" id="tabControl" aria-controls="panelControl" aria-selected="true"><span class="lang-en">Control theory</span><span class="lang-es">Teoría de control</span></button>
+      <button type="button" role="tab" id="tabNn" aria-controls="panelNn" aria-selected="false" tabindex="-1"><span class="lang-en">Neural network</span><span class="lang-es">Red neuronal</span></button>
+    </div>
+
+    <div role="tabpanel" id="panelControl" aria-labelledby="tabControl">
+      <p class="demo-intro"><span class="lang-en">One thing I really like is control theory: getting a machine to do what you want on its own. You already do it in the shower. The water is cold, so you open the hot tap. Now it’s too hot, so you close it a little, until it’s just right. A controller does the same for a machine.</span><span class="lang-es">Una de las áreas que más me gustan es la teoría de control: lograr que una máquina haga por sí sola lo que queremos. Tú ya lo haces en la regadera. El agua sale fría y abres la llave caliente. Ahora quema, entonces la cierras un poco, hasta que queda bien. Un controlador hace lo mismo con una máquina.</span></p>
+      <p class="demo-intro"><span class="lang-en">Here a machine has to move to a position and stay there. The dotted line is where we want it, and each coloured curve is a different controller trying to get there. Drag the dotted line up or down and watch them.</span><span class="lang-es">Aquí una máquina debe moverse a una posición y quedarse ahí. La línea punteada es a dónde queremos que llegue, y cada curva de color es un controlador distinto que intenta llegar. Arrastra la línea punteada hacia arriba o hacia abajo y observa.</span></p>
 
     <div class="demo-panel">
       <div class="demo-head">
-        <span class="demo-title">PID · PD · LQR · <span class="lang-en">step response</span><span class="lang-es">respuesta al escalón</span></span>
+        <span class="demo-title"><span class="lang-en">Three controllers, one goal</span><span class="lang-es">Tres controladores, un mismo objetivo</span></span>
       </div>
       <div class="demo-canvas-wrap">
         <canvas id="pidCanvas" width="1200" height="420" role="img"
@@ -248,37 +256,108 @@
       </div>
       <div class="demo-controls">
         <div class="demo-ctl">
-          <label for="sp"><span><span class="lang-en">Setpoint</span><span class="lang-es">Referencia</span></span><b id="spV">1.00</b></label>
+          <label for="sp"><span><span class="lang-en">Setpoint</span><span class="lang-es">Referencia</span><small><span class="lang-en">the goal</span><span class="lang-es">el objetivo</span></small></span><b id="spV">1.00</b></label>
           <input type="range" id="sp" min="0.25" max="1.5" step="0.05" value="1" />
         </div>
         <div class="demo-ctl">
-          <label for="kp"><span>Kp</span><b id="kpV">6.0</b></label>
+          <label for="kp"><span><span class="lang-en">Kp, proportional</span><span class="lang-es">Kp, proporcional</span><small><span class="lang-en">strength</span><span class="lang-es">fuerza</span></small></span><b id="kpV">6.0</b></label>
           <input type="range" id="kp" min="0" max="40" step="0.5" value="6" />
         </div>
         <div class="demo-ctl">
-          <label for="ki"><span>Ki</span><b id="kiV">2.0</b></label>
+          <label for="ki"><span><span class="lang-en">Ki, integral</span><span class="lang-es">Ki, integral</span><small><span class="lang-en">memory</span><span class="lang-es">memoria</span></small></span><b id="kiV">2.0</b></label>
           <input type="range" id="ki" min="0" max="20" step="0.25" value="2" />
         </div>
         <div class="demo-ctl">
-          <label for="kd"><span>Kd</span><b id="kdV">1.5</b></label>
+          <label for="kd"><span><span class="lang-en">Kd, derivative</span><span class="lang-es">Kd, derivativo</span><small><span class="lang-en">brake</span><span class="lang-es">freno</span></small></span><b id="kdV">1.5</b></label>
           <input type="range" id="kd" min="0" max="10" step="0.1" value="1.5" />
         </div>
         <div class="demo-ctl">
-          <label for="td"><span><span class="lang-en">Delay</span><span class="lang-es">Retardo</span></span><b id="tdV">0 ms</b></label>
+          <label for="td"><span><span class="lang-en">Delay</span><span class="lang-es">Retardo</span><small><span class="lang-en">how late it reacts</span><span class="lang-es">qué tan tarde reacciona</span></small></span><b id="tdV">0 ms</b></label>
           <input type="range" id="td" min="0" max="300" step="5" value="0" />
         </div>
       </div>
       <div class="demo-actions">
-        <button type="button" class="demo-btn is-primary" id="btnTuned"><span class="lang-en">Well tuned</span><span class="lang-es">Bien sintonizado</span></button>
-        <button type="button" class="demo-btn" id="btnRing"><span class="lang-en">Make it ring</span><span class="lang-es">Con oscilación</span></button>
-        <button type="button" class="demo-btn" id="btnDelay"><span class="lang-en">Add field delay</span><span class="lang-es">Con retardo</span></button>
-        <button type="button" class="demo-btn" id="btnSluggish"><span class="lang-en">Too timid</span><span class="lang-es">Respuesta lenta</span></button>
+        <button type="button" class="demo-btn" id="btnTuned" aria-pressed="true"><span class="lang-en">Well tuned</span><span class="lang-es">Bien sintonizado</span><small><span class="lang-en">just right</span><span class="lang-es">en su punto</span></small></button>
+        <button type="button" class="demo-btn" id="btnRing" aria-pressed="false"><span class="lang-en">Oscillating</span><span class="lang-es">Con oscilación</span><small><span class="lang-en">too strong</span><span class="lang-es">demasiado fuerte</span></small></button>
+        <button type="button" class="demo-btn" id="btnDelay" aria-pressed="false"><span class="lang-en">With delay</span><span class="lang-es">Con retardo</span><small><span class="lang-en">reacts late</span><span class="lang-es">reacciona tarde</span></small></button>
+        <button type="button" class="demo-btn" id="btnSluggish" aria-pressed="false"><span class="lang-en">Slow response</span><span class="lang-es">Respuesta lenta</span><small><span class="lang-en">too gentle</span><span class="lang-es">demasiado suave</span></small></button>
       </div>
     </div>
-    <p class="demo-caption">
-      <span class="lang-en">The sliders tune the PID. The PD shares its Kp and Kd, and the LQR gains are fixed. <b>PD</b> has no integral term, so it settles below the setpoint. <b>PID</b> corrects that error, but with 300&nbsp;ms of delay the same gains no longer settle. <b>LQR</b> uses a model to estimate where the plant is now, so delay affects it less. Its model is 15% off the real plant, as it would be in practice.</span>
-      <span class="lang-es">Los controles ajustan el PID. El PD usa los mismos valores de Kp y Kd, y las ganancias del LQR son fijas. El <b>PD</b> no tiene término integral y se queda por debajo de la referencia. El <b>PID</b> corrige ese error, pero con 300&nbsp;ms de retardo las mismas ganancias ya no logran estabilizarlo. El <b>LQR</b> usa un modelo para estimar la posición actual de la planta, por lo que el retardo le afecta menos. El modelo tiene un error de 15% respecto a la planta, como sucedería en la práctica.</span>
-    </p>
+    <div class="demo-notes">
+      <h3><span class="lang-en">Try this</span><span class="lang-es">Prueba esto</span></h3>
+      <ul>
+        <li><span class="lang-en">Press <b>Oscillating</b>. The controller pushes so hard that it goes past the line, comes back, and goes past it again. It’s like turning the shower tap all the way each time.</span><span class="lang-es">Presiona <b>Con oscilación</b>. El controlador empuja tanto que se pasa de la línea, regresa y se vuelve a pasar. Es como girar la llave de la regadera hasta el tope cada vez.</span></li>
+        <li><span class="lang-en">Press <b>With delay</b>. It’s the shower where the hot water takes a while to arrive: you keep correcting for something that has already changed.</span><span class="lang-es">Presiona <b>Con retardo</b>. Es la regadera en la que el agua caliente tarda en llegar: corriges algo que ya cambió.</span></li>
+        <li><span class="lang-en">Press <b>Slow response</b>. Nothing shakes, but it takes far too long to arrive.</span><span class="lang-es">Presiona <b>Respuesta lenta</b>. Nada se sacude, pero tarda demasiado en llegar.</span></li>
+      </ul>
+    </div>
+    <div class="demo-notes">
+      <h3><span class="lang-en">Who is who</span><span class="lang-es">Quién es quién</span></h3>
+      <ul>
+        <li><span class="lang-en"><b>PD</b> looks at how far away the goal is and how fast it’s moving. It gets close and stops a little short.</span><span class="lang-es">El <b>PD</b> observa qué tan lejos está el objetivo y qué tan rápido se mueve. Se acerca, pero se queda un poco corto.</span></li>
+        <li><span class="lang-en"><b>PID</b> also remembers how long it has been short, so it keeps pushing until it arrives. It’s the most common controller in industry.</span><span class="lang-es">El <b>PID</b> además recuerda cuánto tiempo lleva corto, y sigue empujando hasta llegar. Es el controlador más común en la industria.</span></li>
+        <li><span class="lang-en"><b>LQR</b> knows roughly how the machine behaves and uses that to look ahead. That’s why reacting late affects it much less.</span><span class="lang-es">El <b>LQR</b> conoce de forma aproximada cómo se comporta la máquina y lo usa para anticiparse. Por eso reaccionar tarde le afecta mucho menos.</span></li>
+      </ul>
+    </div>
+    </div>
+
+    <div role="tabpanel" id="panelNn" aria-labelledby="tabNn" hidden>
+      <p class="demo-intro"><span class="lang-en">How does a computer learn to pick a good avocado? You show it plenty of avocados and tell it which ones were good. Nobody gives it the rule. It has to find it from the examples, and that’s what a neural network does.</span><span class="lang-es">¿Cómo aprende una computadora a elegir un buen aguacate? Le muestras muchos aguacates y le dices cuáles salieron buenos. Nadie le da la regla. Tiene que encontrarla a partir de los ejemplos, y eso es lo que hace una red neuronal.</span></p>
+      <p class="demo-intro"><span class="lang-en">Each dot is an avocado. The further right, the softer; the higher up, the bigger. The orange ones were good and the green ones weren’t. The network starts by guessing, checks its mistakes, corrects itself a little and tries again, more than a thousand times. The line is where it separates good from bad.</span><span class="lang-es">Cada punto es un aguacate. Más a la derecha, más suave; más arriba, más grande. Los de color naranja salieron buenos y los verdes no. La red empieza adivinando, revisa sus errores, se corrige un poco y lo vuelve a intentar, más de mil veces. La línea es donde separa los buenos de los malos.</span></p>
+
+    <div class="demo-panel">
+      <div class="demo-head">
+        <span class="demo-title"><span class="lang-en">Learning to pick avocados</span><span class="lang-es">Aprendiendo a elegir aguacates</span></span>
+        <span class="demo-state" id="nnState"></span>
+      </div>
+      <div class="demo-canvas-wrap nn-view">
+        <canvas id="nnPlane" role="img" aria-label="Good and bad avocados by softness and size, and the line the network draws between them / Aguacates buenos y malos según suavidad y tamaño, y la línea que la red traza entre ellos"></canvas>
+        <canvas id="nnGraph" role="img" aria-label="Diagram of the network: inputs, neurons and output / Diagrama de la red: entradas, neuronas y salida"></canvas>
+      </div>
+      <div class="demo-controls">
+        <div class="demo-ctl">
+          <label for="nnHidden"><span><span class="lang-en">Neurons</span><span class="lang-es">Neuronas</span><small><span class="lang-en">how many lines it can draw</span><span class="lang-es">cuántas líneas puede trazar</span></small></span><b id="nnHiddenV">4</b></label>
+          <input type="range" id="nnHidden" min="0" max="8" step="1" value="4" />
+        </div>
+        <div class="demo-ctl">
+          <label for="nnRate"><span><span class="lang-en">Learning rate</span><span class="lang-es">Tasa de aprendizaje</span><small><span class="lang-en">how much it corrects itself</span><span class="lang-es">qué tanto se corrige cada vez</span></small></span><b id="nnRateV">0.10</b></label>
+          <input type="range" id="nnRate" min="-3" max="1" step="0.1" value="-1" />
+        </div>
+      </div>
+      <div class="demo-actions" role="group" aria-label="Avocados / Aguacates">
+        <span class="demo-label"><span class="lang-en">Avocados</span><span class="lang-es">Aguacates</span></span>
+        <button type="button" class="demo-btn" data-nn-data="blobs" aria-pressed="false"><span class="lang-en">Linearly separable</span><span class="lang-es">Linealmente separables</span><small><span class="lang-en">two piles</span><span class="lang-es">dos montones</span></small></button>
+        <button type="button" class="demo-btn" data-nn-data="xor" aria-pressed="false"><span class="lang-en">XOR</span><span class="lang-es">XOR</span><small><span class="lang-en">in opposite corners</span><span class="lang-es">en esquinas opuestas</span></small></button>
+        <button type="button" class="demo-btn" data-nn-data="ring" aria-pressed="true"><span class="lang-en">Ring</span><span class="lang-es">Anillo</span><small><span class="lang-en">good ones in the middle</span><span class="lang-es">los buenos al centro</span></small></button>
+        <button type="button" class="demo-btn" data-nn-data="random" aria-pressed="false"><span class="lang-en">Random</span><span class="lang-es">Aleatorio</span><small><span class="lang-en">surprise me</span><span class="lang-es">sorpréndeme</span></small></button>
+      </div>
+      <div class="demo-actions" role="group" aria-label="Points to add / Puntos por agregar">
+        <span class="demo-label"><span class="lang-en">Add</span><span class="lang-es">Agregar</span></span>
+        <button type="button" class="demo-btn" data-nn-group="1" aria-pressed="true"><i class="nn-dot"></i><span class="lang-en">Good</span><span class="lang-es">Bueno</span></button>
+        <button type="button" class="demo-btn" data-nn-group="0" aria-pressed="false"><i class="nn-dot is-square"></i><span class="lang-en">Bad</span><span class="lang-es">Malo</span></button>
+      </div>
+      <div class="demo-actions">
+        <button type="button" class="demo-btn is-primary" id="nnPlay"></button>
+      </div>
+    </div>
+    <div class="demo-notes">
+      <h3><span class="lang-en">Try this</span><span class="lang-es">Prueba esto</span></h3>
+      <ul>
+        <li><span class="lang-en">Set the neurons to <b>0</b>. Now it can only split the avocados with one straight line, and no straight line can separate the middle from what’s around it. This is a <b>perceptron</b>, one of the first neural networks, from the 1950s.</span><span class="lang-es">Pon las neuronas en <b>0</b>. Ahora solo puede dividir los aguacates con una línea recta, y ninguna línea recta separa el centro de lo que lo rodea. Esto es un <b>perceptrón</b>, una de las primeras redes neuronales, de los años cincuenta.</span></li>
+        <li><span class="lang-en">Add neurons one at a time. Each one gives the network another line to work with. With three, it can close a shape around the good avocados.</span><span class="lang-es">Agrega neuronas de una en una. Cada una le da a la red otra línea para trabajar. Con tres ya puede encerrar a los aguacates buenos.</span></li>
+        <li><span class="lang-en">Press <b>Random</b>. The good avocados turn up in two or three places, different every time. If the network can’t separate them, give it more neurons.</span><span class="lang-es">Presiona <b>Aleatorio</b>. Los aguacates buenos aparecen en dos o tres lugares, distintos cada vez. Si la red no logra separarlos, dale más neuronas.</span></li>
+        <li><span class="lang-en">Move the learning rate all the way down. It corrects itself so little each time that it runs out of rounds before it gets good.</span><span class="lang-es">Baja al mínimo la tasa de aprendizaje. Se corrige tan poco cada vez que se le acaban las vueltas antes de hacerlo bien.</span></li>
+        <li><span class="lang-en">Click the plot to add an avocado of your own, and watch the network change its mind.</span><span class="lang-es">Haz clic en la gráfica para agregar un aguacate y mira cómo la red cambia de opinión.</span></li>
+      </ul>
+    </div>
+    <div class="demo-notes">
+      <h3><span class="lang-en">How to read the network</span><span class="lang-es">Cómo leer la red</span></h3>
+      <ul>
+        <li><span class="lang-en">Read it from left to right: softness and size go in, the neurons combine them, and the answer comes out.</span><span class="lang-es">Se lee de izquierda a derecha: entran la suavidad y el tamaño, las neuronas los combinan y sale la respuesta.</span></li>
+        <li><span class="lang-en">A thicker line means that connection matters more. Learning is just adjusting those lines.</span><span class="lang-es">Una línea más gruesa significa que esa conexión importa más. Aprender es solo ajustar esas líneas.</span></li>
+      </ul>
+    </div>
+    </div>
 
     <!-- ══════════════════════ SECTIONS ══════════════════════ -->
     <div class="section-head">
@@ -316,7 +395,9 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/playground.js"></script>
   <script src="js/pid-demo.js"></script>
+  <script src="js/nn-demo.js"></script>
   <script src="js/career-map-geo.js"></script>
   <script src="js/career-map.js"></script>
 </body>
