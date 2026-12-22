@@ -198,7 +198,7 @@
     ctx.beginPath(); ctx.moveTo(x0, sy(SETPOINT)); ctx.lineTo(x1, sy(SETPOINT)); ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = muted; ctx.font = small; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
-    ctx.fillText(es ? 'Referencia' : 'Setpoint', x1 - 26, sy(SETPOINT) - 7);
+    ctx.fillText(es ? 'Objetivo' : 'Goal', x1 - 26, sy(SETPOINT) - 7);
     plot.line = sy(SETPOINT);
     grip.style.transform = 'translate(' + x1 + 'px,' + plot.line + 'px)';
 
@@ -233,19 +233,18 @@
   /* ── Readout ───────────────────────────────────────────────────────────── */
   function describe(sim, es) {
     if (sim.unstable) return es ? 'Inestable' : 'Unstable';
-    var over = sim.overshoot.toFixed(0) + '%';
+    var pct = sim.overshoot.toFixed(0) + '%';
+    var over = +sim.overshoot.toFixed(0) ? (es ? ' y se pasa ' + pct : ', goes past by ' + pct) : '';
     if (sim.settle !== null) {
-      return es ? 'Se estabiliza en ' + sim.settle.toFixed(1) + ' s · sobreimpulso ' + over
-                : 'Settles in ' + sim.settle.toFixed(1) + ' s · overshoot ' + over;
+      return (es ? 'Llega en ' + sim.settle.toFixed(1) + ' s' : 'Gets there in ' + sim.settle.toFixed(1) + ' s') + over;
     }
     if (sim.swing < 0.01 * SETPOINT) {                           // came to rest, but off target
       var off = Math.round(sim.finalErr * 100) + '%';
-      return es ? 'Se detiene a ' + off + ' de la referencia · sobreimpulso ' + over
-                : 'Stops ' + off + ' away from the setpoint · overshoot ' + over;
+      return (es ? 'Se queda a ' + off + ' del objetivo' : 'Stops ' + off + ' away from the goal') + over;
     }
-    return es ? 'No se estabiliza en 8 s · sobreimpulso ' + over
-              : 'Not settled within 8 s · overshoot ' + over;
+    return (es ? 'No llega en 8 s' : 'Not there after 8 s') + over;
   }
+
   function report(sims) {
     var es = root.getAttribute('data-lang') === 'es';
     Object.keys(rows).forEach(function (id) {
@@ -325,7 +324,16 @@
   };
   Object.keys(presets).forEach(function (id) {
     var el = document.getElementById(id);
-    if (el) el.addEventListener('click', function () { preset.apply(null, presets[id]); });
+    if (el) el.addEventListener('click', function () { preset.apply(null, presets[id]); markPreset(id); });
+  });
+  /* Light up the preset in use; tuning by hand turns it off. */
+  function markPreset(chosen) {
+    Object.keys(presets).forEach(function (id) {
+      document.getElementById(id).setAttribute('aria-pressed', String(id === chosen));
+    });
+  }
+  ['kp', 'ki', 'kd', 'td'].forEach(function (id) {
+    inputs[id].addEventListener('input', function () { markPreset(null); });
   });
 
   Object.keys(rows).forEach(function (id) {

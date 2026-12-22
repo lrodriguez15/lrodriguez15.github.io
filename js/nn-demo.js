@@ -22,7 +22,8 @@
   var dataBtns = document.querySelectorAll('[data-nn-data]');
   var groupBtns = document.querySelectorAll('[data-nn-group]');
 
-  /* ── Data: points in the square from -1 to 1, group 1 (orange) or 0 (green) ── */
+  /* ── Data: points in the square from -1 to 1, group 1 (good, orange) or 0 (bad, green).
+     Across is softness and up is size ── */
   function random(seed) {                       // mulberry32: same seed, same data
     return function () {
       seed = (seed + 0x6D2B79F5) | 0;
@@ -183,6 +184,14 @@
       ctx.fillStyle = p.k ? colors.on : colors.off;
       ctx.fill(); ctx.stroke();
     });
+
+    /* what each direction means */
+    var es = root.getAttribute('data-lang') === 'es';
+    ctx.fillStyle = colors.ink; ctx.font = colors.font;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText(es ? '↑ Más grande' : '↑ Bigger', 12, 10);
+    ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+    ctx.fillText(es ? 'Más suave →' : 'Softer →', d.w - 12, d.h - 8);
   }
 
   function drawGraph() {
@@ -224,20 +233,23 @@
     node(end, function (x, y) { return forward(net, x, y).p * 2 - 1; });
 
     ctx.fillStyle = colors.muted; ctx.font = colors.font; ctx.textBaseline = 'top';
-    ctx.textAlign = 'left'; ctx.fillText(es ? 'Entradas' : 'Inputs', 12, 10);
+    ctx.textAlign = 'left'; ctx.fillText('Mango', 12, 10);
     if (n) { ctx.textAlign = 'center'; ctx.fillText(es ? 'Neuronas' : 'Neurons', d.w / 2, 10); }
-    ctx.textAlign = 'right'; ctx.fillText(es ? 'Salida' : 'Output', d.w - 12, 10);
+    ctx.textAlign = 'left';
+    ctx.fillText(es ? 'Suavidad' : 'Softness', 12, ins[0][1] - R - 24);
+    ctx.fillText(es ? 'Tamaño' : 'Size', 12, ins[1][1] + R + 6);
+    ctx.textAlign = 'right'; ctx.fillText(es ? 'Respuesta' : 'Answer', d.w - 12, 10);
   }
 
   function report() {
     var es = root.getAttribute('data-lang') === 'es';
     var right = Math.round(accuracy(net, data) * data.length);
     stateOut.textContent = es
-      ? right + ' de ' + data.length + ' puntos correctos · paso ' + step
-      : right + ' of ' + data.length + ' points right · step ' + step;
+      ? right + ' de ' + data.length + ' mangos correctos · vuelta ' + step
+      : right + ' of ' + data.length + ' mangoes right · round ' + step;
     document.getElementById('nnHiddenV').textContent = hiddenIn.value;
     document.getElementById('nnRateV').textContent = rate().toFixed(2);
-    playBtn.textContent = step >= STEPS ? (es ? 'Entrenar de nuevo' : 'Train again')
+    playBtn.textContent = step >= STEPS ? (es ? 'Aprender de nuevo' : 'Learn again')
       : playing ? (es ? 'Pausar' : 'Pause') : (es ? 'Continuar' : 'Continue');
   }
 

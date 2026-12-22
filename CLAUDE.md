@@ -44,6 +44,9 @@ with a script once and can be again.
 
 ### The home-page playground
 
+The texts are for the general public: an everyday example first (a shower, mangoes), no jargon,
+and a short "Try this" list whose results must match what the demo really does.
+
 Two demos share one section of `index.html`. `js/playground.js` shows the panel of the selected
 tab; to add a demo, add a `role="tab"` button and its `role="tabpanel"`.
 
