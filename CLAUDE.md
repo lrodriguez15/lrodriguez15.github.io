@@ -24,6 +24,7 @@ lrodriguez15.github.io/
 ├── css/style.css           # The whole stylesheet
 └── js/
     ├── main.js             # Theme + language toggles, every page
+    ├── submenu.js          # Marks the part of the home page in view
     ├── playground.js       # Tabs that switch between the home-page demos
     ├── nn-demo.js          # The home-page neural network
     ├── pid-demo.js         # The home-page controller comparison (PID, PD, LQR)
@@ -42,6 +43,11 @@ Every page carries the same section nav, with each label in both languages
 (`.lang-en` / `.lang-es`), and so do Home and Teaching in the breadcrumb. It is plain markup, repeated per page —
 there is no include step. If you change it, change it everywhere; the pages were patched
 with a script once and can be again.
+
+### The home-page submenu
+
+The row under the nav bar (`.sub-nav`, home page only) links to each part of the page. A new part needs an `id`,
+a link there and its `id` in the `scroll-margin-top` rule of `css/style.css`. `--stick` is the height that stays on top.
 
 ### The home-page playground
 
