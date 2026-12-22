@@ -24,6 +24,7 @@ lrodriguez15.github.io/
 ├── css/style.css           # The whole stylesheet
 └── js/
     ├── main.js             # Theme + language toggles, every page
+    ├── hero-code.js        # "Code" in the headline types the T-shirt in the photo
     ├── submenu.js          # Marks the part of the home page in view
     ├── playground.js       # Tabs that switch between the home-page demos
     ├── nn-demo.js          # The home-page neural network

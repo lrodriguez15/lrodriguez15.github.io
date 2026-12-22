@@ -57,13 +57,19 @@
 
   <main class="home-main">
 
-    <header class="home-hero has-portrait">
+    <!-- The photo travels down beside the headline and the about text, up to where they end. -->
+    <div class="home-intro">
+    <header class="home-hero">
       <div class="hero-text">
         <p class="hero-eyebrow">Querétaro, México</p>
         <h1 class="hero-links">
-          <span class="lang-en"><a href="teaching/index.html">Code</a>, <a href="#playground">machines</a> and <a href="#burger">hamburgers</a></span>
-          <span class="lang-es"><a href="teaching/index.html">Código</a>, <a href="#playground">máquinas</a> y <a href="#burger">hamburguesas</a></span>
+          <span class="lang-en"><button type="button" class="hero-code" aria-expanded="false" aria-controls="heroShirt">Code</button>, <a href="#playground">machines</a> and <a href="#burger">hamburgers</a></span>
+          <span class="lang-es"><button type="button" class="hero-code" aria-expanded="false" aria-controls="heroShirt">Código</button>, <a href="#playground">máquinas</a> y <a href="#burger">hamburguesas</a></span>
         </h1>
+        <div class="hero-shirt" id="heroShirt" hidden>
+          <pre></pre>
+          <p><span class="lang-en">That’s what my T-shirt says.</span><span class="lang-es">Es lo que dice mi playera.</span></p>
+        </div>
         <p class="home-lede">
           <span class="lang-en">I'm Leopoldo Rodríguez, engineer and CEO of <b>Helgen Technologies</b>. We develop electronics and telemetry for ports and provide maintenance for heavy industry. I also teach at Tec de Monterrey.</span>
           <span class="lang-es">Soy Leopoldo Rodríguez, ingeniero y emprendedor. Dirijo <b>Helgen Technologies</b>, donde desarrollamos electrónica y telemetría para puertos y damos mantenimiento a la industria pesada. También soy profesor en el Tec de Monterrey.</span>
@@ -75,10 +81,10 @@
         </div>
         <a class="home-cta" href="#map"><span class="lang-en">See my route on the map</span><span class="lang-es">Ver mi trayectoria en el mapa</span> ↓</a>
       </div>
-      <figure class="hero-portrait">
-        <img src="files/leo.jpg" alt="Leopoldo Rodríguez" width="320" height="320" />
-      </figure>
     </header>
+    <figure class="hero-portrait">
+      <img src="files/leo.jpg" alt="Leopoldo Rodríguez" width="320" height="320" />
+    </figure>
 
     <!-- ══════════════════════ ABOUT ══════════════════════ -->
     <section id="about" class="home-about">
@@ -96,6 +102,7 @@
         <p>Imparto clases de programación y mecatrónica. El material de mis cursos está <a href="teaching/index.html">en este sitio</a> y es de libre consulta.</p>
       </div>
     </section>
+    </div>
 
     <!-- ══════════════════════ THE MAP ══════════════════════
          Each <li class="stop"> is one stop, in order. To change a date or a text, edit it
@@ -502,6 +509,7 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/hero-code.js"></script>
   <script src="js/submenu.js"></script>
   <script src="js/playground.js"></script>
   <script src="js/pid-demo.js"></script>
