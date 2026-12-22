@@ -24,7 +24,7 @@
 
   /* Layers go from the bottom up. */
   var recipes = {
-    perfect: { bun: 'potato', toast: 'yes', beef: '80', stack: ['smash', 'american', 'smash', 'american', 'bacon', 'pickles', 'relish'] },
+    perfect: { bun: 'potato', toast: 'yes', beef: '80', stack: ['mayo', 'smash', 'american', 'smash', 'american', 'bacon', 'pickles', 'relish', 'ketchup', 'mustard'] },
     fieri: { bun: 'brioche', toast: 'yes', beef: '80', stack: ['donkey', 'smash', 'american', 'pickles', 'onion', 'tomato', 'lettuce'] },
     slater: { bun: 'sesame', toast: 'no', beef: '50', stack: ['thick', 'jack', 'avocado', 'egg', 'chipotle'] }
   };
@@ -150,7 +150,7 @@
   function both(en, es) { return '<span class="lang-en">' + en + '</span><span class="lang-es">' + es + '</span>'; }
 
   var reasons = {
-    perfect: both('<b>Mine:</b> a toasted potato bun, two smashed patties, and something sour to finish.', '<b>La mía:</b> pan de papa tostado, dos carnes aplastadas y algo ácido para cerrar.'),
+    perfect: both('<b>Mine:</b> a toasted potato bun, two smashed patties, and the three classics: ketchup, mustard and mayo.', '<b>La mía:</b> pan de papa tostado, dos carnes aplastadas y las tres clásicas: cátsup, mostaza y mayonesa.'),
     fieri: both('<b>Guy Fieri style:</b> he smashes a ball of beef very thin, then adds a splash of water and covers it so the steam melts the cheese.', '<b>Al estilo Guy Fieri:</b> aplasta una bola de carne hasta dejarla muy delgada, le echa un chorrito de agua y la tapa para que el vapor derrita el queso.'),
     slater: both('<b>Slater’s 50/50 style:</b> Scott Slater’s idea was to grind the bacon into the patty, half and half with the beef.', '<b>Al estilo Slater’s 50/50:</b> la idea de Scott Slater fue moler el tocino junto con la carne, mitad y mitad.'),
     bun: {

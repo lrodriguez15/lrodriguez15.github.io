@@ -929,14 +929,17 @@ img.about-avatar { object-fit: cover; }
 /* ═══════════════════════════════════════════════════════════════════════════
    HOME PAGE: portrait, about, career map, controller comparison
    ═══════════════════════════════════════════════════════════════════════════ */
-.home-hero.has-portrait { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 3rem; align-items: center; }
+.home-intro { display: grid; grid-template-columns: minmax(0, 1fr) 250px; column-gap: 3rem; }
+.home-intro > .home-hero, .home-intro > .home-about { grid-column: 1; }
+.hero-portrait { grid-column: 2; grid-row: 1 / span 2; align-self: start; position: sticky; top: calc(var(--stick) + 2rem); margin: 5.5rem 0 1rem; }
 .hero-portrait img {
   width: 100%; height: auto; display: block; border-radius: var(--radius);
   border: 1px solid var(--border); box-shadow: var(--shadow-lift);
 }
 @media (max-width: 760px) {
-  .home-hero.has-portrait { grid-template-columns: 1fr; gap: 1.8rem; padding-top: 1.5rem; }
-  .hero-portrait { max-width: 170px; }
+  .home-intro { display: block; }
+  .home-hero { padding: 1.5rem 0 1.8rem; }
+  .hero-portrait { position: static; max-width: 170px; margin: 0; }
 }
 .home-cta {
   display: inline-block; margin-top: 1.7rem; padding: .7rem 1.2rem; border-radius: var(--radius);
@@ -955,6 +958,15 @@ html:has(.sub-nav) { --sub-h: 2.9rem; --stick: calc(var(--nav-h) + var(--sub-h))
 @media (max-width: 860px) { .sub-nav { top: 0; } html:has(.sub-nav) { --stick: var(--sub-h); } }
 @media (max-width: 680px) { .sub-inner { padding: 0 1.15rem; } }
 @media print { .sub-nav { display: none; } }
+/* "Code" is set like code and types the T-shirt in the photo. */
+.hero-code { font: inherit; font-family: var(--font-code); font-size: .86em; color: var(--teal); background: none; border: 0; padding: 0; cursor: pointer; }
+.hero-code::after { content: '_'; animation: caret 1.1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.hero-code:hover { color: var(--heading); }
+.hero-code:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.hero-shirt { margin-top: 1.4rem; max-width: 26rem; }
+.hero-shirt pre { margin: 0; min-height: 5lh; padding: 1rem 1.2rem; font-size: var(--fs-small); color: var(--teal); background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius); }
+.hero-shirt p { margin: .5rem 0 0; font-size: var(--fs-small); color: var(--muted); }
 .home-about p { max-width: var(--measure); }
 #about, #map, #playground, #more, #burger, #contact { scroll-margin-top: calc(var(--stick) + 1rem); }
 #about .section-head { margin-top: 1.5rem; }
