@@ -91,12 +91,15 @@ Prism autoloader handles the C++ grammar automatically.
 
 ## Theme and CSS variables (css/style.css)
 
-The site is **dark navy with orange by default, with a light theme** on the sun/moon button.
+The site is **dark navy, orange and white by default, with a light theme** on the sun/moon button.
 Every colour comes from a CSS variable, so nothing hard-codes a hex value outside the two
 palette blocks at the top of `css/style.css`.
 
 - Dark palette lives on `:root`.
 - Light palette lives on `html[data-theme="light"]`.
+- The nav bar and footer stay navy in light: they reuse the dark values, so change both.
+- Orange marks what you can click plus the short labels; teal green marks highlights (title
+  rules, list markers, card edges, code).
 - The operating system's setting is ignored on purpose: everyone starts in dark.
 - `js/main.js` writes the choice to `localStorage` under `lr-theme`. The short script in each
   page's `<head>` applies it before the first paint.
@@ -104,13 +107,13 @@ palette blocks at the top of `css/style.css`.
 | Variable       | Light     | Dark      | Usage                         |
 |----------------|-----------|-----------|-------------------------------|
 | `--bg`         | `#f7f5f0` | `#0e1524` | Page background               |
-| `--bg-alt`     | `#eeeae0` | `#151f35` | About block, table heads      |
+| `--bg-alt`     | `#e8ecf4` | `#151f35` | About block, table heads      |
 | `--surface`    | `#fffefb` | `#16203a` | Cards, step panels            |
-| `--border`     | `#ded8ca` | `#283350` | Borders, dividers             |
-| `--accent`     | `#b1552f` | `#e59273` | Links, rules, eyebrows, chips |
-| `--text`       | `#28313f` | `#cdd5e2` | Body text                     |
-| `--heading`    | `#151f35` | `#f4f2ec` | Headings                      |
-| `--muted`      | `#5d6a7d` | `#8a97ab` | Secondary text, labels        |
+| `--border`     | `#d3d9e5` | `#283350` | Borders, dividers             |
+| `--accent`     | `#b0461a` | `#f0885f` | Links, rules, eyebrows, chips |
+| `--text`       | `#1f2c48` | `#e6eaf2` | Body text                     |
+| `--heading`    | `#151f35` | `#ffffff` | Headings                      |
+| `--muted`      | `#4f5d78` | `#a7b3c7` | Secondary text, labels        |
 | `--max-w`      | `1080px`             || Page width, nav, main, footer |
 | `--measure`    | `44rem`              || Width of every text column    |
 | `--inset`      | `1.5rem`             || Left edge inside every panel  |
@@ -137,7 +140,7 @@ left-aligned everywhere; only numbers in table columns go right.
 
 - **Eyebrow** above a title: `<p class="hero-eyebrow">` or `<span class="card-num">` —
   small, semibold, accent colour.
-- `h1` and `h2` grow a short accent rule underneath automatically. Suppress it with
+- `h1` and `h2` grow a short teal rule underneath automatically. Suppress it with
   `class="no-rule"`.
 - **Call to action**: `<a class="card-link">` — small, semibold, accent, arrow at the end.
 - Card status flag: `<span class="card-status status-live|status-done|status-upcoming">`.
