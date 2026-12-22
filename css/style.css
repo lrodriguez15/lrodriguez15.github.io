@@ -955,6 +955,10 @@ html:has(.sub-nav) { --sub-h: 2.9rem; --stick: calc(var(--nav-h) + var(--sub-h))
 @media (max-width: 860px) { .sub-nav { top: 0; } html:has(.sub-nav) { --stick: var(--sub-h); } }
 @media (max-width: 680px) { .sub-inner { padding: 0 1.15rem; } }
 @media print { .sub-nav { display: none; } }
+/* The headline is also a menu: each word goes to its part of the site. */
+.hero-links a { color: var(--accent); text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .14em; text-decoration-color: var(--teal); }
+.hero-links a:hover { color: var(--heading); }
+.hero-links a:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
 .home-about p { max-width: var(--measure); }
 #about, #map, #playground, #more, #burger, #contact { scroll-margin-top: calc(var(--stick) + 1rem); }
 #about .section-head { margin-top: 1.5rem; }
