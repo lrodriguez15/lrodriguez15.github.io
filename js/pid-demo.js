@@ -342,11 +342,13 @@
     if (current) { draw(current, 1); report(current); }
   }).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-lang'] });
 
-  var rt;
-  window.addEventListener('resize', function () {
-    clearTimeout(rt);
-    rt = setTimeout(function () { if (current) draw(current, 1); }, 120);
-  });
+  /* Redraw when the width changes, whatever the cause. */
+  var drawnAt = canvas.clientWidth;
+  new ResizeObserver(function () {
+    if (!current || canvas.clientWidth === drawnAt) return;
+    drawnAt = canvas.clientWidth;
+    draw(current, 1);
+  }).observe(canvas.parentNode);
 
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () { if (current) draw(current, 1); });

@@ -176,6 +176,8 @@ li::marker { color: var(--accent); }
 strong { color: var(--heading); font-weight: 600; }
 hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
 
+pre { overflow-x: auto; max-width: 100%; }
+:not(pre) > code { overflow-wrap: anywhere; }
 code {
   font-family: var(--font-code);
   font-size: .82em;
@@ -483,7 +485,7 @@ tbody tr:nth-child(even), tr:nth-child(even) { background: color-mix(in srgb, va
   padding: .42rem .85rem; color: var(--green); white-space: nowrap;
 }
 .empiece .baja:hover { background: var(--green); color: var(--bg); text-decoration: none; }
-@media (max-width: 560px) { .empiece .paso { flex-wrap: wrap; } .empiece .baja { margin-left: 2.9rem; } }
+@media (max-width: 560px) { .empiece .paso { flex-wrap: wrap; } .empiece .qué { flex-basis: calc(100% - 2.9rem); } .empiece .baja { margin-left: 2.9rem; } }
 
 /* ── Paso a paso (details) ─────────────────────────────────────────────────── */
 .pasos { display: flex; flex-direction: column; gap: .55rem; margin: 1.3rem 0; }
@@ -542,6 +544,8 @@ html[data-lang="en"] .lang-es, html[data-lang="es"] .lang-en { display: none; }
   main { padding: 1.5rem 1.15rem 4rem; }
   .nav-inner { padding: .55rem 1.15rem; }
   .nav-course { display: none; }
+  [data-theme-label] { display: none; }
+  table { display: block; overflow-x: auto; }          /* wide tables scroll, the page does not */
   .card-grid { grid-template-columns: 1fr; }
   .card { padding: 1.25rem 1.3rem; }
   .card-title { font-size: var(--fs-h3); }
