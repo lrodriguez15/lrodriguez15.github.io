@@ -220,3 +220,6 @@ Replace the placeholder in the slides section with a real link:
 
 Push to the `main` branch — GitHub Pages serves the site automatically from the repo root.
 No build action required.
+
+Browsers keep the old CSS and JS for ten minutes, so new HTML can show up with old styles. `index.html` loads them
+as `style.css?v=8`: raise that number everywhere in the file whenever a change to the home page touches `css/` or `js/`.
