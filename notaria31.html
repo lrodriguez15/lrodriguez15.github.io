@@ -175,6 +175,39 @@ FORMATO Media página: partes, inmueble, precio, pendientes.
 EJEMPLO Pendientes: [FALTA] libertad de gravamen.</code></pre>
     <p>Datos reales de clientes no van en el prompt: para aprender, datos ficticios; para redactar, corchetes como [CLIENTE]. Identificaciones, nunca.</p>
 
+
+    <div class="section-head">
+      <h2>Recursos: los documentos de siempre</h2>
+      <p class="section-note">Una referencia general para practicar con Claude. Los requisitos cambian por estado y por notar&iacute;a: los de Veracruz los confirma la propia notar&iacute;a.</p>
+    </div>
+    <p><b>Los actos m&aacute;s comunes en una notar&iacute;a</b>: compraventa, testamento, poder notarial, arrendamiento,
+    divorcio y separaci&oacute;n de bienes, constituci&oacute;n de sociedades y garant&iacute;as o hipotecas.
+    (<a href="https://www.unotv.com/nacional/7-tramites-mas-comunes-que-puedes-hacer-en-las-notarias/" target="_blank" rel="noopener">Uno TV</a>)</p>
+    <p><b>Lo que suele pedirse para escriturar una compraventa</b>:</p>
+    <ul>
+      <li>T&iacute;tulo de propiedad (la escritura anterior)</li>
+      <li>Identificaci&oacute;n oficial y RFC de quien vende y de quien compra</li>
+      <li>Datos del inmueble: domicilio, superficie, medidas y colindancias, y el valor</li>
+      <li>Predial y agua al corriente</li>
+      <li>Constancia de folio real y certificado de libertad de gravamen</li>
+      <li>Uso de suelo y aviso preventivo</li>
+      <li>Si es condominio: el r&eacute;gimen de condominio y la constancia de no adeudo de la administraci&oacute;n</li>
+    </ul>
+    <p>(<a href="https://expansion.mx/inmobiliario/2022/02/01/que-necesitas-para-escriturar-un-departamento" target="_blank" rel="noopener">Expansi&oacute;n, 2022</a>)</p>
+    <p><b>Lo que pide la ley antilavado</b> (actividades vulnerables): el expediente &uacute;nico de identificaci&oacute;n del cliente,
+    la declaraci&oacute;n de beneficiario controlador y el aviso mensual, a m&aacute;s tardar el d&iacute;a 17 del mes siguiente.
+    (<a href="https://wwwnp.sat.gob.mx/minisitio/ActividadesVulnerables/documentos/Formatos/Fraccion_XII/folleto.pdf" target="_blank" rel="noopener">Folleto del SAT para notarios</a>)</p>
+    <p>La compraventa y los formatos antilavado usan los mismos datos del cliente: se capturan una vez y llenan los dos.</p>
+    <pre><code>ROL Eres el proyectista de la Notar&iacute;a 31 de Veracruz.
+CONTEXTO Te paso el expediente ficticio 2026-0158 de una compraventa.
+TAREA Rev&iacute;salo contra esta lista: t&iacute;tulo, identificaciones y RFC, datos del inmueble,
+  predial y agua, folio real, libertad de gravamen, uso de suelo, aviso preventivo.
+REGLAS No inventes. Lo que no est&eacute;: [FALTA]. Lo que no coincida: [NO CUADRA].
+FORMATO Una tabla: documento, &iquest;est&aacute;?, observaci&oacute;n.
+EJEMPLO Libertad de gravamen | [FALTA] | Pedirla al Registro P&uacute;blico</code></pre>
+    <pre><code>Con los datos de esta ficha ficticia, dime qu&eacute; campos del expediente &uacute;nico de
+identificaci&oacute;n del cliente ya tengo y cu&aacute;les faltan. No llenes nada que no est&eacute; en la ficha.</code></pre>
+
     <div class="section-head">
       <h2>Cómo está planteado</h2>
     </div>
