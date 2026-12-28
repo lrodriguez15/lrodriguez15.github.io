@@ -87,32 +87,32 @@
     <div class="entry">
       <span class="entry-meta">Sesión 3</span>
       <div class="entry-body">
-        <h3>WhatsApp: plantillas y flujo de avisos</h3>
-        <span class="entry-where">Entregable: 5 plantillas de la notaría + 2 propias, en WhatsApp y correo</span>
+        <h3>Conectar WhatsApp y ponerle IA</h3>
+        <span class="entry-where">Entregable: el Proyecto «N31 · Recepción» y el paso a paso para conectar WhatsApp (unas 2 horas con cada responsable, por separado)</span>
         <div class="entry-links"><a href="notaria31/sesion-03.html">Ver la sesión &rarr;</a></div>
       </div>
     </div>
     <div class="entry">
       <span class="entry-meta">Sesión 4</span>
       <div class="entry-body">
-        <h3>Agenda y flujo de recordatorios</h3>
-        <span class="entry-where">Entregable: Tablero de expedientes + 5 recordatorios activos</span>
-        <div class="entry-links"><span class="entry-where">Pendiente</span></div>
+        <h3>Formularios: que Claude los prepare</h3>
+        <span class="entry-where">Entregable: un formato lleno desde el expediente, una plantilla con campos y el Proyecto «N31 · Formularios»</span>
+        <div class="entry-links"><a href="notaria31/sesion-04.html">Ver la sesión &rarr;</a></div>
       </div>
     </div>
     <div class="entry">
       <span class="entry-meta">Sesión 5</span>
       <div class="entry-body">
-        <h3>Transcripción de juntas y formato de minuta</h3>
-        <span class="entry-where">Entregable: Formato de minuta + 1 minuta verificada</span>
+        <h3>Que se haga solo: tareas programadas y recordatorios</h3>
+        <span class="entry-where">Entregable: una tarea programada que revisa correo y expedientes y deja el borrador listo</span>
         <div class="entry-links"><span class="entry-where">Pendiente</span></div>
       </div>
     </div>
     <div class="entry">
       <span class="entry-meta">Sesión 6</span>
       <div class="entry-body">
-        <h3>Flujo integrado, manual interno y proyecto final</h3>
-        <span class="entry-where">Entregable: Manual interno de IA + un proceso automatizado</span>
+        <h3>Claude como asistente personal, por puesto</h3>
+        <span class="entry-where">Entregable: un asistente por persona, con su personaje, reglas y ejemplos</span>
         <div class="entry-links"><span class="entry-where">Pendiente</span></div>
       </div>
     </div>
@@ -138,16 +138,42 @@
       <a class="home-card" href="notaria31/sesion-03.html">
         <span class="hc-idx">03</span>
         <span class="hc-title">Sesión 3 — la presentación</span>
-        <span class="hc-desc">27 diapositivas: WhatsApp Business, las cinco plantillas de la notaría en dos canales, y lo que de verdad cuesta automatizar los avisos.</span>
+        <span class="hc-desc">16 diapositivas: qué es conectar, cómo queda ordenado lo que llega por correo y WhatsApp, y la secretaria que propone la respuesta. Con el paso a paso para Windows.</span>
+        <span class="hc-go">Abrir &rarr;</span>
+      </a>
+      <a class="home-card" href="notaria31/sesion-04.html">
+        <span class="hc-idx">04</span>
+        <span class="hc-title">Sesión 4 — la presentación</span>
+        <span class="hc-desc">14 diapositivas: formularios llenos desde el expediente, en tres niveles, con archivos de práctica ficticios.</span>
         <span class="hc-go">Abrir &rarr;</span>
       </a>
       <a class="home-card" href="demo-prompts/">
-        <span class="hc-idx">04</span>
+        <span class="hc-idx">05</span>
         <span class="hc-title">Prompt bueno y prompt malo</span>
         <span class="hc-desc">Comparador interactivo con cuatro casos de notaría. En rojo, lo que la máquina se inventó; en naranja, lo que marcó como faltante.</span>
         <span class="hc-go">Abrir &rarr;</span>
       </a>
     </div>
+
+    <div class="section-head">
+      <h2>Cómo se pide bien</h2>
+      <p class="section-note">La estructura de un buen prompt. Cada diapositiva del curso trae un ejemplo.</p>
+    </div>
+    <ul>
+      <li><b>Rol</b>: quién es Claude, el personaje. «Eres la secretaria de recepción de la Notaría 31.»</li>
+      <li><b>Contexto</b>: qué le pasan y para qué. «Te pego el mensaje de un cliente.»</li>
+      <li><b>Tarea</b>: qué tiene que hacer, con un verbo. «Resume», «revisa», «propón».</li>
+      <li><b>Reglas</b>: qué nunca hace. «Lo que no sepas, escribe [FALTA]. No mandes nada.»</li>
+      <li><b>Formato</b>: cómo lo quieres de regreso. «Máximo 5 renglones, de usted.»</li>
+      <li><b>Ejemplo</b>: uno bueno, para que lo copie.</li>
+    </ul>
+    <pre><code>ROL Eres el asistente del notario titular de la Notaría 31.
+CONTEXTO Te paso el expediente ficticio 2026-0158 de una compraventa.
+TAREA Resúmelo para la firma de mañana.
+REGLAS No inventes. Lo que falte: [FALTA]. Lo que no coincida: [NO CUADRA].
+FORMATO Media página: partes, inmueble, precio, pendientes.
+EJEMPLO Pendientes: [FALTA] libertad de gravamen.</code></pre>
+    <p>Datos reales de clientes no van en el prompt: para aprender, datos ficticios; para redactar, corchetes como [CLIENTE]. Identificaciones, nunca.</p>
 
     <div class="section-head">
       <h2>Cómo está planteado</h2>

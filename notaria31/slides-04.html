@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Sesión 4 · Formularios · Notaría 31</title>
+<meta name="description" content="Presentación de la sesión 3 del Workshop de IA para la Notaría 31: WhatsApp Business, las cinco plantillas de la notaría y cómo se automatiza el aviso al cliente."/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap"/>
+<style>
+:root{
+  --ink:#151F35; --paper:#F7F5F0; --paper2:#EEEAE0;
+  --orange:#D97757; --orange-dk:#B1552F; --teal:#0A7260; --teal-br:#0AC5A8;
+  --body:#4A5568; --body-dk:#C3CCDA;
+}
+section{background:var(--paper);color:var(--ink);font-family:'Inter',Arial,sans-serif;padding:128px}
+section.dark{background:var(--ink);color:var(--paper)}
+section.alt{background:var(--paper2)}
+section.accent{background:var(--orange);color:#1B1008}
+h1,h2,h3{font-family:'League Spartan','Trebuchet MS',sans-serif;margin:0}
+h1{font-size:104px;font-weight:800;line-height:1.02;letter-spacing:-.03em}
+h2{font-size:64px;font-weight:700;line-height:1.08;letter-spacing:-.025em}
+h3{font-size:34px;font-weight:600;line-height:1.2}
+p{margin:0;font-size:30px;line-height:1.5;color:var(--body)}
+section.dark p{color:var(--body-dk)}
+section.accent p{color:#3B1C0C}
+.eyebrow{font-size:24px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-dk);margin:0 0 28px}
+section.dark .eyebrow{color:var(--orange)}
+section.accent .eyebrow{color:#5C2A12}
+.rule{width:96px;height:8px;background:var(--orange);border-radius:4px;margin:32px 0 40px}
+.lead{font-size:38px;line-height:1.4;max-width:1300px;margin-top:36px}
+.foot{position:absolute;left:128px;bottom:64px;font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:#6B7280}
+section.dark .foot{color:#8A94A6}
+section.accent .foot{color:#5C2A12}
+ul{margin:36px 0 0;padding-left:40px}
+li{font-size:30px;line-height:1.45;color:var(--body);margin-bottom:20px}
+section.dark li{color:var(--body-dk)}
+li::marker{color:var(--orange)}
+table{width:100%;border-collapse:collapse;margin-top:40px}
+th{font-family:'League Spartan',sans-serif;font-size:22px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);text-align:left;padding:0 20px 18px 0;border-bottom:3px solid var(--ink)}
+section.dark th{color:var(--teal-br);border-bottom-color:var(--paper)}
+td{font-size:27px;line-height:1.35;color:var(--ink);padding:20px 20px 20px 0;border-bottom:1px solid #D6D0C4;vertical-align:top}
+section.dark td{color:var(--paper);border-bottom-color:#2E3A52}
+td.n{font-family:'League Spartan',sans-serif;font-weight:700;color:var(--orange-dk);width:70px}
+section.dark td.n{color:var(--orange)}
+td.q{color:var(--body);font-size:25px}
+section.dark td.q{color:var(--body-dk)}
+.cards{display:flex;gap:28px;margin-top:48px}
+.card{flex:1;background:#FFFEFB;border:1px solid #DED8CA;border-left:7px solid var(--orange);border-radius:8px;padding:36px 32px}
+section.dark .card{background:#1B2540;border-color:#2E3A52;border-left-color:var(--orange)}
+.card .k{font-size:22px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 16px}
+section.dark .card .k{color:var(--teal-br)}
+.card p{font-size:25px;line-height:1.4;margin-top:14px}
+.big{font-size:150px;font-weight:800;font-family:'League Spartan',sans-serif;line-height:1;letter-spacing:-.04em;color:var(--orange)}
+.statement{font-size:76px;font-weight:800;font-family:'League Spartan',sans-serif;line-height:1.1;letter-spacing:-.03em;max-width:1500px}
+.code{background:#1B2540;color:#E7E2DA;border-radius:10px;padding:32px 36px;font-family:'Courier New',monospace;font-size:25px;line-height:1.5;margin-top:32px}
+.code .c{color:var(--teal-br)}
+.bad{border-left:7px solid #B3261E}
+.good{border-left:7px solid var(--teal)}
+.tag{display:inline-block;font-size:21px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:99px;padding:8px 22px;border:2px solid var(--teal);color:var(--teal)}
+
+/* Retrato del instructor */
+.retrato{display:flex;gap:56px;align-items:center;margin-top:44px}
+.retrato img{width:420px;height:420px;object-fit:cover;border-radius:12px;flex:0 0 auto;
+  box-shadow:0 24px 60px -28px rgba(0,0,0,.7)}
+.retrato .bio{flex:1}
+.retrato .bio p{font-size:28px;line-height:1.5;margin-bottom:18px}
+.retrato .credenciales{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.retrato .credenciales span{font-family:'League Spartan',sans-serif;font-size:21px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;border:2px solid var(--teal);color:var(--teal);
+  border-radius:99px;padding:8px 20px}
+section.dark .retrato .credenciales span{border-color:var(--teal-br);color:var(--teal-br)}
+
+
+/* ── Entradas animadas: cada diapositiva arma sus piezas al llegar ───────── */
+@keyframes sube{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes entra{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes crece{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:none}}
+#stage>section.on>*{animation:sube .52s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on>*:nth-child(1){animation-delay:.04s}
+#stage>section.on>*:nth-child(2){animation-delay:.13s}
+#stage>section.on>*:nth-child(3){animation-delay:.21s}
+#stage>section.on>*:nth-child(4){animation-delay:.29s}
+#stage>section.on>*:nth-child(5){animation-delay:.36s}
+#stage>section.on>*:nth-child(6){animation-delay:.43s}
+#stage>section.on>*:nth-child(n+7){animation-delay:.5s}
+#stage>section.on .rule{animation:crece .5s cubic-bezier(.2,.75,.3,1) both .22s;transform-origin:left}
+#stage>section.on .cards>*{animation:sube .5s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on .cards>*:nth-child(1){animation-delay:.34s}
+#stage>section.on .cards>*:nth-child(2){animation-delay:.45s}
+#stage>section.on .cards>*:nth-child(3){animation-delay:.56s}
+#stage>section.on .cards>*:nth-child(4){animation-delay:.67s}
+#stage>section.on table tr{animation:entra .42s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on table tr:nth-child(1){animation-delay:.3s}
+#stage>section.on table tr:nth-child(2){animation-delay:.39s}
+#stage>section.on table tr:nth-child(3){animation-delay:.48s}
+#stage>section.on table tr:nth-child(4){animation-delay:.57s}
+#stage>section.on table tr:nth-child(5){animation-delay:.66s}
+#stage>section.on table tr:nth-child(6){animation-delay:.75s}
+#stage>section.on table tr:nth-child(n+7){animation-delay:.82s}
+#stage>section.on ul>li{animation:entra .42s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on ul>li:nth-child(1){animation-delay:.32s}
+#stage>section.on ul>li:nth-child(2){animation-delay:.41s}
+#stage>section.on ul>li:nth-child(3){animation-delay:.5s}
+#stage>section.on ul>li:nth-child(4){animation-delay:.59s}
+#stage>section.on ul>li:nth-child(n+5){animation-delay:.67s}
+body.sin-anim #stage *{animation:none !important}
+@media (prefers-reduced-motion: reduce){#stage *{animation:none !important}}
+
+html,body{margin:0;padding:0;background:#0b1220;height:100%;overflow:hidden}
+#stage{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:top left}
+#stage>section{box-sizing:border-box;position:absolute;inset:0;display:none;width:1920px;height:1080px;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;
+ padding:10px 16px;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);z-index:10;
+ font-family:'League Spartan',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8A94A6}
+#bar button{font:inherit;background:transparent;color:#8A94A6;border:1px solid #2E3A52;
+ border-radius:99px;padding:7px 14px;cursor:pointer}
+#bar button:hover{color:#D97757;border-color:#D97757}
+#num b{color:#D97757}
+#notes{position:fixed;right:0;bottom:46px;width:30%;max-height:40%;overflow:auto;display:none;
+ background:rgba(21,31,53,.97);color:#CDD5E2;padding:18px 20px;font-family:Inter,sans-serif;
+ font-size:14px;line-height:1.55;border-left:3px solid #D97757;z-index:11}
+#notes.on{display:block}
+body.full #bar{opacity:0;transition:opacity .3s} body.full #bar:hover{opacity:1}
+.min{display:inline-block;font-family:'League Spartan',sans-serif;font-weight:800;font-size:26px;letter-spacing:.08em;background:var(--orange);color:#1B1008;border-radius:99px;padding:8px 22px;margin-bottom:24px}
+ol.pasos{margin:40px 0 0;padding-left:48px}
+ol.pasos li{font-size:32px;margin-bottom:22px;color:var(--ink)}
+ol.pasos li::marker{font-family:'League Spartan',sans-serif;font-weight:800;color:var(--orange)}
+.hl{background:rgba(179,38,30,.25);border-bottom:3px solid #E5484D;padding:0 4px}
+.mk{color:var(--teal-br);font-weight:600}
+.box{font-family:Inter,sans-serif}
+.prompt{background:#1B2540;color:#E7E2DA;border-radius:10px;padding:26px 32px;font-family:'JetBrains Mono',monospace;font-size:23px;line-height:1.5;margin-top:26px;white-space:pre-wrap}
+.prompt .c{color:#2BB39A}
+.px{position:absolute;left:128px;right:128px;bottom:118px;background:#FFFEFB;border:2px solid #0A7260;border-radius:10px;padding:14px 22px 14px 22px;font-family:'JetBrains Mono',monospace;font-size:21px;line-height:1.45;color:#151F35}
+.px b{font-family:'League Spartan',sans-serif;font-size:16px;letter-spacing:.14em;color:#0A7260;display:block;margin-bottom:4px}
+section.dark .px{background:#1B2540;color:#E7E2DA;border-color:#2BB39A}section.dark .px b{color:#2BB39A}
+.parts{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;margin-top:26px}
+.parts ol{margin:0;padding-left:0;list-style:none}.parts li{font-size:24px;margin-bottom:14px;color:#28313F}
+.parts li b{display:inline-block;min-width:150px;font-family:'League Spartan',sans-serif;color:var(--orange);font-size:24px}
+.prompt .r{color:#F2B79F;font-weight:700}
+
+</style></head>
+<body>
+<div id="stage">
+<section data-note="Arranca con la promesa: hoy se van con su formato más usado listo para que Claude lo prepare. Y con la cifra: cuántos minutos les toma hoy." id="cover" class="dark">
+<p class="eyebrow">Helgen Technologies · Notaría 31</p>
+<h1>Formularios:<br>que Claude los prepare</h1>
+<div class="rule"></div>
+<p class="lead">Sesión 4 · Procesar y automatizar la información de la oficina. De los papeles que llegan al formato lleno, revisado por ustedes.</p>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Eres el asistente de la Notaría 31. Lee este expediente y dime en 5 renglones qué trámite es y qué le falta.</div>
+<p class="foot">Dr. Leopoldo Rodríguez</p>
+</section>
+<section data-note="Di los tres pasos y la regla: Claude prepara, ustedes revisan. Luego la pregunta: ¿cuántos minutos les toma hoy llenar una hoja de datos? Anota el número." id="hoy">
+<p class="eyebrow">Sesión 4 · el objetivo</p>
+<h2>De los papeles al formato lleno</h2>
+<div class="rule"></div>
+<div class="cards">
+<div class="card"><p class="k">1 · Extraer</p><h3>Claude lee</h3><p>El correo, el predial, el avalúo: saca los datos y los pone en orden.</p></div>
+<div class="card good"><p class="k">2 · Llenar</p><h3>Claude llena</h3><p>Su formato, con lo que encontró. Lo que falta, lo marca. Lo que no cuadra, lo avisa.</p></div>
+<div class="card"><p class="k">3 · Repetir</p><h3>Sin volver a explicar</h3><p>Un Proyecto con sus formatos: mañana sólo pegan lo nuevo.</p></div>
+</div>
+<p class="lead">Se van con <b>su formato más usado</b> listo para trabajar así.</p>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Extrae de estos documentos los datos de nuestra hoja de compraventa. Lo que no encuentres: [FALTA].</div>
+<p class="foot">Extraer · llenar · repetir</p>
+</section>
+<section data-note="Tres minutos, y vuelve a esta diapositiva cada vez que alguien diga que no le sale. Lee las seis partes y luego el ejemplo de la derecha, señalando cada color. Di: no hace falta usar las seis siempre, pero el rol, la tarea y las reglas, sí. En cada diapositiva de hoy hay un prompt de ejemplo abajo." id="estructura" class="alt">
+<p class="eyebrow">Antes de empezar</p>
+<h2>Cómo se pide bien</h2>
+<div class="parts"><ol><li><b>Rol</b> quién es Claude: el personaje</li><li><b>Contexto</b> qué le pasan y para qué</li><li><b>Tarea</b> qué tiene que hacer, en un verbo</li><li><b>Reglas</b> qué nunca hace, qué marca</li><li><b>Formato</b> cómo lo quieren de regreso</li><li><b>Ejemplo</b> uno bueno, para que lo copie</li></ol><div class="prompt" style="margin-top:0;font-size:22px"><span class="r">ROL</span> Eres el asistente de formularios de la Notaría 31 de Veracruz.
+<span class="r">CONTEXTO</span> Te paso el correo, el predial y el avalúo de una compraventa.
+<span class="r">TAREA</span> Llena nuestra hoja de datos.
+<span class="r">REGLAS</span> Sólo con lo que dicen los documentos. Lo que falte: [FALTA]. Lo que no cuadre: [NO CUADRA].
+<span class="r">FORMATO</span> Word, y al final la lista de faltantes.
+<span class="r">EJEMPLO</span> Domicilio así: Calle Almendros 212, Fracc. Las Palmas, Boca del Río, Ver.</div></div>
+<p class="foot">Rol · contexto · tarea · reglas · formato · ejemplo</p>
+</section>
+<section data-note="El dibujo de la sesión. Con el dedo, de izquierda a derecha. Lo que tiene que quedar: la ficha. Los datos se capturan una vez y llenan todos los formatos. Hoy los capturan dos o tres veces, a mano." id="patron" class="alt">
+<p class="eyebrow">El patrón</p>
+<h2>Se captura una vez, se llena todo</h2>
+<svg viewBox="0 0 1664 430" style="width:100%;height:auto;margin-top:24px" role="img" aria-label="Correo, PDF y WhatsApp entran a Claude; Claude arma una ficha de datos; la ficha llena el formato; una persona revisa"><defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B1552F"/></marker></defs>
+<rect x="0" y="10" width="300" height="90" rx="12" fill="#fff" stroke="#151F35" stroke-width="2.5"/><text x="150.0" y="64.0" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="26" font-weight="700" fill="#151F35">Correo</text><rect x="0" y="130" width="300" height="90" rx="12" fill="#fff" stroke="#151F35" stroke-width="2.5"/><text x="150.0" y="184.0" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="26" font-weight="700" fill="#151F35">PDF escaneado</text><rect x="0" y="250" width="300" height="90" rx="12" fill="#fff" stroke="#151F35" stroke-width="2.5"/><text x="150.0" y="304.0" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="26" font-weight="700" fill="#151F35">WhatsApp</text>
+<line x1="306" y1="55" x2="414" y2="170" stroke="#B1552F" stroke-width="3" marker-end="url(#a1)"/><line x1="306" y1="175" x2="414" y2="185" stroke="#B1552F" stroke-width="3" marker-end="url(#a1)"/><line x1="306" y1="295" x2="414" y2="200" stroke="#B1552F" stroke-width="3" marker-end="url(#a1)"/>
+<rect x="424" y="100" width="300" height="170" rx="12" fill="#D97757" stroke="#B1552F" stroke-width="2.5"/><text x="574.0" y="186.0" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="30" font-weight="700" fill="#2B1206">Claude</text><text x="574.0" y="217.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#3B1C0C">extrae los datos</text><text x="574.0" y="243.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#3B1C0C">y los ordena</text>
+<line x1="730" y1="185" x2="800" y2="185" stroke="#B1552F" stroke-width="3" marker-end="url(#a1)"/>
+<rect x="810" y="90" width="330" height="190" rx="12" fill="#151F35" stroke="#0A7260" stroke-width="2.5"/><text x="975.0" y="186.0" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="26" font-weight="700" fill="#2BB39A">La ficha</text><text x="975.0" y="217.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#C9CED6">folio · partes · inmueble</text><text x="975.0" y="243.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#C9CED6">precio · faltantes</text><text x="975.0" y="269.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#C9CED6">lo que no cuadra</text>
+<line x1="1146" y1="185" x2="1216" y2="185" stroke="#B1552F" stroke-width="3" marker-end="url(#a1)"/>
+<rect x="1226" y="90" width="200" height="190" rx="12" fill="#fff" stroke="#151F35" stroke-width="2.5"/><text x="1326.0" y="186.0" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="26" font-weight="700" fill="#151F35">El formato</text><text x="1326.0" y="217.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#5D6A7D">Word · Excel</text><text x="1326.0" y="243.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#5D6A7D">portal</text>
+<line x1="1432" y1="185" x2="1480" y2="185" stroke="#0A7260" stroke-width="3" marker-end="url(#a1)"/>
+<rect x="1490" y="90" width="174" height="190" rx="12" fill="#fff" stroke="#0A7260" stroke-width="2.5"/><text x="1577.0" y="186.0" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="26" font-weight="700" fill="#0A7260">Usted</text><text x="1577.0" y="217.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#5D6A7D">revisa y</text><text x="1577.0" y="243.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#5D6A7D">firma</text>
+<text x="832" y="330" font-family="Inter,sans-serif" font-size="22" fill="#B1552F" font-weight="600">La ficha es el corazón: una vez hecha, llena cualquier formato.</text>
+<text x="832" y="364" font-family="Inter,sans-serif" font-size="20" fill="#5D6A7D">Hoja de datos, solicitud al RPP, aviso, recibo: los mismos datos, distinto papel.</text>
+</svg>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Haz una ficha con folio, partes, inmueble, precio y faltantes. Un renglón por dato y el documento de donde salió.</div>
+<p class="foot">Documentos → ficha → formato → usted</p>
+</section>
+<section data-note="Diez minutos. Que cada uno escriba en el chat de la llamada sus tres formatos más usados y cuántos minutos le toma cada uno. Tú los vas leyendo en voz alta. El que más se repita es el ejemplo de la segunda práctica. Guarda la lista: es la base del miércoles." id="cuales">
+<p class="eyebrow">Ahora ustedes</p>
+<span class="min">10 min</span>
+<h2>¿Qué llenan todos los días?</h2>
+<ol class="pasos"><li>Escriban en el chat sus <b>3 formatos</b> más usados</li><li>Junto a cada uno: <b>cuántos minutos</b> les toma hoy</li><li>Y en qué programa: Word, Excel, PDF, un portal</li></ol>
+<div class="code" style="margin-top:36px">Ej.: Hoja de datos de compraventa · 25 min · Word<br>&nbsp;&nbsp;&nbsp;&nbsp;Solicitud de certificado al RPP · 15 min · portal</div>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Te paso nuestros formatos y los minutos de cada uno. Ordénalos por horas al mes y dime cuál automatizar primero.</div>
+<p class="foot">Esa lista es la tarea de toda la semana</p>
+</section>
+<section data-note="Lo que tienen que ver: no inventa. Lo que no está, lo marca [FALTA]; lo que no cuadra entre dos documentos, lo avisa. La diferencia de superficie es el momento: ninguno la habría visto llenando a mano a las 7 de la noche." id="nivel1">
+<p class="eyebrow">Nivel 1 · Pegar y pedir</p>
+<h2>El expediente y el formato, juntos</h2>
+<svg viewBox="0 0 1664 380" style="width:100%;height:auto;margin-top:20px" role="img" aria-label="Se adjuntan a Claude el expediente y el formato en blanco; Claude devuelve el formato lleno, con faltantes marcados y diferencias avisadas"><defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B1552F"/></marker></defs>
+<rect x="0" y="10" width="420" height="330" rx="12" fill="#fff" stroke="#151F35" stroke-width="2.5"/>
+<text x="24" y="52" font-family="'League Spartan',sans-serif" font-size="25" font-weight="700" fill="#151F35">Ustedes adjuntan</text>
+<rect x="24" y="78" width="372" height="110" rx="8" fill="#F2EEE5"/><text x="44" y="118" font-family="Inter,sans-serif" font-size="21" font-weight="600" fill="#151F35">📎 El expediente</text><text x="44" y="150" font-family="Inter,sans-serif" font-size="18" fill="#5D6A7D">correo · predial · avalúo</text><text x="44" y="174" font-family="Inter,sans-serif" font-size="18" fill="#5D6A7D">(hoy: el ficticio)</text>
+<rect x="24" y="206" width="372" height="110" rx="8" fill="#F2EEE5"/><text x="44" y="246" font-family="Inter,sans-serif" font-size="21" font-weight="600" fill="#151F35">📎 Su formato en blanco</text><text x="44" y="278" font-family="Inter,sans-serif" font-size="18" fill="#5D6A7D">el Word que ya usan</text>
+<line x1="426" y1="175" x2="500" y2="175" stroke="#B1552F" stroke-width="3" marker-end="url(#a2)"/>
+<rect x="510" y="95" width="300" height="160" rx="12" fill="#D97757" stroke="#B1552F" stroke-width="2.5"/><text x="660.0" y="176.0" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="30" font-weight="700" fill="#2B1206">Claude</text><text x="660.0" y="207.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#3B1C0C">llena, marca</text><text x="660.0" y="233.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#3B1C0C">y avisa</text>
+<line x1="816" y1="175" x2="890" y2="175" stroke="#B1552F" stroke-width="3" marker-end="url(#a2)"/>
+<rect x="900" y="10" width="764" height="330" rx="12" fill="#fff" stroke="#0A7260" stroke-width="2.5"/>
+<text x="926" y="52" font-family="'League Spartan',sans-serif" font-size="25" font-weight="700" fill="#0A7260">Les regresa el formato lleno</text>
+<g font-family="Inter,sans-serif" font-size="20">
+<text x="926" y="100" fill="#5D6A7D">Vendedora</text><text x="1170" y="100" fill="#151F35" font-weight="600">Elena Martínez Solís</text>
+<line x1="926" y1="114" x2="1640" y2="114" stroke="#E2DED6"/>
+<text x="926" y="148" fill="#5D6A7D">Precio (letra)</text><text x="1170" y="148" fill="#151F35" font-weight="600">Dos millones trescientos cincuenta mil…</text>
+<line x1="926" y1="162" x2="1640" y2="162" stroke="#E2DED6"/>
+<rect x="916" y="172" width="736" height="44" rx="6" fill="#FBE9E1"/>
+<text x="926" y="202" fill="#5D6A7D">Superficie</text><text x="1170" y="202" fill="#B3261E" font-weight="700">⚠ 180 m² (predial) · 182 m² (avalúo)</text>
+<text x="926" y="250" fill="#5D6A7D">Régimen</text><text x="1170" y="250" fill="#B1552F" font-weight="700">[FALTA: acta de matrimonio]</text>
+<line x1="926" y1="264" x2="1640" y2="264" stroke="#E2DED6"/>
+<text x="926" y="302" fill="#5D6A7D">Faltantes</text><text x="1170" y="302" fill="#151F35">Certificado de libertad de gravamen</text>
+</g></svg>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Compara predial y avalúo: superficie, precio, nombres. Tabla: dato · predial · avalúo · ¿coincide?</div>
+<p class="foot">Lo que falta se marca · lo que no cuadra se avisa</p>
+</section>
+<section data-note="Comparte pantalla. Chat nuevo en Claude. Adjunta EXPEDIENTE-ficticio y FORMATO-hoja-de-datos. Pega el prompt tal cual. Cuando regrese el Word, ábrelo y señala la superficie y el [FALTA]. Luego pregunta: ¿quién detectó lo del INE por WhatsApp? Ésa es la regla de la casa." id="demo1" class="dark">
+<p class="eyebrow">En vivo · con el expediente ficticio</p>
+<h2>El prompt</h2>
+<div class="prompt">Adjunto un expediente y nuestro formato en blanco.
+Llena el formato <span class="c">sólo</span> con lo que dicen los documentos.
+- Lo que no esté: <span class="c">[FALTA: qué dato]</span>
+- Si dos documentos no coinciden: <span class="c">[NO CUADRA]</span> y di cuáles.
+- Precio en número y en letra, y que coincidan.
+Devuélveme el formato lleno en Word
+y abajo la lista de lo que falta para firmar.</div>
+<p class="foot">Demo · 8 min</p>
+</section>
+<section data-note="Veinte minutos. Si alguien trajo su propio formato en blanco, que lo use con el expediente ficticio: es el mejor ejercicio. Si no, el de la notaría. Pasa por cada uno: la pregunta es siempre la misma, ¿qué inventó? Si no inventó nada, ya está." id="practica1" class="alt">
+<p class="eyebrow">Ahora ustedes</p>
+<span class="min">20 min</span>
+<h2>Su formato, con el expediente ficticio</h2>
+<ol class="pasos"><li>Chat nuevo. Adjunten <b>EXPEDIENTE-ficticio</b> y <b>su formato en blanco</b> (o el nuestro)</li><li>Peguen el prompt de la hoja</li><li>Abran el Word que les regresa: ¿encontró la diferencia de superficie?</li><li>Si algo no les gusta, <b>díganselo a él</b>, no lo corrijan a mano</li></ol>
+<div class="px"><b>PROMPT DE EJEMPLO</b>El domicilio va siempre así: calle, número, colonia, municipio, estado. Vuelve a llenar el formato.</div>
+<p class="foot">La pregunta de siempre: ¿qué inventó?</p>
+</section>
+<section data-note="La pregunta que va a salir sola: ¿y con datos reales? Ésta es la respuesta. Para aprender, ficticio. Para redactar, corchetes. Para llenar de verdad, el nivel 2: Claude nunca ve los datos." id="datos">
+<p class="eyebrow">La regla de los datos</p>
+<h2>¿Y con expedientes reales?</h2>
+<svg viewBox="0 0 1664 310" style="width:100%;height:auto;margin-top:30px" role="img" aria-label="Tres caminos: datos ficticios van a Claude; datos con corchetes van a Claude; los datos reales se quedan en la ficha de Excel y Word llena la plantilla sin pasar por Claude"><defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B1552F"/></marker></defs>
+<rect x="0" y="10" width="500" height="170" rx="12" fill="#fff" stroke="#0A7260" stroke-width="2.5"/><text x="250.0" y="96.0" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="32" font-weight="700" fill="#0A7260">Para aprender</text><text x="250.0" y="127.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#5D6A7D">datos ficticios</text><text x="250.0" y="153.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#5D6A7D">van a Claude</text>
+<rect x="582" y="10" width="500" height="170" rx="12" fill="#fff" stroke="#B7791F" stroke-width="2.5"/><text x="832.0" y="96.0" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="32" font-weight="700" fill="#B7791F">Para redactar</text><text x="832.0" y="127.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#5D6A7D">[NOMBRE], [DOMICILIO]</text><text x="832.0" y="153.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#5D6A7D">van a Claude</text>
+<rect x="1164" y="10" width="500" height="170" rx="12" fill="#151F35" stroke="#151F35" stroke-width="2.5"/><text x="1414.0" y="96.0" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="32" font-weight="700" fill="#2BB39A">Para llenar de verdad</text><text x="1414.0" y="127.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#C9CED6">Claude hace la plantilla</text><text x="1414.0" y="153.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#C9CED6">los datos los pone Word</text>
+<text x="832" y="246" text-anchor="middle" font-family="Inter,sans-serif" font-size="30" fill="#151F35" font-weight="600">Claude ve <tspan fill="#B1552F">el formato</tspan>. Los datos de sus clientes se quedan <tspan fill="#0A7260">en la notaría</tspan>.</text>
+<text x="832" y="290" text-anchor="middle" font-family="Inter,sans-serif" font-size="23" fill="#B3261E">Identificaciones, CURP, RFC, datos bancarios: nunca a Claude, ni para llenar un formato.</text>
+</svg>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Redacta el aviso de firma con [NOMBRE] y [FECHA]. No uses ningún dato real.</div>
+<p class="foot">Lo que no sale de la notaría</p>
+</section>
+<section data-note="Aquí está la automatización de verdad, y no necesita nada nuevo: Word ya lo hace desde hace treinta años. Lo nuevo es que Claude les arma la plantilla en dos minutos. Los datos reales nunca salen de la computadora." id="nivel2" class="alt">
+<p class="eyebrow">Nivel 2 · Automatizar</p>
+<h2>Plantilla + ficha = todos los formatos</h2>
+<svg viewBox="0 0 1664 360" style="width:100%;height:auto;margin-top:18px" role="img" aria-label="Claude convierte el formato en una plantilla con campos; los datos se capturan en la ficha de Excel; Word combina plantilla y ficha y produce un formato lleno por cada renglón"><defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B1552F"/></marker></defs>
+<rect x="0" y="20" width="320" height="140" rx="12" fill="#fff" stroke="#151F35" stroke-width="2.5"/><text x="160.0" y="91.0" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="26" font-weight="700" fill="#151F35">Su formato</text><text x="160.0" y="122.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#5D6A7D">el Word de siempre</text>
+<line x1="326" y1="90" x2="396" y2="90" stroke="#B1552F" stroke-width="3" marker-end="url(#a4)"/>
+<rect x="406" y="20" width="320" height="140" rx="12" fill="#D97757" stroke="#B1552F" stroke-width="2.5"/><text x="566.0" y="91.0" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="26" font-weight="700" fill="#2B1206">Claude</text><text x="566.0" y="122.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#3B1C0C">lo vuelve plantilla</text><text x="566.0" y="148.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#3B1C0C">«VEND_NOMBRE»…</text>
+<rect x="0" y="200" width="726" height="140" rx="12" fill="#151F35" stroke="#0A7260" stroke-width="2.5"/><text x="363.0" y="271.0" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="26" font-weight="700" fill="#2BB39A">La ficha en Excel</text><text x="363.0" y="302.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#C9CED6">un renglón por expediente · la captura la hace la notaría</text>
+<line x1="732" y1="90" x2="880" y2="160" stroke="#B1552F" stroke-width="3" marker-end="url(#a4)"/><line x1="732" y1="270" x2="880" y2="200" stroke="#B1552F" stroke-width="3" marker-end="url(#a4)"/>
+<rect x="890" y="100" width="330" height="160" rx="12" fill="#fff" stroke="#2D6CDF" stroke-width="2.5"/><text x="1055.0" y="181.0" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="26" font-weight="700" fill="#2D6CDF">Word</text><text x="1055.0" y="212.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#5D6A7D">Combinar</text><text x="1055.0" y="238.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#5D6A7D">correspondencia</text>
+<line x1="1226" y1="180" x2="1296" y2="180" stroke="#0A7260" stroke-width="3" marker-end="url(#a4)"/>
+<rect x="1330" y="70" width="300" height="200" rx="10" fill="#fff" stroke="#0A7260" stroke-width="2"/>
+<rect x="1318" y="82" width="300" height="200" rx="10" fill="#fff" stroke="#0A7260" stroke-width="2"/>
+<rect x="1306" y="94" width="300" height="200" rx="10" fill="#fff" stroke="#0A7260" stroke-width="2.5"/>
+<text x="1456" y="180" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="30" font-weight="700" fill="#0A7260">20 formatos</text>
+<text x="1456" y="216" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#5D6A7D">uno por renglón, en un clic</text>
+</svg>
+<div class="px"><b>PROMPT DE EJEMPLO</b>¿Qué campos de este formato se repiten en la solicitud al RPP? Dame la lista para usar una sola ficha.</div>
+<p class="foot">Claude hace la plantilla · Word pone los datos</p>
+</section>
+<section data-note="Dos partes. Primero en Claude: adjunta FORMATO-hoja-de-datos y pide la plantilla con el prompt. Luego en Word: abre PLANTILLA-con-campos, Correspondencia, Iniciar combinación, Seleccionar destinatarios, FICHA-expedientes.xlsx, Finalizar y combinar. Que vean salir tres hojas llenas. Si Word se pone difícil, no lo pelees: enseña el resultado ya hecho." id="demo2" class="dark">
+<p class="eyebrow">En vivo · Claude y luego Word</p>
+<h2>De formato a plantilla</h2>
+<div class="prompt">Convierte este formato en una plantilla para
+Combinar correspondencia de Word:
+- Cada dato variable, un campo <span class="c">«NOMBRE_EN_MAYUSCULAS»</span>
+- Dame también la ficha de Excel con una columna
+  por campo, en el mismo orden, sin datos.</div>
+<div class="code" style="margin-top:28px;font-size:24px">Word » <span class="c">Correspondencia</span> » Iniciar combinación » Seleccionar destinatarios » <span class="c">FICHA-expedientes.xlsx</span> » Finalizar y combinar</div>
+<p class="foot">Demo · 10 min</p>
+</section>
+<section data-note="Es lo mismo que la secretaria de la sesión pasada, para formatos. Una vez armado, nadie vuelve a explicar las reglas. Si sólo hay tiempo para uno, que sea con su formato más usado de la lista del principio." id="nivel3">
+<p class="eyebrow">Nivel 3 · Que no haya que explicar dos veces</p>
+<h2>Un Proyecto con sus formatos</h2>
+<svg viewBox="0 0 1664 300" style="width:100%;height:auto;margin-top:18px" role="img" aria-label="Un Proyecto en Claude con instrucciones, formatos en blanco, machotes y lista de requisitos; cada día sólo se pega lo nuevo"><defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B1552F"/></marker></defs>
+<rect x="0" y="10" width="1000" height="280" rx="14" fill="#F2EEE5" stroke="#B1552F" stroke-width="2.5" stroke-dasharray="9 6"/>
+<text x="28" y="50" font-family="'League Spartan',sans-serif" font-size="24" font-weight="700" fill="#B1552F" letter-spacing="2">PROYECTO «N31 · FORMULARIOS»</text>
+<rect x="28" y="76" width="300" height="190" rx="12" fill="#fff" stroke="#151F35" stroke-width="2.5"/><text x="178.0" y="172.0" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="26" font-weight="700" fill="#151F35">Instrucciones</text><text x="178.0" y="203.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#5D6A7D">cómo llenar</text><text x="178.0" y="229.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#5D6A7D">[FALTA] · [NO CUADRA]</text><text x="178.0" y="255.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#5D6A7D">nunca inventar</text>
+<rect x="350" y="76" width="300" height="190" rx="12" fill="#fff" stroke="#151F35" stroke-width="2.5"/><text x="500.0" y="172.0" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="26" font-weight="700" fill="#151F35">Formatos</text><text x="500.0" y="203.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#5D6A7D">en blanco</text><text x="500.0" y="229.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#5D6A7D">y plantillas</text>
+<rect x="672" y="76" width="300" height="190" rx="12" fill="#fff" stroke="#151F35" stroke-width="2.5"/><text x="822.0" y="172.0" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="26" font-weight="700" fill="#151F35">Listas</text><text x="822.0" y="203.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#5D6A7D">requisitos por</text><text x="822.0" y="229.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#5D6A7D">trámite</text>
+<line x1="1006" y1="150" x2="1080" y2="150" stroke="#B1552F" stroke-width="3" marker-end="url(#a5)"/>
+<rect x="1090" y="60" width="574" height="180" rx="12" fill="#D97757" stroke="#B1552F" stroke-width="2.5"/><text x="1377.0" y="151.0" text-anchor="middle" font-family="'League Spartan',sans-serif" font-size="30" font-weight="700" fill="#2B1206">Cada día</text><text x="1377.0" y="182.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#3B1C0C">sólo pegan lo nuevo</text><text x="1377.0" y="208.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" fill="#3B1C0C">«llena la hoja de datos»</text>
+</svg>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Llena la hoja de datos con lo que te pego. Marca [FALTA] y [NO CUADRA]. Al final, lo que falta para firmar.</div>
+<p class="foot">Se arma una vez</p>
+</section>
+<section data-note="Veinticinco minutos, no se recorta. Cada quien con su formato más usado. A los 12 minutos, que prueben con el expediente ficticio. Al final, dos voluntarios enseñan su resultado en pantalla." id="practica2" class="alt">
+<p class="eyebrow">Ahora ustedes</p>
+<span class="min">25 min</span>
+<h2>Su Proyecto «N31 · Formularios»</h2>
+<ol class="pasos"><li>Creen el Proyecto y peguen las instrucciones de la hoja</li><li>Suban <b>su formato más usado</b>, en blanco</li><li>Pídanle la plantilla con campos y la ficha de Excel</li><li>Pruébenlo con el expediente ficticio: <b>«llena la hoja de datos»</b></li></ol>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Hazme la plantilla de este formato con campos «EN_MAYÚSCULAS» y la ficha de Excel con las mismas columnas.</div>
+<p class="foot">Dos voluntarios lo enseñan al final</p>
+</section>
+<section data-note="Cierra con el número: cuántos minutos les tomaba y cuántos ahora. Y la tarea, que es la entrada del miércoles. Menciona el plan de la semana." id="cierre">
+<p class="eyebrow">Cierre</p>
+<h2>Lo que queda hoy</h2>
+<div class="cards">
+<div class="card good"><p class="k">En Claude</p><h3>Proyecto «Formularios»</h3><p>Con su formato más usado y las reglas: no inventa, marca lo que falta, avisa lo que no cuadra.</p></div>
+<div class="card"><p class="k">En la computadora</p><h3>Plantilla + ficha</h3><p>Los datos reales se capturan una vez y Word llena todos los formatos.</p></div>
+<div class="card"><p class="k">Mañana</p><h3>Lo que entra</h3><p>Correo y WhatsApp al expediente y al seguimiento. El miércoles: que se haga solo.</p></div>
+</div>
+<p class="lead"><b>La tarea:</b> usen el Proyecto con <b>un expediente real</b> mañana (con la ficha, no pegando datos) y anoten <b>cuántos minutos</b> les tomó.</p>
+<div class="px"><b>PROMPT DE EJEMPLO</b>¿Qué le falta al expediente 2026-0158 para firmar, según nuestra lista de requisitos de compraventa?</div>
+<p class="foot">Antes · después</p>
+</section>
+</div>
+<div id="bar">
+ <button id="prev">←</button><span id="num"><b>01</b> / 14</span><button id="next">→</button>
+ <span style="flex:1"></span>
+ <button id="rbtn">&#8635; Repetir</button><button id="abtn">Animaci&oacute;n</button><button id="nbtn">Notas</button><button id="fbtn">Pantalla completa</button>
+ <a href="sesion-04.pdf" download style="color:#8A94A6;text-decoration:none;border:1px solid #2E3A52;border-radius:99px;padding:7px 14px">PDF &#8595;</a>
+ <span style="opacity:.6">← → · F · N · R</span>
+</div>
+<div id="notes"></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],stage=document.getElementById('stage'),
+ num=document.getElementById('num'),notes=document.getElementById('notes');
+let i=0;
+function fit(){const s=Math.min(innerWidth/1920,(innerHeight-46)/1080);
+ stage.style.transform='scale('+s+')';
+ stage.style.left=((innerWidth-1920*s)/2)+'px';
+ stage.style.top=Math.max(0,((innerHeight-46-1080*s)/2))+'px';}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));
+ S.forEach((s,k)=>s.classList.remove('on'));
+ void S[i].offsetWidth; S[i].classList.add('on');
+ num.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b> / '+String(S.length).padStart(2,'0');
+ notes.textContent=S[i].dataset.note||'(sin notas)';
+ try{location.hash='slide='+(i+1);}catch(e){}}
+addEventListener('resize',fit);
+document.getElementById('prev').onclick=()=>go(i-1);
+document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('nbtn').onclick=()=>notes.classList.toggle('on');
+document.getElementById('fbtn').onclick=full;
+document.getElementById('rbtn').onclick=()=>go(i);
+document.getElementById('abtn').onclick=e=>{document.body.classList.toggle('sin-anim');
+ e.target.style.color=document.body.classList.contains('sin-anim')?'#8A94A6':'#D97757';};
+function full(){if(document.fullscreenElement)document.exitFullscreen();
+ else document.documentElement.requestFullscreen();}
+document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('full',!!document.fullscreenElement);setTimeout(fit,80);});
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(i+1);}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1);}
+ else if(e.key==='Home'){go(0);} else if(e.key==='End'){go(S.length-1);}
+ else if(e.key==='f'||e.key==='F'){full();}
+ else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on');}
+ else if(e.key==='r'||e.key==='R'){go(i);}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+ if(e.target.closest('a,button'))return; go(i+1);});
+addEventListener('hashchange',()=>{const m=/^#slide=(\d+)$/.exec(location.hash);
+ if(m&&parseInt(m[1])-1!==i)go(parseInt(m[1])-1);});
+let tx=null;
+addEventListener('touchstart',e=>tx=e.changedTouches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;
+ if(Math.abs(dx)>50)go(dx<0?i+1:i-1);tx=null;},{passive:true});
+const h=/^#slide=(\d+)$/.exec(location.hash);
+fit();go(h?parseInt(h[1])-1:0);
+</script></body></html>

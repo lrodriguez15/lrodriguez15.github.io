@@ -54,23 +54,23 @@
 
     <header class="hero">
       <p class="hero-eyebrow">Workshop de IA &nbsp;/&nbsp; Sesi&oacute;n 03</p>
-      <h1>WhatsApp:<br/>plantillas y avisos</h1>
-      <p class="hero-sub">WhatsApp no se conecta a la IA como se conect&oacute; el correo &mdash; desde enero de 2026 Meta
-      proh&iacute;be los asistentes de prop&oacute;sito general en su plataforma. As&iacute; que esta sesi&oacute;n va al rev&eacute;s:
-      la IA escribe los textos afuera, WhatsApp los guarda y los dispara, y la persona los manda.
-      Con las cinco plantillas de la notar&iacute;a, el criterio de qu&eacute; no sale de WhatsApp, y lo que de
-      verdad cuesta automatizar el aviso al cliente.</p>
+      <h1>Conectar WhatsApp<br/>y ponerle IA</h1>
+      <p class="hero-sub">WhatsApp conectado a Claude, explicado con diagramas y funcionando en vivo: lo que manda el
+      cliente cae en su expediente. Luego Claude se pone a trabajar sobre eso: resume, revisa documentos, clasifica y
+      propone la respuesta, que siempre manda una persona. Y cada quien arma su secretaria en un Proyecto.</p>
     </header>
 
-    <p class="clase-meta">Notar&iacute;a 31 &middot; Helgen Technologies &middot; 29 diapositivas &middot; animada</p>
+    <p class="clase-meta">Notar&iacute;a 31 &middot; Helgen Technologies &middot; 16 diapositivas &middot; animada</p>
 
     <div class="clase-acc">
       <a class="pri" href="slides-03.html" target="_blank" rel="noopener">Pantalla completa &#8599;</a>
       <a href="sesion-03.pdf" download>Descargar PDF &#8595;</a>
-      <a href="../files/notaria31/plantillas-notaria.pdf">Las cinco plantillas &#8595;</a>
+      <a class="pri" href="slides-03-conexion.html" target="_blank" rel="noopener">Paso a paso: conectar WhatsApp en Windows &#8599;</a>
+      <a href="sesion-03-conexion.pdf" download>Paso a paso en PDF &#8595;</a>
+      <a href="../files/notaria31/proyecto-recepcion.pdf">La secretaria: Proyecto Recepci&oacute;n &#8595;</a>
+      <a href="../files/notaria31/personajes-por-puesto.pdf">Personajes por puesto &#8595;</a>
+      <a href="../files/notaria31/reglas-de-la-casa.pdf">Reglas de la casa &#8595;</a>
       <a href="../files/notaria31/guia-whatsapp-business.pdf">Gu&iacute;a de WhatsApp Business &#8595;</a>
-      <a href="../files/notaria31/automatizar-hacia-whatsapp.pdf">Automatizar, con precios &#8595;</a>
-      <a href="../files/notaria31/anexo-conectar-api.pdf">Anexo t&eacute;cnico: conectar la API &#8595;</a>
     </div>
 
     <div class="mazo">
@@ -78,64 +78,73 @@
     </div>
     <p class="mazo-pie">Usa &larr; &rarr; o haz clic sobre la diapositiva para avanzar. <b>F</b> abre pantalla completa, <b>N</b> ense&ntilde;a las notas, <b>R</b> repite la animaci&oacute;n.</p>
 
+
+    <div class="section-head">
+      <h2>C&oacute;mo se pide bien</h2>
+      <p class="section-note">La estructura que usamos en todas las diapositivas. Cada una trae un prompt de ejemplo.</p>
+    </div>
+    <ul>
+      <li><b>Rol</b>: qui&eacute;n es Claude. &laquo;Eres la secretaria de recepci&oacute;n de la Notar&iacute;a 31.&raquo;</li>
+      <li><b>Contexto</b>: qu&eacute; le pasan y para qu&eacute;. &laquo;Te pego un mensaje de WhatsApp de un cliente.&raquo;</li>
+      <li><b>Tarea</b>: qu&eacute; tiene que hacer, con un verbo. &laquo;Prop&oacute;n la respuesta.&raquo;</li>
+      <li><b>Reglas</b>: qu&eacute; nunca hace. &laquo;Si no sabes un dato, escribe [FALTA]. No mandes nada.&raquo;</li>
+      <li><b>Formato</b>: c&oacute;mo lo quieren de regreso. &laquo;M&aacute;ximo 5 renglones, de usted.&raquo;</li>
+      <li><b>Ejemplo</b>: uno bueno, para que lo copie.</li>
+    </ul>
+    <pre><code>ROL Eres la secretaria de recepci&oacute;n de la Notar&iacute;a 31 de Veracruz.
+CONTEXTO Te pego un mensaje de WhatsApp de un cliente.
+TAREA Prop&oacute;n la respuesta.
+REGLAS De usted. S&oacute;lo datos del Proyecto. Lo que no sepas: [FALTA]. No mandes nada.
+FORMATO M&aacute;ximo 5 renglones. Al final: ETIQUETA y PROSPECTO s&iacute;/no.
+EJEMPLO &laquo;Buen d&iacute;a. Con gusto le informamos los requisitos&hellip;&raquo;</code></pre>
+    <p>Datos reales de clientes no van en el prompt: para aprender, datos ficticios; para redactar, corchetes como [CLIENTE] o [FOLIO]. Identificaciones, nunca.</p>
+
     <div class="section-head">
       <h2>Contenido</h2>
       <p class="section-note">Cada tema abre la presentaci&oacute;n en esa diapositiva.</p>
     </div>
 
-      <p class="ix-grupo">APERTURA Y DIAGNÓSTICO</p>
-      <a class="ix" href="slides-03.html#slide=1"><span class="ix-n">01</span><span class="ix-t">WhatsApp: plantillas y avisos</span></a>
-      <a class="ix" href="slides-03.html#slide=2"><span class="ix-n">02</span><span class="ix-t">Lo que sale hoy</span></a>
-      <a class="ix" href="slides-03.html#slide=3"><span class="ix-n">03</span><span class="ix-t">¿Contestaron tres correos?</span></a>
-      <a class="ix" href="slides-03.html#slide=4"><span class="ix-n">04</span><span class="ix-t">¿Qué cuenta tienes?</span></a>
-      <a class="ix" href="slides-03.html#slide=5"><span class="ix-n">05</span><span class="ix-t">Esta sesión es al revés</span></a>
-      <a class="ix" href="slides-03.html#slide=6"><span class="ix-n">06</span><span class="ix-t">La IA escribe, WhatsApp dispara, tú mandas</span></a>
-      <p class="ix-grupo">LA CUENTA DE LA NOTARÍA</p>
-      <a class="ix" href="slides-03.html#slide=7"><span class="ix-n">07</span><span class="ix-t">Normal y Business</span></a>
-      <a class="ix" href="slides-03.html#slide=8"><span class="ix-n">08</span><span class="ix-t">Convertir a Business</span></a>
-      <a class="ix" href="slides-03.html#slide=9"><span class="ix-n">09</span><span class="ix-t">¿Al número de la notaría o al celular de cada quien?</span></a>
-      <p class="ix-grupo">EL CONCEPTO: LA VENTANA DE 24 HORAS</p>
-      <a class="ix" href="slides-03.html#slide=10"><span class="ix-n">10</span><span class="ix-t">La ventana de 24 horas</span></a>
-      <a class="ix" href="slides-03.html#slide=11"><span class="ix-n">11</span><span class="ix-t">«Su escritura está lista» llega tres semanas después</span></a>
-      <p class="ix-grupo">LAS PLANTILLAS</p>
-      <a class="ix" href="slides-03.html#slide=12"><span class="ix-n">12</span><span class="ix-t">Las cinco plantillas</span></a>
-      <a class="ix" href="slides-03.html#slide=13"><span class="ix-n">13</span><span class="ix-t">Mismo contenido, distinto tono</span></a>
-      <a class="ix" href="slides-03.html#slide=14"><span class="ix-n">14</span><span class="ix-t">Acuse de documentos</span></a>
-      <a class="ix" href="slides-03.html#slide=15"><span class="ix-n">15</span><span class="ix-t">Cinco reglas de una plantilla</span></a>
-      <a class="ix" href="slides-03.html#slide=16"><span class="ix-n">16</span><span class="ix-t">De tres mensajes a una plantilla</span></a>
-      <a class="ix" href="slides-03.html#slide=17"><span class="ix-n">17</span><span class="ix-t">Respuestas rápidas</span></a>
-      <a class="ix" href="slides-03.html#slide=18"><span class="ix-n">18</span><span class="ix-t">Tus dos plantillas</span></a>
-      <p class="ix-grupo">ORDEN Y CRITERIO</p>
-      <a class="ix" href="slides-03.html#slide=19"><span class="ix-n">19</span><span class="ix-t">Seis etiquetas, a mano</span></a>
-      <a class="ix" href="slides-03.html#slide=20"><span class="ix-n">20</span><span class="ix-t">Listas de difusión: tres trampas</span></a>
-      <a class="ix" href="slides-03.html#slide=21"><span class="ix-n">21</span><span class="ix-t">Lo que no sale de WhatsApp</span></a>
-      <p class="ix-grupo">AUTOMATIZAR DE VERDAD</p>
-      <a class="ix" href="slides-03.html#slide=22"><span class="ix-n">22</span><span class="ix-t">Que se guarden solos</span></a>
-      <a class="ix" href="slides-03.html#slide=23"><span class="ix-n">23</span><span class="ix-t">Correo y WhatsApp no se conectan igual &mdash; diagrama</span></a>
-      <a class="ix" href="slides-03.html#slide=24"><span class="ix-n">24</span><span class="ix-t">Cuatro etapas, de la foto al expediente &mdash; diagrama</span></a>
-      <a class="ix" href="slides-03.html#slide=25"><span class="ix-n">25</span><span class="ix-t">La demo en vivo: lo que van a ver</span></a>
-      <a class="ix" href="slides-03.html#slide=26"><span class="ix-n">26</span><span class="ix-t">$31 pesos: lo que de verdad cuesta</span></a>
-      <a class="ix" href="slides-03.html#slide=27"><span class="ix-n">27</span><span class="ix-t">Siete preguntas para un proveedor</span></a>
+      <p class="ix-grupo">APERTURA</p>
+      <a class="ix" href="slides-03.html#slide=1"><span class="ix-n">01</span><span class="ix-t">Conectar WhatsApp</span></a>
+      <a class="ix" href="slides-03.html#slide=2"><span class="ix-n">02</span><span class="ix-t">WhatsApp, conectado a Claude</span></a>
+      <a class="ix" href="slides-03.html#slide=3"><span class="ix-n">03</span><span class="ix-t">Cómo se pide bien: la estructura de un prompt</span></a>
+      <p class="ix-grupo">CONECTAR: CORREO Y WHATSAPP</p>
+      <a class="ix" href="slides-03.html#slide=4"><span class="ix-n">04</span><span class="ix-t">Qué quiere decir conectar &mdash; diagrama</span></a>
+      <a class="ix" href="slides-03.html#slide=5"><span class="ix-n">05</span><span class="ix-t">Es el mismo dibujo &mdash; diagrama</span></a>
+      <a class="ix" href="slides-03.html#slide=6"><span class="ix-n">06</span><span class="ix-t">Del correo a la carpeta del expediente &mdash; diagrama</span></a>
+      <a class="ix" href="slides-03.html#slide=7"><span class="ix-n">07</span><span class="ix-t">Del chat al expediente, y al seguimiento &mdash; diagrama</span></a>
+      <p class="ix-grupo">LA CONEXIÓN, EN VIVO</p>
+      <a class="ix" href="slides-03.html#slide=8"><span class="ix-n">08</span><span class="ix-t">Cuatro etapas &mdash; diagrama</span></a>
+      <a class="ix" href="slides-03.html#slide=9"><span class="ix-n">09</span><span class="ix-t">Lo que van a ver</span></a>
+      <p class="ix-grupo">AHORA, CLAUDE TRABAJA</p>
+      <a class="ix" href="slides-03.html#slide=10"><span class="ix-n">10</span><span class="ix-t">De WhatsApp a la IA, y de vuelta &mdash; diagrama</span></a>
+      <a class="ix" href="slides-03.html#slide=11"><span class="ix-n">11</span><span class="ix-t">Cuatro trabajos para la IA &mdash; diagrama</span></a>
+      <a class="ix" href="slides-03.html#slide=12"><span class="ix-n">12</span><span class="ix-t">La secretaria que no inventa</span></a>
+      <p class="ix-grupo">AHORA USTEDES</p>
+      <a class="ix" href="slides-03.html#slide=13"><span class="ix-n">13</span><span class="ix-t">Su secretaria, con sus mensajes</span></a>
+      <a class="ix" href="slides-03.html#slide=14"><span class="ix-n">14</span><span class="ix-t">Cada quien, su asistente</span></a>
       <p class="ix-grupo">CIERRE</p>
-      <a class="ix" href="slides-03.html#slide=28"><span class="ix-n">28</span><span class="ix-t">Lo que queda hoy</span></a>
-      <a class="ix" href="slides-03.html#slide=29"><span class="ix-n">29</span><span class="ix-t">La agenda y los recordatorios</span></a>
+      <a class="ix" href="slides-03.html#slide=15"><span class="ix-n">15</span><span class="ix-t">Lo que queda hoy</span></a>
+      <a class="ix" href="slides-03.html#slide=16"><span class="ix-n">16</span><span class="ix-t">Mañana: que se haga solo</span></a>
 
     <div class="section-head">
       <h2>Lo que se lleva el participante</h2>
     </div>
     <ul>
-      <li>Las <b>cinco plantillas de la notar&iacute;a</b>, cada una en versi&oacute;n WhatsApp y versi&oacute;n correo</li>
-      <li>Dos plantillas propias, sacadas de sus mensajes reales y cargadas como respuesta r&aacute;pida</li>
-      <li>La cuenta de WhatsApp Business montada, con perfil, atajos y las seis etiquetas</li>
-      <li>El criterio de qu&eacute; no sale de WhatsApp &mdash; el canal por donde m&aacute;s dato sensible entra</li>
-      <li>Lo que cuesta automatizar los avisos, y siete preguntas para hacerle a quien se lo ofrezca</li>
-      <li>Y, en el anexo t&eacute;cnico, c&oacute;mo se conecta de verdad la API para que los documentos que
-      llegan por WhatsApp se guarden solos en el expediente &mdash; con el programa que lo hace</li>
+      <li>Qu&eacute; quiere decir <b>conectar</b>: el mismo dibujo del correo, y c&oacute;mo entra WhatsApp</li>
+      <li>C&oacute;mo queda ordenado lo que llega: <b>carpeta por expediente</b>, nombres por fecha y tipo, &iacute;ndice</li>
+      <li>La demo en vivo: una foto mandada por WhatsApp que aparece guardada en su expediente</li>
+      <li>Los <b>cuatro trabajos</b> para la IA: resumir, revisar documentos, clasificar y proponer la respuesta</li>
+      <li>El Proyecto <b>&laquo;N31 &middot; Recepci&oacute;n&raquo;</b>: la secretaria que no inventa y nunca contesta sola</li>
+      <li>Un <b>personaje por puesto</b>, del titular al archivo, listo para copiar</li>
+      <li>El <b>paso a paso</b> para conectar WhatsApp en Windows. La conexi&oacute;n real no se hace en grupo:
+      son <b>unas 2 horas con cada responsable</b>, por separado, con su tel&eacute;fono y su computadora</li>
     </ul>
 
     <div class="clase-acc" style="margin-top:2rem">
       <a href="sesion-02.html">&larr; Sesi&oacute;n 02</a>
       <a href="../notaria31.html">Temario del curso</a>
+      <a href="sesion-04.html">Sesi&oacute;n 04 &rarr;</a>
     </div>
   </main>
 

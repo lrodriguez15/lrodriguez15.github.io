@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Conectar WhatsApp paso a paso · Notaría 31</title>
+<meta name="description" content="Presentación de la sesión 3 del Workshop de IA para la Notaría 31: WhatsApp Business, las cinco plantillas de la notaría y cómo se automatiza el aviso al cliente."/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap"/>
+<style>
+:root{
+  --ink:#151F35; --paper:#F7F5F0; --paper2:#EEEAE0;
+  --orange:#D97757; --orange-dk:#B1552F; --teal:#0A7260; --teal-br:#0AC5A8;
+  --body:#4A5568; --body-dk:#C3CCDA;
+}
+section{background:var(--paper);color:var(--ink);font-family:'Inter',Arial,sans-serif;padding:128px}
+section.dark{background:var(--ink);color:var(--paper)}
+section.alt{background:var(--paper2)}
+section.accent{background:var(--orange);color:#1B1008}
+h1,h2,h3{font-family:'League Spartan','Trebuchet MS',sans-serif;margin:0}
+h1{font-size:104px;font-weight:800;line-height:1.02;letter-spacing:-.03em}
+h2{font-size:64px;font-weight:700;line-height:1.08;letter-spacing:-.025em}
+h3{font-size:34px;font-weight:600;line-height:1.2}
+p{margin:0;font-size:30px;line-height:1.5;color:var(--body)}
+section.dark p{color:var(--body-dk)}
+section.accent p{color:#3B1C0C}
+.eyebrow{font-size:24px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-dk);margin:0 0 28px}
+section.dark .eyebrow{color:var(--orange)}
+section.accent .eyebrow{color:#5C2A12}
+.rule{width:96px;height:8px;background:var(--orange);border-radius:4px;margin:32px 0 40px}
+.lead{font-size:38px;line-height:1.4;max-width:1300px;margin-top:36px}
+.foot{position:absolute;left:128px;bottom:64px;font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:#6B7280}
+section.dark .foot{color:#8A94A6}
+section.accent .foot{color:#5C2A12}
+ul{margin:36px 0 0;padding-left:40px}
+li{font-size:30px;line-height:1.45;color:var(--body);margin-bottom:20px}
+section.dark li{color:var(--body-dk)}
+li::marker{color:var(--orange)}
+table{width:100%;border-collapse:collapse;margin-top:40px}
+th{font-family:'League Spartan',sans-serif;font-size:22px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);text-align:left;padding:0 20px 18px 0;border-bottom:3px solid var(--ink)}
+section.dark th{color:var(--teal-br);border-bottom-color:var(--paper)}
+td{font-size:27px;line-height:1.35;color:var(--ink);padding:20px 20px 20px 0;border-bottom:1px solid #D6D0C4;vertical-align:top}
+section.dark td{color:var(--paper);border-bottom-color:#2E3A52}
+td.n{font-family:'League Spartan',sans-serif;font-weight:700;color:var(--orange-dk);width:70px}
+section.dark td.n{color:var(--orange)}
+td.q{color:var(--body);font-size:25px}
+section.dark td.q{color:var(--body-dk)}
+.cards{display:flex;gap:28px;margin-top:48px}
+.card{flex:1;background:#FFFEFB;border:1px solid #DED8CA;border-left:7px solid var(--orange);border-radius:8px;padding:36px 32px}
+section.dark .card{background:#1B2540;border-color:#2E3A52;border-left-color:var(--orange)}
+.card .k{font-size:22px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 16px}
+section.dark .card .k{color:var(--teal-br)}
+.card p{font-size:25px;line-height:1.4;margin-top:14px}
+.big{font-size:150px;font-weight:800;font-family:'League Spartan',sans-serif;line-height:1;letter-spacing:-.04em;color:var(--orange)}
+.statement{font-size:76px;font-weight:800;font-family:'League Spartan',sans-serif;line-height:1.1;letter-spacing:-.03em;max-width:1500px}
+.code{background:#1B2540;color:#E7E2DA;border-radius:10px;padding:32px 36px;font-family:'Courier New',monospace;font-size:25px;line-height:1.5;margin-top:32px}
+.code .c{color:var(--teal-br)}
+.bad{border-left:7px solid #B3261E}
+.good{border-left:7px solid var(--teal)}
+.tag{display:inline-block;font-size:21px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:99px;padding:8px 22px;border:2px solid var(--teal);color:var(--teal)}
+
+/* Retrato del instructor */
+.retrato{display:flex;gap:56px;align-items:center;margin-top:44px}
+.retrato img{width:420px;height:420px;object-fit:cover;border-radius:12px;flex:0 0 auto;
+  box-shadow:0 24px 60px -28px rgba(0,0,0,.7)}
+.retrato .bio{flex:1}
+.retrato .bio p{font-size:28px;line-height:1.5;margin-bottom:18px}
+.retrato .credenciales{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.retrato .credenciales span{font-family:'League Spartan',sans-serif;font-size:21px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;border:2px solid var(--teal);color:var(--teal);
+  border-radius:99px;padding:8px 20px}
+section.dark .retrato .credenciales span{border-color:var(--teal-br);color:var(--teal-br)}
+
+
+/* ── Entradas animadas: cada diapositiva arma sus piezas al llegar ───────── */
+@keyframes sube{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes entra{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes crece{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:none}}
+#stage>section.on>*{animation:sube .52s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on>*:nth-child(1){animation-delay:.04s}
+#stage>section.on>*:nth-child(2){animation-delay:.13s}
+#stage>section.on>*:nth-child(3){animation-delay:.21s}
+#stage>section.on>*:nth-child(4){animation-delay:.29s}
+#stage>section.on>*:nth-child(5){animation-delay:.36s}
+#stage>section.on>*:nth-child(6){animation-delay:.43s}
+#stage>section.on>*:nth-child(n+7){animation-delay:.5s}
+#stage>section.on .rule{animation:crece .5s cubic-bezier(.2,.75,.3,1) both .22s;transform-origin:left}
+#stage>section.on .cards>*{animation:sube .5s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on .cards>*:nth-child(1){animation-delay:.34s}
+#stage>section.on .cards>*:nth-child(2){animation-delay:.45s}
+#stage>section.on .cards>*:nth-child(3){animation-delay:.56s}
+#stage>section.on .cards>*:nth-child(4){animation-delay:.67s}
+#stage>section.on table tr{animation:entra .42s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on table tr:nth-child(1){animation-delay:.3s}
+#stage>section.on table tr:nth-child(2){animation-delay:.39s}
+#stage>section.on table tr:nth-child(3){animation-delay:.48s}
+#stage>section.on table tr:nth-child(4){animation-delay:.57s}
+#stage>section.on table tr:nth-child(5){animation-delay:.66s}
+#stage>section.on table tr:nth-child(6){animation-delay:.75s}
+#stage>section.on table tr:nth-child(n+7){animation-delay:.82s}
+#stage>section.on ul>li{animation:entra .42s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on ul>li:nth-child(1){animation-delay:.32s}
+#stage>section.on ul>li:nth-child(2){animation-delay:.41s}
+#stage>section.on ul>li:nth-child(3){animation-delay:.5s}
+#stage>section.on ul>li:nth-child(4){animation-delay:.59s}
+#stage>section.on ul>li:nth-child(n+5){animation-delay:.67s}
+body.sin-anim #stage *{animation:none !important}
+@media (prefers-reduced-motion: reduce){#stage *{animation:none !important}}
+
+html,body{margin:0;padding:0;background:#0b1220;height:100%;overflow:hidden}
+#stage{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:top left}
+#stage>section{box-sizing:border-box;position:absolute;inset:0;display:none;width:1920px;height:1080px;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;
+ padding:10px 16px;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);z-index:10;
+ font-family:'League Spartan',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8A94A6}
+#bar button{font:inherit;background:transparent;color:#8A94A6;border:1px solid #2E3A52;
+ border-radius:99px;padding:7px 14px;cursor:pointer}
+#bar button:hover{color:#D97757;border-color:#D97757}
+#num b{color:#D97757}
+#notes{position:fixed;right:0;bottom:46px;width:30%;max-height:40%;overflow:auto;display:none;
+ background:rgba(21,31,53,.97);color:#CDD5E2;padding:18px 20px;font-family:Inter,sans-serif;
+ font-size:14px;line-height:1.55;border-left:3px solid #D97757;z-index:11}
+#notes.on{display:block}
+body.full #bar{opacity:0;transition:opacity .3s} body.full #bar:hover{opacity:1}
+.min{display:inline-block;font-family:'League Spartan',sans-serif;font-weight:800;font-size:26px;letter-spacing:.08em;background:var(--orange);color:#1B1008;border-radius:99px;padding:8px 22px;margin-bottom:24px}
+ol.pasos{margin:40px 0 0;padding-left:48px}
+ol.pasos li{font-size:32px;margin-bottom:22px;color:var(--ink)}
+ol.pasos li::marker{font-family:'League Spartan',sans-serif;font-weight:800;color:var(--orange)}
+.hl{background:rgba(179,38,30,.25);border-bottom:3px solid #E5484D;padding:0 4px}
+.mk{color:var(--teal-br);font-weight:600}
+.box{font-family:Inter,sans-serif}
+.prompt{background:#1B2540;color:#E7E2DA;border-radius:10px;padding:26px 32px;font-family:'JetBrains Mono',monospace;font-size:23px;line-height:1.5;margin-top:26px;white-space:pre-wrap}
+.prompt .c{color:#2BB39A}
+.px{position:absolute;left:128px;right:128px;bottom:118px;background:#FFFEFB;border:2px solid #0A7260;border-radius:10px;padding:14px 22px 14px 22px;font-family:'JetBrains Mono',monospace;font-size:21px;line-height:1.45;color:#151F35}
+.px b{font-family:'League Spartan',sans-serif;font-size:16px;letter-spacing:.14em;color:#0A7260;display:block;margin-bottom:4px}
+section.dark .px{background:#1B2540;color:#E7E2DA;border-color:#2BB39A}section.dark .px b{color:#2BB39A}
+.parts{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;margin-top:26px}
+.parts ol{margin:0;padding-left:0;list-style:none}.parts li{font-size:24px;margin-bottom:14px;color:#28313F}
+.parts li b{display:inline-block;min-width:150px;font-family:'League Spartan',sans-serif;color:var(--orange);font-size:24px}
+.prompt .r{color:#F2B79F;font-weight:700}
+
+.paso{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;margin-top:30px;align-items:start}
+.paso ol.pasos{margin-top:6px}.paso ol.pasos li{font-size:27px;margin-bottom:18px;line-height:1.35}
+.win{background:#fff;border:2px solid #151F35;border-radius:12px;overflow:hidden;box-shadow:0 14px 34px rgba(21,31,53,.14)}
+.win .t{background:#E7E2DA;padding:12px 18px;font:600 17px Inter,sans-serif;color:#5D6A7D;display:flex;gap:8px;align-items:center}
+.win .t i{width:12px;height:12px;border-radius:50%;background:#C9C2B6;display:inline-block}
+.win .t span{margin-left:12px;background:#fff;border-radius:6px;padding:3px 12px;flex:1;font-weight:400}
+.win .b{padding:24px 28px;font:21px/1.5 Inter,sans-serif;color:#151F35}
+.win.term .t{background:#2B2B2B;color:#C8C8C8}.win.term .t i{background:#555}
+.win.term .b{background:#0C0C0C;color:#E8E8E8;font-family:Consolas,'JetBrains Mono',monospace;font-size:20px;white-space:pre-wrap}
+.win.term .g{color:#5FD39B}.win.term .y{color:#F2C46B}
+.fld{border:1.5px solid #B9B2A6;border-radius:6px;padding:7px 12px;font:19px 'JetBrains Mono',monospace;margin:4px 0 14px;background:#FBFAF7}
+.lbl{font-size:16px;color:#5D6A7D;font-weight:600;letter-spacing:.04em}
+.bt{display:inline-block;background:#2D6CDF;color:#fff;border-radius:8px;padding:9px 18px;font-weight:600;font-size:19px}
+.bt.o{background:#fff;color:#2D6CDF;border:1.5px solid #2D6CDF}
+.nav{display:flex;flex-direction:column;gap:6px;font-size:19px;color:#5D6A7D;border-right:1.5px solid #E2DED6;padding-right:18px}
+.nav b{color:#151F35}.nav .on{color:#2D6CDF;font-weight:700}
+.ok{color:#0A7260;font-weight:700}.ojo{margin-top:26px;border-left:6px solid var(--orange);background:#FBF3EE;padding:16px 22px;font-size:23px;border-radius:0 8px 8px 0;color:#151F35}
+.num{font-family:'League Spartan',sans-serif;font-weight:800;color:var(--orange)}
+</style></head>
+<body>
+<div id="stage">
+<section data-note="Esta presentación es la receta. No se da completa en la sesión: en vivo sólo se ve el resultado. Es para quien lo vaya a montar, con calma y con la computadora enfrente." id="cover" class="dark">
+<p class="eyebrow">Helgen Technologies · Notaría 31</p>
+<h1>Conectar WhatsApp,<br>paso a paso</h1>
+<div class="rule"></div>
+<p class="lead">En una computadora con Windows. Del número de prueba de Meta a la carpeta del expediente, y de ahí a Claude.</p>
+<p class="lead" style="color:#F2B79F">En el taller se revisa. Para conectarlo se agendan <b>unas 2 horas con cada responsable</b>, por separado.</p>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Voy a conectar WhatsApp en Windows con el número de prueba de Meta. Acompáñame paso a paso y espera a que te diga «listo».</div>
+<p class="foot">Sesión 3 · la receta</p>
+</section>
+<section data-note="Enséñales el camino completo antes de los pasos. Cada caja es uno o dos pasos de la receta. Lo único que corre en su computadora es la caja del centro." id="mapa">
+<p class="eyebrow">Lo que vamos a armar</p>
+<h2>Cinco piezas, una sola vez</h2>
+<svg viewBox="0 0 1664 300" style="width:100%;height:auto;margin-top:30px" role="img" aria-label="El celular del cliente manda a WhatsApp; Meta avisa a ngrok; ngrok pasa al servidor en la computadora; el servidor guarda en la carpeta expedientes; Claude Desktop lee esa carpeta">
+<defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B1552F"/></marker></defs>
+<g font-family="Inter,sans-serif" text-anchor="middle">
+<rect x="0" y="60" width="260" height="130" rx="12" fill="#fff" stroke="#151F35" stroke-width="2.5"/><text x="130" y="118" font-size="26" font-weight="700" fill="#151F35">Celular</text><text x="130" y="150" font-size="19" fill="#5D6A7D">el cliente manda</text>
+<rect x="340" y="60" width="260" height="130" rx="12" fill="#fff" stroke="#151F35" stroke-width="2.5"/><text x="470" y="118" font-size="26" font-weight="700" fill="#151F35">Meta</text><text x="470" y="150" font-size="19" fill="#5D6A7D">pasos 1 a 3 · 8</text>
+<rect x="680" y="20" width="560" height="210" rx="14" fill="#F2EEE5" stroke="#B1552F" stroke-width="2.5" stroke-dasharray="8 6"/><text x="960" y="52" font-size="18" font-weight="700" fill="#B1552F" letter-spacing="2">SU COMPUTADORA CON WINDOWS</text>
+<rect x="700" y="70" width="240" height="130" rx="12" fill="#fff" stroke="#151F35" stroke-width="2.5"/><text x="820" y="128" font-size="26" font-weight="700" fill="#151F35">ngrok</text><text x="820" y="160" font-size="19" fill="#5D6A7D">la puerta · paso 7</text>
+<rect x="980" y="70" width="240" height="130" rx="12" fill="#D97757" stroke="#B1552F" stroke-width="2.5"/><text x="1100" y="128" font-size="26" font-weight="700" fill="#2B1206">El servidor</text><text x="1100" y="160" font-size="19" fill="#3B1C0C">pasos 4 a 6</text>
+<rect x="1320" y="0" width="344" height="110" rx="12" fill="#151F35"/><text x="1492" y="48" font-size="24" font-weight="700" fill="#2BB39A">expedientes\</text><text x="1492" y="80" font-size="18" fill="#C9CED6">la carpeta · paso 9</text>
+<rect x="1320" y="150" width="344" height="110" rx="12" fill="#fff" stroke="#0A7260" stroke-width="2.5"/><text x="1492" y="198" font-size="24" font-weight="700" fill="#0A7260">Claude Desktop</text><text x="1492" y="230" font-size="18" fill="#5D6A7D">la lee · paso 9</text>
+</g>
+<line x1="266" y1="125" x2="332" y2="125" stroke="#B1552F" stroke-width="3" marker-end="url(#m1)"/>
+<line x1="606" y1="125" x2="692" y2="135" stroke="#B1552F" stroke-width="3" marker-end="url(#m1)"/>
+<line x1="946" y1="135" x2="972" y2="135" stroke="#B1552F" stroke-width="3" marker-end="url(#m1)"/>
+<line x1="1226" y1="110" x2="1312" y2="70" stroke="#B1552F" stroke-width="3" marker-end="url(#m1)"/>
+<line x1="1492" y1="114" x2="1492" y2="144" stroke="#0A7260" stroke-width="3" marker-end="url(#m1)"/>
+</svg>
+<div class="cards" style="margin-top:34px">
+<div class="card"><p class="k">Necesitan</p><p>Una computadora con Windows 10 u 11, su celular con WhatsApp y una cuenta de Facebook.</p></div>
+<div class="card"><p class="k">Tiempo</p><p>Unas 2 horas por persona, con calma. Todo es gratis con el número de prueba.</p></div>
+<div class="card bad"><p class="k" style="color:#B3261E">Uno por uno</p><p>En la sesión sólo se revisa. Conectarlo de verdad son <b>unas 2 horas con cada responsable</b>, por separado y con su equipo.</p></div>
+</div>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Explícame este dibujo como si yo no fuera técnico: ¿qué hace cada caja y cuál corre en mi computadora?</div>
+<p class="foot">El mapa</p>
+</section>
+<section data-note="Esto se hace una sola vez y lo debe hacer la cuenta de la notaría, no la personal de alguien que se puede ir. Si ya tienen cuenta de desarrollador, salten al paso 2." id="meta" class="alt">
+<p class="eyebrow">Paso 1 de 9 · Meta</p>
+<h2>La cuenta de desarrollador</h2>
+<div class="paso"><div><ol class="pasos"><li>Entren a <b>developers.facebook.com</b> con su Facebook</li><li>Arriba a la derecha: <b>Comenzar</b> (Get started) y acepten los términos</li><li>Confirmen su celular con el código que les llega</li><li>Si les pide un <b>portafolio de negocio</b>, créenlo con el nombre de la notaría</li></ol><p class="ojo">La cuenta queda a nombre de quien la crea. <b>Que sea de la notaría</b>, no de alguien que se pueda ir.</p></div><div class="win"><div class="t"><i></i><i></i><i></i><span>developers.facebook.com</span></div><div class="b"><p style="font-size:30px;font-weight:700;margin:0 0 6px">Meta for Developers</p><p style="color:#5D6A7D;margin:0 0 22px">Registrarse como desarrollador</p><p class="lbl">CELULAR</p><div class="fld">+52 ·· ···· ····</div><span class="bt">Enviar código</span> <span class="bt o">Continuar</span></div></div></div>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Estoy en developers.facebook.com y no encuentro dónde registrarme. Te pego lo que veo en pantalla: ¿qué botón es?</div>
+<p class="foot">Conectar WhatsApp · Windows</p>
+</section>
+<section data-note="Los nombres de los botones cambian seguido en Meta; lo que no cambia es que hay que crear una app y agregarle WhatsApp. Si no ven exactamente estas palabras, busquen WhatsApp en la lista de productos." id="app" class="alt">
+<p class="eyebrow">Paso 2 de 9 · Meta</p>
+<h2>Crear la app y agregar WhatsApp</h2>
+<div class="paso"><div><ol class="pasos"><li><b>Mis apps</b> » <b>Crear app</b></li><li>Caso de uso: <b>conectarse con clientes por WhatsApp</b></li><li>Nombre: <span class="mk">N31 Recepcion</span>. Elijan el portafolio de la notaría</li><li>En el panel de la app, junto a WhatsApp: <b>Configurar</b> (Set up)</li></ol><p class="ojo">Meta cambia los nombres de los botones seguido. Si no coincide, busquen <b>WhatsApp</b> en la lista de productos.</p></div><div class="win"><div class="t"><i></i><i></i><i></i><span>developers.facebook.com/apps</span></div><div class="b"><p style="font-size:26px;font-weight:700;margin:0 0 16px">Agregar productos a tu app</p><div style="display:flex;justify-content:space-between;align-items:center;border:1.5px solid #E2DED6;border-radius:10px;padding:16px 20px;margin-bottom:12px"><span><b>WhatsApp</b><br><span style="color:#5D6A7D;font-size:18px">Mensajes con clientes</span></span><span class="bt">Configurar</span></div><div style="display:flex;justify-content:space-between;align-items:center;border:1.5px solid #E2DED6;border-radius:10px;padding:16px 20px;opacity:.45"><span><b>Otros productos</b></span><span class="bt o">Configurar</span></div></div></div></div>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Te pego una captura de la pantalla de Meta. ¿Dónde agrego WhatsApp a mi app?</div>
+<p class="foot">Conectar WhatsApp · Windows</p>
+</section>
+<section data-note="El token temporal dura unas horas. Si mañana la demo deja de funcionar, casi siempre es eso: vuelvan a esta pantalla y copien uno nuevo. Hasta cinco teléfonos pueden recibir del número de prueba." id="setup" class="alt">
+<p class="eyebrow">Paso 3 de 9 · Meta</p>
+<h2>El número de prueba y su token</h2>
+<div class="paso"><div><ol class="pasos"><li>Menú izquierdo: <b>WhatsApp</b> » <b>Configuración de la API</b> (API Setup)</li><li>Copien el <b>token temporal</b>: lo van a pegar en el paso 5</li><li>En <b>Para</b> (To): <b>Administrar lista</b> y agreguen su celular. Les llega un código por WhatsApp</li><li>Prueben: <b>Enviar mensaje</b>. Les debe llegar «Hello World»</li></ol><p class="ojo">El token de prueba <b>se vence en unas horas</b>. Si algo deja de funcionar mañana, casi siempre es eso.</p></div><div class="win"><div class="t"><i></i><i></i><i></i><span>WhatsApp » API Setup</span></div><div class="b"><p class="lbl">TOKEN DE ACCESO TEMPORAL</p><div class="fld">EAAG••••••••••••••••••••</div><p class="lbl">DE (FROM)</p><div class="fld">+1 555 ··· ····  · número de prueba</div><p class="lbl">PARA (TO)</p><div class="fld">+52 ·· ···· ····  · su celular</div><span class="bt">Enviar mensaje</span> <span class="ok" style="margin-left:14px">✓ Hello World</span></div></div></div>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Me llegó «Hello World» al celular. ¿Qué copio de esta pantalla para el config.txt y qué no comparto con nadie?</div>
+<p class="foot">Conectar WhatsApp · Windows</p>
+</section>
+<section data-note="Node es lo que corre el programa que recibe los archivos. Si node -v dice que no se reconoce el comando, cierren PowerShell y ábranlo otra vez: la instalación no se ve en ventanas que ya estaban abiertas." id="node" class="alt">
+<p class="eyebrow">Paso 4 de 9 · Windows</p>
+<h2>Instalar Node.js</h2>
+<div class="paso"><div><ol class="pasos"><li>Entren a <b>nodejs.org</b> y bajen la versión <b>LTS</b> para Windows</li><li>Instálenlo con <b>Siguiente, Siguiente, Instalar</b>. No cambien nada</li><li>Abran <b>PowerShell</b> (tecla Windows, escriban «powershell»)</li><li>Escriban <span class="mk">node -v</span>. Si sale un número, quedó</li></ol><p class="ojo">Si dice <b>«no se reconoce»</b>: cierren PowerShell y ábranlo de nuevo.</p></div><div class="win term"><div class="t"><i></i><i></i><i></i>Windows PowerShell</div><div class="b">PS C:\Users\notaria&gt; <span class="y">node -v</span>
+<span class="g">v24.x.x</span>
+PS C:\Users\notaria&gt; _</div></div></div>
+<div class="px"><b>PROMPT DE EJEMPLO</b>En PowerShell escribí node -v y me sale esto: [pega el mensaje]. ¿Qué hago?</div>
+<p class="foot">Conectar WhatsApp · Windows</p>
+</section>
+<section data-note="Ojo con Windows: a veces esconde la extensión y el archivo queda como config.txt.txt. En el Explorador, Vista, activen Extensiones de nombre de archivo. Sin comillas y sin espacios." id="config" class="alt">
+<p class="eyebrow">Paso 5 de 9 · Windows</p>
+<h2>La carpeta y el config.txt</h2>
+<div class="paso"><div><ol class="pasos"><li>Copien la carpeta <b>demo-api</b> a <span class="mk">C:\Notaria31\</span></li><li>Copien <b>config-ejemplo.txt</b> y renómbrenlo <b>config.txt</b></li><li>Ábranlo con el <b>Bloc de notas</b> y peguen el token del paso 3</li><li>Dejen <span class="mk">VERIFY_TOKEN=notaria31</span>. Guarden</li></ol><p class="ojo">Windows a veces lo deja como <b>config.txt.txt</b>. Explorador » Vista » activen <b>Extensiones de nombre de archivo</b>.</p></div><div class="win"><div class="t"><i></i><i></i><i></i>config.txt - Bloc de notas</div><div class="b" style="font-family:Consolas,'JetBrains Mono',monospace;font-size:21px;white-space:pre-wrap"><span style="color:#8A93A3"># El token de API Setup</span>
+WHATSAPP_TOKEN=<span style="background:#FBE9E1">EAAG••••••••••••</span>
+
+<span style="color:#8A93A3"># La misma palabra que pondrán en Meta</span>
+VERIFY_TOKEN=notaria31
+
+APP_SECRET=
+PUERTO=3000</div></div></div>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Revisa este config.txt (sin el token): ¿está bien escrito?</div>
+<p class="foot">Conectar WhatsApp · Windows</p>
+</section>
+<section data-note="El .bat revisa solo que Node esté instalado y que exista config.txt, y dice qué falta. Si no arranca, lean lo que dice la ventana: casi siempre es el token vacío." id="iniciar" class="alt">
+<p class="eyebrow">Paso 6 de 9 · Windows</p>
+<h2>Prender el servidor</h2>
+<div class="paso"><div><ol class="pasos"><li>Doble clic en <b>iniciar.bat</b></li><li>Si Windows pregunta por el firewall: <b>Permitir acceso</b></li><li>Debe decir <b>escuchando en …:3000/webhook</b></li><li><b>No cierren esa ventana.</b> Si la cierran, deja de recibir</li></ol><p class="ojo">Si la ventana dice que <b>falta algo</b>, léanla: el .bat dice exactamente qué.</p></div><div class="win term"><div class="t"><i></i><i></i><i></i>Notaria 31 - recibir documentos de WhatsApp</div><div class="b">  Notaria 31 - recibir documentos de WhatsApp
+  -------------------------------------------
+
+2026-12-22 13:58:02 <span class="g">escuchando en http://localhost:3000/webhook</span>
+2026-12-22 13:58:02 los archivos se guardan en
+  C:\Notaria31\demo-api\expedientes</div></div></div>
+<div class="px"><b>PROMPT DE EJEMPLO</b>La ventana del servidor dice esto: [pega el texto]. ¿Qué falta?</div>
+<p class="foot">Conectar WhatsApp · Windows</p>
+</section>
+<section data-note="ngrok le da a su computadora una dirección pública para que Meta la encuentre. Son dos ventanas abiertas: la del servidor y la de ngrok. La dirección cambia si se cierra ngrok; entonces hay que repetir el paso 8." id="ngrok" class="alt">
+<p class="eyebrow">Paso 7 de 9 · Windows</p>
+<h2>ngrok: la puerta a internet</h2>
+<div class="paso"><div><ol class="pasos"><li>Instalen <b>ngrok</b> desde la <b>Microsoft Store</b></li><li>Creen su cuenta gratis en <b>ngrok.com</b> y copien su <b>authtoken</b></li><li>En una PowerShell <b>nueva</b>: <span class="mk">ngrok config add-authtoken …</span></li><li>Luego: <span class="mk">ngrok http 3000</span> y copien la dirección <b>https://</b></li></ol><p class="ojo">Dos ventanas abiertas: <b>el servidor</b> y <b>ngrok</b>. Si cierran ngrok, la dirección cambia y hay que repetir el paso 8.</p></div><div class="win term"><div class="t"><i></i><i></i><i></i>Windows PowerShell</div><div class="b">PS&gt; <span class="y">ngrok config add-authtoken 2a••••</span>
+Authtoken saved
+PS&gt; <span class="y">ngrok http 3000</span>
+
+Session Status   <span class="g">online</span>
+Forwarding       <span class="g">https://abcd-1234.ngrok-free.app</span>
+                 -&gt; http://localhost:3000</div></div></div>
+<div class="px"><b>PROMPT DE EJEMPLO</b>ngrok me muestra esta pantalla: [pega el texto]. ¿Cuál es la dirección que va en Meta?</div>
+<p class="foot">Conectar WhatsApp · Windows</p>
+</section>
+<section data-note="Al darle Verificar y guardar, en la ventana del servidor aparece un renglón: Meta comprobó que existe. Si falla, casi siempre es que falta /webhook al final, o que el token de verificación no es la misma palabra del config.txt." id="webhook" class="alt">
+<p class="eyebrow">Paso 8 de 9 · Meta</p>
+<h2>Decirle a Meta a dónde avisar</h2>
+<div class="paso"><div><ol class="pasos"><li>En la app: <b>WhatsApp</b> » <b>Configuración</b></li><li><b>URL de devolución de llamada</b>: la de ngrok + <span class="mk">/webhook</span></li><li><b>Token de verificación</b>: <span class="mk">notaria31</span> » <b>Verificar y guardar</b></li><li>En <b>Campos del webhook</b>: suscríbanse a <b>messages</b></li></ol><p class="ojo">Si falla: revisen que la URL <b>termine en /webhook</b> y que el token sea <b>la misma palabra</b> del config.txt.</p></div><div class="win"><div class="t"><i></i><i></i><i></i><span>WhatsApp » Configuration</span></div><div class="b"><p class="lbl">URL DE DEVOLUCIÓN DE LLAMADA (CALLBACK URL)</p><div class="fld">https://abcd-1234.ngrok-free.app/webhook</div><p class="lbl">TOKEN DE VERIFICACIÓN</p><div class="fld">notaria31</div><span class="bt">Verificar y guardar</span><p style="margin:22px 0 0">Campos del webhook: <b>messages</b> <span class="ok">✓ suscrito</span></p></div></div></div>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Meta dice que no pudo verificar la URL. Mi URL es [la de ngrok]/webhook. ¿Qué reviso primero?</div>
+<p class="foot">Conectar WhatsApp · Windows</p>
+</section>
+<section data-note="Éste es el momento de la demo. Con la carpeta conectada en Claude Desktop ya pueden pedirle: qué llegó hoy, a qué expediente va cada archivo, qué le falta a cada cliente. Claude propone; nada se mueve sin un adelante." id="probar9" class="alt">
+<p class="eyebrow">Paso 9 de 9 · La prueba</p>
+<h2>Mandar una foto, y que Claude la vea</h2>
+<div class="paso"><div><ol class="pasos"><li>Desde su celular registrado, manden una <b>foto</b> al número de prueba</li><li>En la ventana del servidor aparece <span class="ok">guardado</span></li><li>Abran <span class="mk">C:\Notaria31\demo-api\expedientes\</span>: ahí está, con su registro</li><li>En <b>Claude Desktop</b>: Configuración » Extensiones » <b>Filesystem</b>, y elijan esa carpeta</li></ol><p class="ojo">Ya con la carpeta en Claude: <b>«¿Qué llegó hoy y qué le falta a cada cliente?»</b> Claude propone; ustedes deciden.</p></div><div class="win term"><div class="t"><i></i><i></i><i></i>Notaria 31 - recibir documentos de WhatsApp</div><div class="b">14:01:40 <span class="g">webhook verificado por Meta</span>
+14:03:10 llega     52·········· ([Cliente]): image
+14:03:11 <span class="g">guardado  52··········  ….jpeg</span>
+
+  expedientes\52··········\  + 1 archivo
+  expedientes\registro.tsv  + 1 renglón</div></div></div>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Lee la carpeta expedientes: ¿qué llegó hoy, de qué teléfono, y a qué expediente propones que vaya cada archivo?</div>
+<p class="foot">Conectar WhatsApp · Windows</p>
+</section>
+<section data-note="Ésta es la diapositiva que más se usa después de la sesión. Que la tengan a mano." id="falla">
+<p class="eyebrow">Si algo no funciona</p>
+<h2>Las cinco fallas de siempre</h2>
+<table style="margin-top:30px">
+<tr><th>Lo que pasa</th><th>Por qué casi siempre</th><th>Qué hacer</th></tr>
+<tr><td><b>Funcionaba ayer y hoy no</b></td><td class="q">Se venció el token temporal</td><td>Paso 3: copien uno nuevo al config.txt y reinicien</td></tr>
+<tr><td><b>Meta no verifica</b></td><td class="q">Falta /webhook o el token no coincide</td><td>Paso 8: revisen la URL y la palabra</td></tr>
+<tr><td><b>No llega nada</b></td><td class="q">Se cerró ngrok o cambió la dirección</td><td>Paso 7 y paso 8 otra vez</td></tr>
+<tr><td><b>El celular no puede mandar</b></td><td class="q">No está en la lista de 5 teléfonos</td><td>Paso 3: agréguenlo y confirmen el código</td></tr>
+<tr><td><b>«node no se reconoce»</b></td><td class="q">PowerShell se abrió antes de instalar</td><td>Ciérrenla y ábranla otra vez</td></tr>
+</table>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Me pasa esto: [describe el problema]. Según esta tabla de fallas, ¿cuál es y qué hago?</div>
+<p class="foot">La que se queda a mano</p>
+</section>
+</div>
+<div id="bar">
+ <button id="prev">←</button><span id="num"><b>01</b> / 12</span><button id="next">→</button>
+ <span style="flex:1"></span>
+ <button id="rbtn">&#8635; Repetir</button><button id="abtn">Animaci&oacute;n</button><button id="nbtn">Notas</button><button id="fbtn">Pantalla completa</button>
+ <a href="sesion-03-conexion.pdf" download style="color:#8A94A6;text-decoration:none;border:1px solid #2E3A52;border-radius:99px;padding:7px 14px">PDF &#8595;</a>
+ <span style="opacity:.6">← → · F · N · R</span>
+</div>
+<div id="notes"></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],stage=document.getElementById('stage'),
+ num=document.getElementById('num'),notes=document.getElementById('notes');
+let i=0;
+function fit(){const s=Math.min(innerWidth/1920,(innerHeight-46)/1080);
+ stage.style.transform='scale('+s+')';
+ stage.style.left=((innerWidth-1920*s)/2)+'px';
+ stage.style.top=Math.max(0,((innerHeight-46-1080*s)/2))+'px';}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));
+ S.forEach((s,k)=>s.classList.remove('on'));
+ void S[i].offsetWidth; S[i].classList.add('on');
+ num.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b> / '+String(S.length).padStart(2,'0');
+ notes.textContent=S[i].dataset.note||'(sin notas)';
+ try{location.hash='slide='+(i+1);}catch(e){}}
+addEventListener('resize',fit);
+document.getElementById('prev').onclick=()=>go(i-1);
+document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('nbtn').onclick=()=>notes.classList.toggle('on');
+document.getElementById('fbtn').onclick=full;
+document.getElementById('rbtn').onclick=()=>go(i);
+document.getElementById('abtn').onclick=e=>{document.body.classList.toggle('sin-anim');
+ e.target.style.color=document.body.classList.contains('sin-anim')?'#8A94A6':'#D97757';};
+function full(){if(document.fullscreenElement)document.exitFullscreen();
+ else document.documentElement.requestFullscreen();}
+document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('full',!!document.fullscreenElement);setTimeout(fit,80);});
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(i+1);}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1);}
+ else if(e.key==='Home'){go(0);} else if(e.key==='End'){go(S.length-1);}
+ else if(e.key==='f'||e.key==='F'){full();}
+ else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on');}
+ else if(e.key==='r'||e.key==='R'){go(i);}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+ if(e.target.closest('a,button'))return; go(i+1);});
+addEventListener('hashchange',()=>{const m=/^#slide=(\d+)$/.exec(location.hash);
+ if(m&&parseInt(m[1])-1!==i)go(parseInt(m[1])-1);});
+let tx=null;
+addEventListener('touchstart',e=>tx=e.changedTouches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;
+ if(Math.abs(dx)>50)go(dx<0?i+1:i-1);tx=null;},{passive:true});
+const h=/^#slide=(\d+)$/.exec(location.hash);
+fit();go(h?parseInt(h[1])-1:0);
+</script></body></html>
