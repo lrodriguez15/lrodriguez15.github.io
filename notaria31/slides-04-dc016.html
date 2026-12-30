@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>El DC016 y el índice · Notaría 31</title>
+<meta name="description" content="Presentación de la sesión 3 del Workshop de IA para la Notaría 31: WhatsApp Business, las cinco plantillas de la notaría y cómo se automatiza el aviso al cliente."/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap"/>
+<style>
+:root{
+  --ink:#151F35; --paper:#F7F5F0; --paper2:#EEEAE0;
+  --orange:#D97757; --orange-dk:#B1552F; --teal:#0A7260; --teal-br:#0AC5A8;
+  --body:#4A5568; --body-dk:#C3CCDA;
+}
+section{background:var(--paper);color:var(--ink);font-family:'Inter',Arial,sans-serif;padding:128px}
+section.dark{background:var(--ink);color:var(--paper)}
+section.alt{background:var(--paper2)}
+section.accent{background:var(--orange);color:#1B1008}
+h1,h2,h3{font-family:'League Spartan','Trebuchet MS',sans-serif;margin:0}
+h1{font-size:104px;font-weight:800;line-height:1.02;letter-spacing:-.03em}
+h2{font-size:64px;font-weight:700;line-height:1.08;letter-spacing:-.025em}
+h3{font-size:34px;font-weight:600;line-height:1.2}
+p{margin:0;font-size:30px;line-height:1.5;color:var(--body)}
+section.dark p{color:var(--body-dk)}
+section.accent p{color:#3B1C0C}
+.eyebrow{font-size:24px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-dk);margin:0 0 28px}
+section.dark .eyebrow{color:var(--orange)}
+section.accent .eyebrow{color:#5C2A12}
+.rule{width:96px;height:8px;background:var(--orange);border-radius:4px;margin:32px 0 40px}
+.lead{font-size:38px;line-height:1.4;max-width:1300px;margin-top:36px}
+.foot{position:absolute;left:128px;bottom:64px;font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:#6B7280}
+section.dark .foot{color:#8A94A6}
+section.accent .foot{color:#5C2A12}
+ul{margin:36px 0 0;padding-left:40px}
+li{font-size:30px;line-height:1.45;color:var(--body);margin-bottom:20px}
+section.dark li{color:var(--body-dk)}
+li::marker{color:var(--orange)}
+table{width:100%;border-collapse:collapse;margin-top:40px}
+th{font-family:'League Spartan',sans-serif;font-size:22px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);text-align:left;padding:0 20px 18px 0;border-bottom:3px solid var(--ink)}
+section.dark th{color:var(--teal-br);border-bottom-color:var(--paper)}
+td{font-size:27px;line-height:1.35;color:var(--ink);padding:20px 20px 20px 0;border-bottom:1px solid #D6D0C4;vertical-align:top}
+section.dark td{color:var(--paper);border-bottom-color:#2E3A52}
+td.n{font-family:'League Spartan',sans-serif;font-weight:700;color:var(--orange-dk);width:70px}
+section.dark td.n{color:var(--orange)}
+td.q{color:var(--body);font-size:25px}
+section.dark td.q{color:var(--body-dk)}
+.cards{display:flex;gap:28px;margin-top:48px}
+.card{flex:1;background:#FFFEFB;border:1px solid #DED8CA;border-left:7px solid var(--orange);border-radius:8px;padding:36px 32px}
+section.dark .card{background:#1B2540;border-color:#2E3A52;border-left-color:var(--orange)}
+.card .k{font-size:22px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 16px}
+section.dark .card .k{color:var(--teal-br)}
+.card p{font-size:25px;line-height:1.4;margin-top:14px}
+.big{font-size:150px;font-weight:800;font-family:'League Spartan',sans-serif;line-height:1;letter-spacing:-.04em;color:var(--orange)}
+.statement{font-size:76px;font-weight:800;font-family:'League Spartan',sans-serif;line-height:1.1;letter-spacing:-.03em;max-width:1500px}
+.code{background:#1B2540;color:#E7E2DA;border-radius:10px;padding:32px 36px;font-family:'Courier New',monospace;font-size:25px;line-height:1.5;margin-top:32px}
+.code .c{color:var(--teal-br)}
+.bad{border-left:7px solid #B3261E}
+.good{border-left:7px solid var(--teal)}
+.tag{display:inline-block;font-size:21px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:99px;padding:8px 22px;border:2px solid var(--teal);color:var(--teal)}
+
+/* Retrato del instructor */
+.retrato{display:flex;gap:56px;align-items:center;margin-top:44px}
+.retrato img{width:420px;height:420px;object-fit:cover;border-radius:12px;flex:0 0 auto;
+  box-shadow:0 24px 60px -28px rgba(0,0,0,.7)}
+.retrato .bio{flex:1}
+.retrato .bio p{font-size:28px;line-height:1.5;margin-bottom:18px}
+.retrato .credenciales{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.retrato .credenciales span{font-family:'League Spartan',sans-serif;font-size:21px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;border:2px solid var(--teal);color:var(--teal);
+  border-radius:99px;padding:8px 20px}
+section.dark .retrato .credenciales span{border-color:var(--teal-br);color:var(--teal-br)}
+
+
+/* ── Entradas animadas: cada diapositiva arma sus piezas al llegar ───────── */
+@keyframes sube{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes entra{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes crece{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:none}}
+#stage>section.on>*{animation:sube .52s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on>*:nth-child(1){animation-delay:.04s}
+#stage>section.on>*:nth-child(2){animation-delay:.13s}
+#stage>section.on>*:nth-child(3){animation-delay:.21s}
+#stage>section.on>*:nth-child(4){animation-delay:.29s}
+#stage>section.on>*:nth-child(5){animation-delay:.36s}
+#stage>section.on>*:nth-child(6){animation-delay:.43s}
+#stage>section.on>*:nth-child(n+7){animation-delay:.5s}
+#stage>section.on .rule{animation:crece .5s cubic-bezier(.2,.75,.3,1) both .22s;transform-origin:left}
+#stage>section.on .cards>*{animation:sube .5s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on .cards>*:nth-child(1){animation-delay:.34s}
+#stage>section.on .cards>*:nth-child(2){animation-delay:.45s}
+#stage>section.on .cards>*:nth-child(3){animation-delay:.56s}
+#stage>section.on .cards>*:nth-child(4){animation-delay:.67s}
+#stage>section.on table tr{animation:entra .42s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on table tr:nth-child(1){animation-delay:.3s}
+#stage>section.on table tr:nth-child(2){animation-delay:.39s}
+#stage>section.on table tr:nth-child(3){animation-delay:.48s}
+#stage>section.on table tr:nth-child(4){animation-delay:.57s}
+#stage>section.on table tr:nth-child(5){animation-delay:.66s}
+#stage>section.on table tr:nth-child(6){animation-delay:.75s}
+#stage>section.on table tr:nth-child(n+7){animation-delay:.82s}
+#stage>section.on ul>li{animation:entra .42s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on ul>li:nth-child(1){animation-delay:.32s}
+#stage>section.on ul>li:nth-child(2){animation-delay:.41s}
+#stage>section.on ul>li:nth-child(3){animation-delay:.5s}
+#stage>section.on ul>li:nth-child(4){animation-delay:.59s}
+#stage>section.on ul>li:nth-child(n+5){animation-delay:.67s}
+body.sin-anim #stage *{animation:none !important}
+@media (prefers-reduced-motion: reduce){#stage *{animation:none !important}}
+
+html,body{margin:0;padding:0;background:#0b1220;height:100%;overflow:hidden}
+#stage{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:top left}
+#stage>section{box-sizing:border-box;position:absolute;inset:0;display:none;width:1920px;height:1080px;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;
+ padding:10px 16px;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);z-index:10;
+ font-family:'League Spartan',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8A94A6}
+#bar button{font:inherit;background:transparent;color:#8A94A6;border:1px solid #2E3A52;
+ border-radius:99px;padding:7px 14px;cursor:pointer}
+#bar button:hover{color:#D97757;border-color:#D97757}
+#num b{color:#D97757}
+#notes{position:fixed;right:0;bottom:46px;width:30%;max-height:40%;overflow:auto;display:none;
+ background:rgba(21,31,53,.97);color:#CDD5E2;padding:18px 20px;font-family:Inter,sans-serif;
+ font-size:14px;line-height:1.55;border-left:3px solid #D97757;z-index:11}
+#notes.on{display:block}
+body.full #bar{opacity:0;transition:opacity .3s} body.full #bar:hover{opacity:1}
+.min{display:inline-block;font-family:'League Spartan',sans-serif;font-weight:800;font-size:26px;letter-spacing:.08em;background:var(--orange);color:#1B1008;border-radius:99px;padding:8px 22px;margin-bottom:24px}
+ol.pasos{margin:40px 0 0;padding-left:48px}
+ol.pasos li{font-size:32px;margin-bottom:22px;color:var(--ink)}
+ol.pasos li::marker{font-family:'League Spartan',sans-serif;font-weight:800;color:var(--orange)}
+.hl{background:rgba(179,38,30,.25);border-bottom:3px solid #E5484D;padding:0 4px}
+.mk{color:var(--teal-br);font-weight:600}
+.box{font-family:Inter,sans-serif}
+.prompt{background:#1B2540;color:#E7E2DA;border-radius:10px;padding:26px 32px;font-family:'JetBrains Mono',monospace;font-size:23px;line-height:1.5;margin-top:26px;white-space:pre-wrap}
+.prompt .c{color:#2BB39A}
+.px{position:absolute;left:128px;right:128px;bottom:118px;background:#FFFEFB;border:2px solid #0A7260;border-radius:10px;padding:14px 22px 14px 22px;font-family:'JetBrains Mono',monospace;font-size:21px;line-height:1.45;color:#151F35}
+.px b{font-family:'League Spartan',sans-serif;font-size:16px;letter-spacing:.14em;color:#0A7260;display:block;margin-bottom:4px}
+section.dark .px{background:#1B2540;color:#E7E2DA;border-color:#2BB39A}section.dark .px b{color:#2BB39A}
+.parts{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;margin-top:26px}
+.parts ol{margin:0;padding-left:0;list-style:none}.parts li{font-size:24px;margin-bottom:14px;color:#28313F}
+.parts li b{display:inline-block;min-width:150px;font-family:'League Spartan',sans-serif;color:var(--orange);font-size:24px}
+.prompt .r{color:#F2B79F;font-weight:700}
+
+</style></head>
+<body>
+<div id="stage">
+<section data-note="Martes 29: el primer formato real como plantilla, el DC016, y la idea central de la semana: un índice por operación." id="cover" class="dark">
+<p class="eyebrow">Helgen Technologies · Notaría 31 y Notaría 48</p>
+<h1>El DC016 y el<br>índice de la operación</h1>
+<div class="rule"></div>
+<p class="lead">Del formato en blanco a una plantilla de Word que se llena sola, sin cambiar el texto legal.</p>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Lee el prompt general y convierte este formato en plantilla.</div>
+<p class="foot">Dr. Leopoldo Rodríguez</p>
+</section>
+<section data-note="Qué es el DC016 y por qué empezamos por él: lo llenan en cada traslado de dominio." id="dc016">
+<p class="eyebrow">El primer formato</p>
+<h2>DC016</h2>
+<p class="lead" style="color:#151F35">Certificado de valor catastral y declaración de traslado de dominio, Veracruz.</p>
+<div class="cards">
+<div class="card"><p class="eyebrow">Datos fijos</p><p>Nombre, domicilio y número del notario: campos que se escriben completos.</p></div>
+<div class="card"><p class="eyebrow">Una sola fuente</p><p>Valores catastrales: sólo del recibo predial. Sin recibo, en blanco y se avisa.</p></div>
+<div class="card"><p class="eyebrow">Se reparte</p><p>Clave catastral: zona, municipio, localidad, región, manzana, lote…</p></div>
+</div>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Del recibo predial ficticio, reparte la clave catastral en sus tramos. No deduzcas ninguno.</div>
+<p class="foot">Lo llenan en cada compraventa</p>
+</section>
+<section data-note="Las dos etapas del prompt general. La primera se hace una vez por formato; la segunda en cada operación." id="etapas">
+<p class="eyebrow">El prompt general</p>
+<h2>Dos etapas</h2>
+<div class="cards">
+<div class="card good"><p class="eyebrow">Etapa 1 · una vez</p><p>Formato en blanco → <b>NOMBRE_plantilla.docx</b>, <b>NOMBRE_campos.json</b> y <b>NOMBRE_reglas_llenado.md</b>.</p></div>
+<div class="card"><p class="eyebrow">Etapa 2 · cada operación</p><p>Documentos de la operación → <b>índice</b> → «Llena el DC016 con este índice».</p></div>
+</div>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Haz el índice de esta operación. Después: Llena el DC016 con este índice.</div>
+<p class="foot">Funciona en ChatGPT y en Claude</p>
+</section>
+<section data-note="La idea central. Un dato se captura una vez y llena todos los formatos. Si algo se corrige, se corrige en el índice." id="indice">
+<p class="eyebrow">La idea central</p>
+<h2>Un índice por operación</h2>
+<table style="margin-top:24px">
+<tr><th>Dato</th><th>Valor</th><th>Estado</th><th>Documento</th></tr>
+<tr><td>escritura_numero</td><td>[FICTICIO] 0000</td><td>Confirmado</td><td class="q">Escritura, p. 1</td></tr>
+<tr><td>inmueble_calle</td><td>CALLE FICTICIA</td><td><span class="hl">Por confirmar</span></td><td class="q">El recibo dice otra</td></tr>
+<tr><td>enajenante_apellido_materno</td><td></td><td><span class="hl">Falta</span></td><td class="q">Pedir identificación</td></tr>
+<tr><td>valor_catastral</td><td>1,320,000.00</td><td>Confirmado</td><td class="q">Predial 2026</td></tr>
+</table>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Revisa el índice y dame la lista de lo que está en Falta o Por confirmar, con el documento que hace falta.</div>
+<p class="foot">Sólo lo Confirmado pasa a los formatos</p>
+</section>
+<section data-note="Las reglas que ya están en el prompt y en las reglas de llenado." id="reglas">
+<p class="eyebrow">Las reglas</p>
+<h2>Lo que vale siempre</h2>
+<ol class="pasos">
+<li><b>No inventar</b>: lo que no está queda vacío, en amarillo, y se dice qué documento falta</li>
+<li>No deducir un dato de otro (el RFC de la CURP, no)</li>
+<li>Si dos documentos se contradicen: se muestran los dos y se pregunta</li>
+<li>No se cambia el texto legal ni la tipografía del formato</li>
+<li>Una persona revisa antes de firmar o presentar</li>
+</ol>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Compara el índice con la escritura y el predial. Si algún dato no coincide, muéstrame los dos.</div>
+<p class="foot">Están en NOMBRE_reglas_llenado.md</p>
+</section>
+<section data-note="La carpeta compartida: qué va y qué no. Esto evita que datos de clientes terminen en Drive." id="drive">
+<p class="eyebrow">La carpeta compartida</p>
+<h2>Plantillas sí, clientes no</h2>
+<div class="cards">
+<div class="card good"><p class="eyebrow">Va</p><p>Formato en blanco, campos, reglas, programas, prompts e índice en blanco.</p></div>
+<div class="card bad"><p class="eyebrow">No va</p><p>Escrituras, recibos, identificaciones, índices llenos o formatos llenos.</p></div>
+<div class="card"><p class="eyebrow">Por notaría</p><p>Formatos Notaría 31 / Formatos Notaría 48, una carpeta por formato.</p></div>
+</div>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Antes de subir estos tres archivos a la carpeta compartida, revisa que no tengan datos de clientes.</div>
+<p class="foot">Lo particular de cada quien va en su propio proyecto</p>
+</section>
+<section data-note="Treinta minutos con una operación ficticia." id="practica">
+<p class="eyebrow">Ahora ustedes</p>
+<span class="min">30 min</span>
+<h2>Una operación ficticia, de punta a punta</h2>
+<ol class="pasos">
+<li>Conversación nueva en su proyecto: una por operación</li>
+<li>Adjunten los documentos ficticios y pidan el índice</li>
+<li>Resuelvan lo que esté en Falta o Por confirmar</li>
+<li>«Llena el DC016 con este índice» y abran el Word: ¿mismas hojas, mismo aspecto?</li>
+</ol>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Llena el DC016 con este índice y dime qué campos quedaron vacíos y de qué documento salió cada dato importante.</div>
+<p class="foot">Nada de expedientes reales en la práctica</p>
+</section>
+<section data-note="Cierre y lo que sigue: más formatos y DeclaraNOT." id="cierre">
+<p class="eyebrow">Cierre</p>
+<h2>Lo que queda hoy</h2>
+<ol class="pasos">
+<li>El <b>DC016</b> como plantilla, en la carpeta de cada notaría</li>
+<li>El <b>índice en blanco</b> de la Notaría 31 y de la Notaría 48</li>
+<li>Su prompt del DC016, por persona</li>
+</ol>
+<p style="margin-top:24px;font-size:28px">Mañana: <b>dos formatos más y el DeclaraNOT</b>. Traigan sus formatos en Word.</p>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Con lo de hoy, escribe en 5 pasos cómo llenar el DC016 de la próxima operación.</div>
+<p class="foot">Helgen Technologies · Notaría 31 y Notaría 48</p>
+</section>
+</div>
+<div id="bar">
+ <button id="prev">←</button><span id="num"><b>01</b> / 08</span><button id="next">→</button>
+ <span style="flex:1"></span>
+ <button id="rbtn">&#8635; Repetir</button><button id="abtn">Animaci&oacute;n</button><button id="nbtn">Notas</button><button id="fbtn">Pantalla completa</button>
+ <a href="sesion-04-dc016.pdf" download style="color:#8A94A6;text-decoration:none;border:1px solid #2E3A52;border-radius:99px;padding:7px 14px">PDF &#8595;</a>
+ <span style="opacity:.6">← → · F · N · R</span>
+</div>
+<div id="notes"></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],stage=document.getElementById('stage'),
+ num=document.getElementById('num'),notes=document.getElementById('notes');
+let i=0;
+function fit(){const s=Math.min(innerWidth/1920,(innerHeight-46)/1080);
+ stage.style.transform='scale('+s+')';
+ stage.style.left=((innerWidth-1920*s)/2)+'px';
+ stage.style.top=Math.max(0,((innerHeight-46-1080*s)/2))+'px';}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));
+ S.forEach((s,k)=>s.classList.remove('on'));
+ void S[i].offsetWidth; S[i].classList.add('on');
+ num.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b> / '+String(S.length).padStart(2,'0');
+ notes.textContent=S[i].dataset.note||'(sin notas)';
+ try{location.hash='slide='+(i+1);}catch(e){}}
+addEventListener('resize',fit);
+document.getElementById('prev').onclick=()=>go(i-1);
+document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('nbtn').onclick=()=>notes.classList.toggle('on');
+document.getElementById('fbtn').onclick=full;
+document.getElementById('rbtn').onclick=()=>go(i);
+document.getElementById('abtn').onclick=e=>{document.body.classList.toggle('sin-anim');
+ e.target.style.color=document.body.classList.contains('sin-anim')?'#8A94A6':'#D97757';};
+function full(){if(document.fullscreenElement)document.exitFullscreen();
+ else document.documentElement.requestFullscreen();}
+document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('full',!!document.fullscreenElement);setTimeout(fit,80);});
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(i+1);}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1);}
+ else if(e.key==='Home'){go(0);} else if(e.key==='End'){go(S.length-1);}
+ else if(e.key==='f'||e.key==='F'){full();}
+ else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on');}
+ else if(e.key==='r'||e.key==='R'){go(i);}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+ if(e.target.closest('a,button'))return; go(i+1);});
+addEventListener('hashchange',()=>{const m=/^#slide=(\d+)$/.exec(location.hash);
+ if(m&&parseInt(m[1])-1!==i)go(parseInt(m[1])-1);});
+let tx=null;
+addEventListener('touchstart',e=>tx=e.changedTouches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;
+ if(Math.abs(dx)>50)go(dx<0?i+1:i-1);tx=null;},{passive:true});
+const h=/^#slide=(\d+)$/.exec(location.hash);
+fit();go(h?parseInt(h[1])-1:0);
+</script></body></html>
