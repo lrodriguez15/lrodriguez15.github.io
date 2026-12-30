@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sesi&oacute;n 05 &middot; DeclaraNOT desde el &iacute;ndice &middot; Notar&iacute;a 31</title>
+  <meta name="description" content="Sesión 3 del Workshop de IA para la Notaría 31: WhatsApp Business, las cinco plantillas de la notaría en dos canales, y cómo se automatiza de verdad el aviso al cliente." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../css/style.css" />
+  <script>
+    (function () {
+      var r = document.documentElement;
+      try {
+        var t = localStorage.getItem('lr-theme');
+        r.setAttribute('data-theme', t || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+        var l = localStorage.getItem('lr-lang');
+        if (l !== 'en' && l !== 'es') l = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+        r.setAttribute('data-lang', l); r.setAttribute('lang', l);
+      } catch (e) { r.setAttribute('data-lang', 'es'); }
+    })();
+  </script>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-brand">Leopoldo Rodr&iacute;guez</a>
+      <div class="nav-links">
+        <a href="../about.html">About</a>
+        <a href="../teaching/index.html" class="is-current">Teaching</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../writing.html">Writing</a>
+      </div>
+      <div class="nav-tools">
+        <button type="button" class="tgl" data-theme-toggle aria-label="Switch theme">
+          <span data-theme-icon>&#9790;</span><span data-theme-label>Dark</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <nav class="breadcrumb">
+      <a href="../index.html">Inicio</a>
+      <span class="sep">/</span>
+      <a href="../teaching/index.html">Docencia</a>
+      <span class="sep">/</span>
+      <a href="../notaria31.html">Workshop de IA</a>
+      <span class="sep">/</span>
+      <span class="current">Sesi&oacute;n 05</span>
+    </nav>
+
+    <header class="hero">
+      <p class="hero-eyebrow">Workshop de IA &nbsp;/&nbsp; Sesi&oacute;n 05</p>
+      <h1>DeclaraNOT:<br/>del &iacute;ndice a la captura</h1>
+      <p class="hero-sub">Cada operaci&oacute;n tiene un solo &iacute;ndice de datos: cada dato se captura una vez, con el
+      documento de donde sale, y de ah&iacute; se llenan todos los formatos. Hoy, dos formatos m&aacute;s como plantilla y la hoja
+      de captura de DeclaraNOT. Claude prepara; la notar&iacute;a captura, firma con su e.firma y presenta.</p>
+    </header>
+
+    <p class="clase-meta">Notar&iacute;a 31 &middot; Helgen Technologies &middot; 8 diapositivas &middot; animada</p>
+
+    <div class="clase-acc">
+      <a class="pri" href="slides-05.html" target="_blank" rel="noopener">Pantalla completa &#8599;</a>
+      <a href="sesion-05.pdf" download>Descargar PDF &#8595;</a>
+    </div>
+
+    <div class="mazo">
+      <iframe src="slides-05.html" title="Presentaci&oacute;n de la sesi&oacute;n 5" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <p class="mazo-pie">Usa &larr; &rarr; o haz clic sobre la diapositiva para avanzar. <b>F</b> abre pantalla completa, <b>N</b> ense&ntilde;a las notas, <b>R</b> repite la animaci&oacute;n.</p>
+
+
+    <div class="section-head">
+      <h2>C&oacute;mo se pide bien</h2>
+      <p class="section-note">La estructura que usamos en todas las diapositivas. Cada una trae un prompt de ejemplo.</p>
+    </div>
+    <ul>
+      <li><b>Rol</b>: qui&eacute;n es Claude. &laquo;Eres la secretaria de recepci&oacute;n de la Notar&iacute;a 31.&raquo;</li>
+      <li><b>Contexto</b>: qu&eacute; le pasan y para qu&eacute;. &laquo;Te pego un mensaje de WhatsApp de un cliente.&raquo;</li>
+      <li><b>Tarea</b>: qu&eacute; tiene que hacer, con un verbo. &laquo;Prop&oacute;n la respuesta.&raquo;</li>
+      <li><b>Reglas</b>: qu&eacute; nunca hace. &laquo;Si no sabes un dato, escribe [FALTA]. No mandes nada.&raquo;</li>
+      <li><b>Formato</b>: c&oacute;mo lo quieren de regreso. &laquo;M&aacute;ximo 5 renglones, de usted.&raquo;</li>
+      <li><b>Ejemplo</b>: uno bueno, para que lo copie.</li>
+    </ul>
+    <pre><code>ROL Eres el auxiliar fiscal de la Notar&iacute;a 31 de Veracruz.
+CONTEXTO Te paso el &iacute;ndice de una operaci&oacute;n ficticia.
+TAREA Arma la hoja de captura de DeclaraNOT para la enajenaci&oacute;n, en el orden del portal.
+REGLAS S&oacute;lo datos en Confirmado. Lo que falte: [FALTA], en amarillo, con el documento que hace falta.
+  No calcules impuestos sin la tasa y el criterio que te d&eacute; la persona. No decidas qu&eacute; valor
+  se informa sin aval&uacute;o ni si se presenta la adquisici&oacute;n: eso lo marca la persona.
+FORMATO Tabla: secci&oacute;n, campo, valor, documento de origen.</code></pre>
+    <p>Datos reales de clientes no van en el prompt: para aprender, datos ficticios; para redactar, corchetes como [CLIENTE] o [FOLIO]. Identificaciones, nunca.</p>
+
+    <div class="section-head">
+      <h2>Contenido</h2>
+      <p class="section-note">Cada tema abre la presentaci&oacute;n en esa diapositiva.</p>
+    </div>
+
+      <p class="ix-grupo">DECLARANOT</p>
+      <a class="ix" href="slides-05.html#slide=1"><span class="ix-n">01</span><span class="ix-t">DeclaraNOT: del índice a la captura</span></a>
+      <a class="ix" href="slides-05.html#slide=2"><span class="ix-n">02</span><span class="ix-t">Lo que el notario le informa al SAT</span></a>
+      <a class="ix" href="slides-05.html#slide=3"><span class="ix-n">03</span><span class="ix-t">Un índice, todos los formatos</span></a>
+      <a class="ix" href="slides-05.html#slide=4"><span class="ix-n">04</span><span class="ix-t">Tres valores, y una decisión por operación</span></a>
+      <a class="ix" href="slides-05.html#slide=5"><span class="ix-n">05</span><span class="ix-t">La hoja de captura, en el orden del portal</span></a>
+      <a class="ix" href="slides-05.html#slide=6"><span class="ix-n">06</span><span class="ix-t">Del ejemplo ficticio a las pantallas</span></a>
+      <a class="ix" href="slides-05.html#slide=7"><span class="ix-n">07</span><span class="ix-t">Las reglas de siempre</span></a>
+      <a class="ix" href="slides-05.html#slide=8"><span class="ix-n">08</span><span class="ix-t">Lo que queda hoy</span></a>
+
+
+
+
+
+    <div class="section-head">
+      <h2>Lo que se lleva el participante</h2>
+    </div>
+    <ul>
+      <li>Dos formatos propios convertidos en plantilla, con su lista de campos y sus reglas de llenado</li>
+      <li>El <b>&iacute;ndice de la operaci&oacute;n</b>: cada dato una vez, con su documento, y de ah&iacute; todos los formatos</li>
+      <li>La <b>hoja de captura de DeclaraNOT</b>, probada contra las pantallas del portal</li>
+      <li>Dos decisiones que se marcan en cada operaci&oacute;n: qu&eacute; valor se informa sin aval&uacute;o, y si se presenta la declaraci&oacute;n de adquisici&oacute;n (art&iacute;culo 125 de la LISR: aval&uacute;o m&aacute;s de 10&nbsp;% arriba del precio)</li>
+      <li>Lo que Claude nunca hace: entrar al portal del SAT, usar la e.firma, calcular el ISR sin criterio o presentar</li>
+    </ul>
+
+    <div class="clase-acc" style="margin-top:2rem">
+      <a href="sesion-04.html">&larr; Sesi&oacute;n 04</a>
+      <a href="../notaria31.html">Temario del curso</a>
+    </div>
+  </main>
+
+  <footer>
+    Leopoldo Rodr&iacute;guez &middot; Helgen Technologies &middot; Tec de Monterrey &middot; IDEA
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

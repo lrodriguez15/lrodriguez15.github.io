@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Sesión 5 · DeclaraNOT · Notaría 31</title>
+<meta name="description" content="Presentación de la sesión 3 del Workshop de IA para la Notaría 31: WhatsApp Business, las cinco plantillas de la notaría y cómo se automatiza el aviso al cliente."/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap"/>
+<style>
+:root{
+  --ink:#151F35; --paper:#F7F5F0; --paper2:#EEEAE0;
+  --orange:#D97757; --orange-dk:#B1552F; --teal:#0A7260; --teal-br:#0AC5A8;
+  --body:#4A5568; --body-dk:#C3CCDA;
+}
+section{background:var(--paper);color:var(--ink);font-family:'Inter',Arial,sans-serif;padding:128px}
+section.dark{background:var(--ink);color:var(--paper)}
+section.alt{background:var(--paper2)}
+section.accent{background:var(--orange);color:#1B1008}
+h1,h2,h3{font-family:'League Spartan','Trebuchet MS',sans-serif;margin:0}
+h1{font-size:104px;font-weight:800;line-height:1.02;letter-spacing:-.03em}
+h2{font-size:64px;font-weight:700;line-height:1.08;letter-spacing:-.025em}
+h3{font-size:34px;font-weight:600;line-height:1.2}
+p{margin:0;font-size:30px;line-height:1.5;color:var(--body)}
+section.dark p{color:var(--body-dk)}
+section.accent p{color:#3B1C0C}
+.eyebrow{font-size:24px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-dk);margin:0 0 28px}
+section.dark .eyebrow{color:var(--orange)}
+section.accent .eyebrow{color:#5C2A12}
+.rule{width:96px;height:8px;background:var(--orange);border-radius:4px;margin:32px 0 40px}
+.lead{font-size:38px;line-height:1.4;max-width:1300px;margin-top:36px}
+.foot{position:absolute;left:128px;bottom:64px;font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:#6B7280}
+section.dark .foot{color:#8A94A6}
+section.accent .foot{color:#5C2A12}
+ul{margin:36px 0 0;padding-left:40px}
+li{font-size:30px;line-height:1.45;color:var(--body);margin-bottom:20px}
+section.dark li{color:var(--body-dk)}
+li::marker{color:var(--orange)}
+table{width:100%;border-collapse:collapse;margin-top:40px}
+th{font-family:'League Spartan',sans-serif;font-size:22px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);text-align:left;padding:0 20px 18px 0;border-bottom:3px solid var(--ink)}
+section.dark th{color:var(--teal-br);border-bottom-color:var(--paper)}
+td{font-size:27px;line-height:1.35;color:var(--ink);padding:20px 20px 20px 0;border-bottom:1px solid #D6D0C4;vertical-align:top}
+section.dark td{color:var(--paper);border-bottom-color:#2E3A52}
+td.n{font-family:'League Spartan',sans-serif;font-weight:700;color:var(--orange-dk);width:70px}
+section.dark td.n{color:var(--orange)}
+td.q{color:var(--body);font-size:25px}
+section.dark td.q{color:var(--body-dk)}
+.cards{display:flex;gap:28px;margin-top:48px}
+.card{flex:1;background:#FFFEFB;border:1px solid #DED8CA;border-left:7px solid var(--orange);border-radius:8px;padding:36px 32px}
+section.dark .card{background:#1B2540;border-color:#2E3A52;border-left-color:var(--orange)}
+.card .k{font-size:22px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 16px}
+section.dark .card .k{color:var(--teal-br)}
+.card p{font-size:25px;line-height:1.4;margin-top:14px}
+.big{font-size:150px;font-weight:800;font-family:'League Spartan',sans-serif;line-height:1;letter-spacing:-.04em;color:var(--orange)}
+.statement{font-size:76px;font-weight:800;font-family:'League Spartan',sans-serif;line-height:1.1;letter-spacing:-.03em;max-width:1500px}
+.code{background:#1B2540;color:#E7E2DA;border-radius:10px;padding:32px 36px;font-family:'Courier New',monospace;font-size:25px;line-height:1.5;margin-top:32px}
+.code .c{color:var(--teal-br)}
+.bad{border-left:7px solid #B3261E}
+.good{border-left:7px solid var(--teal)}
+.tag{display:inline-block;font-size:21px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:99px;padding:8px 22px;border:2px solid var(--teal);color:var(--teal)}
+
+/* Retrato del instructor */
+.retrato{display:flex;gap:56px;align-items:center;margin-top:44px}
+.retrato img{width:420px;height:420px;object-fit:cover;border-radius:12px;flex:0 0 auto;
+  box-shadow:0 24px 60px -28px rgba(0,0,0,.7)}
+.retrato .bio{flex:1}
+.retrato .bio p{font-size:28px;line-height:1.5;margin-bottom:18px}
+.retrato .credenciales{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.retrato .credenciales span{font-family:'League Spartan',sans-serif;font-size:21px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;border:2px solid var(--teal);color:var(--teal);
+  border-radius:99px;padding:8px 20px}
+section.dark .retrato .credenciales span{border-color:var(--teal-br);color:var(--teal-br)}
+
+
+/* ── Entradas animadas: cada diapositiva arma sus piezas al llegar ───────── */
+@keyframes sube{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes entra{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes crece{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:none}}
+#stage>section.on>*{animation:sube .52s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on>*:nth-child(1){animation-delay:.04s}
+#stage>section.on>*:nth-child(2){animation-delay:.13s}
+#stage>section.on>*:nth-child(3){animation-delay:.21s}
+#stage>section.on>*:nth-child(4){animation-delay:.29s}
+#stage>section.on>*:nth-child(5){animation-delay:.36s}
+#stage>section.on>*:nth-child(6){animation-delay:.43s}
+#stage>section.on>*:nth-child(n+7){animation-delay:.5s}
+#stage>section.on .rule{animation:crece .5s cubic-bezier(.2,.75,.3,1) both .22s;transform-origin:left}
+#stage>section.on .cards>*{animation:sube .5s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on .cards>*:nth-child(1){animation-delay:.34s}
+#stage>section.on .cards>*:nth-child(2){animation-delay:.45s}
+#stage>section.on .cards>*:nth-child(3){animation-delay:.56s}
+#stage>section.on .cards>*:nth-child(4){animation-delay:.67s}
+#stage>section.on table tr{animation:entra .42s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on table tr:nth-child(1){animation-delay:.3s}
+#stage>section.on table tr:nth-child(2){animation-delay:.39s}
+#stage>section.on table tr:nth-child(3){animation-delay:.48s}
+#stage>section.on table tr:nth-child(4){animation-delay:.57s}
+#stage>section.on table tr:nth-child(5){animation-delay:.66s}
+#stage>section.on table tr:nth-child(6){animation-delay:.75s}
+#stage>section.on table tr:nth-child(n+7){animation-delay:.82s}
+#stage>section.on ul>li{animation:entra .42s cubic-bezier(.2,.75,.3,1) both}
+#stage>section.on ul>li:nth-child(1){animation-delay:.32s}
+#stage>section.on ul>li:nth-child(2){animation-delay:.41s}
+#stage>section.on ul>li:nth-child(3){animation-delay:.5s}
+#stage>section.on ul>li:nth-child(4){animation-delay:.59s}
+#stage>section.on ul>li:nth-child(n+5){animation-delay:.67s}
+body.sin-anim #stage *{animation:none !important}
+@media (prefers-reduced-motion: reduce){#stage *{animation:none !important}}
+
+html,body{margin:0;padding:0;background:#0b1220;height:100%;overflow:hidden}
+#stage{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:top left}
+#stage>section{box-sizing:border-box;position:absolute;inset:0;display:none;width:1920px;height:1080px;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;
+ padding:10px 16px;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);z-index:10;
+ font-family:'League Spartan',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8A94A6}
+#bar button{font:inherit;background:transparent;color:#8A94A6;border:1px solid #2E3A52;
+ border-radius:99px;padding:7px 14px;cursor:pointer}
+#bar button:hover{color:#D97757;border-color:#D97757}
+#num b{color:#D97757}
+#notes{position:fixed;right:0;bottom:46px;width:30%;max-height:40%;overflow:auto;display:none;
+ background:rgba(21,31,53,.97);color:#CDD5E2;padding:18px 20px;font-family:Inter,sans-serif;
+ font-size:14px;line-height:1.55;border-left:3px solid #D97757;z-index:11}
+#notes.on{display:block}
+body.full #bar{opacity:0;transition:opacity .3s} body.full #bar:hover{opacity:1}
+.min{display:inline-block;font-family:'League Spartan',sans-serif;font-weight:800;font-size:26px;letter-spacing:.08em;background:var(--orange);color:#1B1008;border-radius:99px;padding:8px 22px;margin-bottom:24px}
+ol.pasos{margin:40px 0 0;padding-left:48px}
+ol.pasos li{font-size:32px;margin-bottom:22px;color:var(--ink)}
+ol.pasos li::marker{font-family:'League Spartan',sans-serif;font-weight:800;color:var(--orange)}
+.hl{background:rgba(179,38,30,.25);border-bottom:3px solid #E5484D;padding:0 4px}
+.mk{color:var(--teal-br);font-weight:600}
+.box{font-family:Inter,sans-serif}
+.prompt{background:#1B2540;color:#E7E2DA;border-radius:10px;padding:26px 32px;font-family:'JetBrains Mono',monospace;font-size:23px;line-height:1.5;margin-top:26px;white-space:pre-wrap}
+.prompt .c{color:#2BB39A}
+.px{position:absolute;left:128px;right:128px;bottom:118px;background:#FFFEFB;border:2px solid #0A7260;border-radius:10px;padding:14px 22px 14px 22px;font-family:'JetBrains Mono',monospace;font-size:21px;line-height:1.45;color:#151F35}
+.px b{font-family:'League Spartan',sans-serif;font-size:16px;letter-spacing:.14em;color:#0A7260;display:block;margin-bottom:4px}
+section.dark .px{background:#1B2540;color:#E7E2DA;border-color:#2BB39A}section.dark .px b{color:#2BB39A}
+.parts{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;margin-top:26px}
+.parts ol{margin:0;padding-left:0;list-style:none}.parts li{font-size:24px;margin-bottom:14px;color:#28313F}
+.parts li b{display:inline-block;min-width:150px;font-family:'League Spartan',sans-serif;color:var(--orange);font-size:24px}
+.prompt .r{color:#F2B79F;font-weight:700}
+
+</style></head>
+<body>
+<div id="stage">
+<section data-note="Hoy: dos formatos más como plantilla, y el DeclaraNOT llenado desde el índice. Claude prepara; la notaría firma y presenta." id="cover" class="dark">
+<p class="eyebrow">Helgen Technologies · Notaría 31 y Notaría 48</p>
+<h1>DeclaraNOT:<br>del índice a la captura</h1>
+<div class="rule"></div>
+<p class="lead">Sesión 5 · Los datos se capturan una vez en el índice. Claude arma la hoja de captura; la notaría entra con su e.firma y presenta.</p>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Eres el auxiliar fiscal de la Notaría 31. Con este índice ficticio, arma la hoja de captura de DeclaraNOT.</div>
+<p class="foot">Dr. Leopoldo Rodríguez</p>
+</section>
+<section data-note="Qué es DeclaraNOT en una frase, y qué se informa. Sin entrar a lo fiscal fino: eso lo decide la notaría." id="que">
+<p class="eyebrow">Qué es</p>
+<h2>Lo que el notario le informa al SAT</h2>
+<div class="cards">
+<div class="card"><p class="eyebrow">Enajenación</p><p>Quien vende: precio, ISR e IVA que se retienen.</p></div>
+<div class="card"><p class="eyebrow">Adquisición</p><p>Quien compra: sólo si se causa ISR por adquisición.</p></div>
+<div class="card"><p class="eyebrow">Antilavado</p><p>El aviso de actividades vulnerables en operaciones con inmuebles.</p></div>
+</div>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Explícame en 5 renglones, sin términos técnicos, qué se informa en DeclaraNOT en una compraventa.</div>
+<p class="foot">Lo presentan notarios, corredores y demás fedatarios</p>
+</section>
+<section data-note="El mismo patrón de toda la semana: un índice, muchos formatos. DeclaraNOT es un formato más, sólo que se captura en un portal." id="flujo">
+<p class="eyebrow">El patrón de la semana</p>
+<h2>Un índice, todos los formatos</h2>
+<ol class="pasos">
+<li><b>Índice de la operación</b>: cada dato una vez, con el documento de donde sale</li>
+<li><b>DC016</b> y los dos formatos que trajeron hoy, llenos desde el índice</li>
+<li><b>Hoja de captura de DeclaraNOT</b>, en el orden de las pantallas del portal</li>
+<li>Una persona <b>captura, revisa y presenta</b> con la e.firma del notario</li>
+</ol>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Haz el índice de esta operación ficticia. Lo que falte: Falta. Lo que no coincida: Por confirmar.</div>
+<p class="foot">Sólo los datos en Confirmado pasan a la hoja</p>
+</section>
+<section data-note="El punto fino. Tres valores. La regla del 10 por ciento es del artículo 125 de la LISR. Sin avalúo, el SAT permite cero cuando la ley local no lo exige; otros usan el catastral. Por eso se elige en cada operación." id="valores">
+<p class="eyebrow">El punto fino</p>
+<h2>Tres valores, y una decisión por operación</h2>
+<div class="cards">
+<div class="card"><p class="eyebrow">Precio</p><p>El de la escritura.</p></div>
+<div class="card"><p class="eyebrow">Catastral</p><p>El del predial o el DC016.</p></div>
+<div class="card"><p class="eyebrow">Avalúo</p><p>Si el avalúo supera al precio en <b>más de 10 %</b>, hay ISR por adquisición (art. 125 LISR).</p></div>
+</div>
+<p style="margin-top:28px;font-size:28px">En cada operación la persona marca: <span class="mk">sin avalúo: cero o catastral</span> · <span class="mk">¿se presenta adquisición?</span> Claude no lo decide.</p>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Compara precio, valor catastral y avalúo del índice. Dime si el avalúo supera al precio en más de 10 %. No decidas qué se presenta.</div>
+<p class="foot">Por confirmar con la notaría: qué aplica en su municipio</p>
+</section>
+<section data-note="Así se ve la hoja: sección del portal, campo, valor, de dónde salió. Lo amarillo es lo que falta." id="hoja">
+<p class="eyebrow">La hoja de captura</p>
+<h2>En el orden del portal</h2>
+<table style="margin-top:24px">
+<tr><th>Sección</th><th>Campo</th><th>Valor</th><th>Origen</th></tr>
+<tr><td>Datos generales</td><td>Número de escritura</td><td>[FICTICIO] 0000</td><td class="q">Escritura, p. 1</td></tr>
+<tr><td>Enajenante</td><td>RFC</td><td>XAXX010101000</td><td class="q">Constancia SAT</td></tr>
+<tr><td>Enajenante</td><td>CURP</td><td><span class="hl">[FALTA]</span></td><td class="q">Pedir CURP</td></tr>
+<tr><td>Inmueble</td><td>Valor de operación</td><td>1,500,000.00</td><td class="q">Escritura, cl. 2</td></tr>
+<tr><td>Inmueble</td><td>Valor catastral</td><td>1,320,000.00</td><td class="q">Predial 2026</td></tr>
+<tr><td>Inmueble</td><td>Sin avalúo</td><td><span class="hl">[ELEGIR: cero / catastral]</span></td><td class="q">Lo marca la persona</td></tr>
+</table>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Arma la hoja de captura de DeclaraNOT. Tabla: sección, campo, valor, documento. Lo que falte: [FALTA] y en amarillo.</div>
+<p class="foot">Datos ficticios · Claude no calcula el ISR ni presenta</p>
+</section>
+<section data-note="Treinta minutos. En parejas: uno lee la hoja, otro captura. Comparen con las pantallas reales: la guía se hizo sin entrar al sistema." id="practica">
+<p class="eyebrow">Ahora ustedes</p>
+<span class="min">30 min</span>
+<h2>Del ejemplo ficticio a las pantallas</h2>
+<ol class="pasos">
+<li>Abran <b>DECLARANOT_ejemplo_ficticio.xlsx</b> en su proyecto</li>
+<li>Pídanle a Claude la hoja de captura desde el índice ficticio</li>
+<li>Compárenla con las pantallas reales de DeclaraNOT: <b>¿falta o sobra algún campo?</b></li>
+<li>Lo que no cuadre, díganselo a Claude para corregir la guía</li>
+</ol>
+<div class="px"><b>PROMPT DE EJEMPLO</b>En la pantalla de enajenación aparecen estos campos: [pega la lista]. Compáralos con la guía y dime qué falta o sobra.</div>
+<p class="foot">Nada de expedientes reales en la práctica</p>
+</section>
+<section data-note="Las reglas no cambian: son las mismas del DC016." id="reglas">
+<p class="eyebrow">Lo que no cambia</p>
+<h2>Las reglas de siempre</h2>
+<div class="cards">
+<div class="card good"><p class="eyebrow">Claude sí</p><p>Arma la hoja, marca lo que falta, compara valores y cita la regla.</p></div>
+<div class="card bad"><p class="eyebrow">Claude no</p><p>Entra al portal, usa la e.firma, calcula ISR sin tasa ni criterio, presenta.</p></div>
+<div class="card"><p class="eyebrow">La carpeta compartida</p><p>Sólo plantillas y artefactos. Ni índices llenos ni documentos de clientes.</p></div>
+</div>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Revisa esta hoja de captura contra el índice y dime cada dato que no esté en Confirmado.</div>
+<p class="foot">Una persona revisa todo antes de presentar</p>
+</section>
+<section data-note="Cierre: qué se llevan y qué sigue. La próxima semana, el asistente personal por puesto." id="cierre">
+<p class="eyebrow">Cierre</p>
+<h2>Lo que queda hoy</h2>
+<ol class="pasos">
+<li>Sus <b>dos formatos</b> como plantilla, en la carpeta de su notaría</li>
+<li>La <b>hoja de captura de DeclaraNOT</b> probada contra el portal</li>
+<li>Las dos decisiones por operación, marcadas en el índice</li>
+</ol>
+<p style="margin-top:24px;font-size:28px">Próxima semana: <b>Claude como asistente personal, por puesto</b>.</p>
+<div class="px"><b>PROMPT DE EJEMPLO</b>Con lo que hicimos hoy, escribe en 5 puntos los pasos para llenar el DeclaraNOT de la próxima operación.</div>
+<p class="foot">Helgen Technologies · Notaría 31 y Notaría 48</p>
+</section>
+</div>
+<div id="bar">
+ <button id="prev">←</button><span id="num"><b>01</b> / 08</span><button id="next">→</button>
+ <span style="flex:1"></span>
+ <button id="rbtn">&#8635; Repetir</button><button id="abtn">Animaci&oacute;n</button><button id="nbtn">Notas</button><button id="fbtn">Pantalla completa</button>
+ <a href="sesion-05.pdf" download style="color:#8A94A6;text-decoration:none;border:1px solid #2E3A52;border-radius:99px;padding:7px 14px">PDF &#8595;</a>
+ <span style="opacity:.6">← → · F · N · R</span>
+</div>
+<div id="notes"></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],stage=document.getElementById('stage'),
+ num=document.getElementById('num'),notes=document.getElementById('notes');
+let i=0;
+function fit(){const s=Math.min(innerWidth/1920,(innerHeight-46)/1080);
+ stage.style.transform='scale('+s+')';
+ stage.style.left=((innerWidth-1920*s)/2)+'px';
+ stage.style.top=Math.max(0,((innerHeight-46-1080*s)/2))+'px';}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));
+ S.forEach((s,k)=>s.classList.remove('on'));
+ void S[i].offsetWidth; S[i].classList.add('on');
+ num.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b> / '+String(S.length).padStart(2,'0');
+ notes.textContent=S[i].dataset.note||'(sin notas)';
+ try{location.hash='slide='+(i+1);}catch(e){}}
+addEventListener('resize',fit);
+document.getElementById('prev').onclick=()=>go(i-1);
+document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('nbtn').onclick=()=>notes.classList.toggle('on');
+document.getElementById('fbtn').onclick=full;
+document.getElementById('rbtn').onclick=()=>go(i);
+document.getElementById('abtn').onclick=e=>{document.body.classList.toggle('sin-anim');
+ e.target.style.color=document.body.classList.contains('sin-anim')?'#8A94A6':'#D97757';};
+function full(){if(document.fullscreenElement)document.exitFullscreen();
+ else document.documentElement.requestFullscreen();}
+document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('full',!!document.fullscreenElement);setTimeout(fit,80);});
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(i+1);}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1);}
+ else if(e.key==='Home'){go(0);} else if(e.key==='End'){go(S.length-1);}
+ else if(e.key==='f'||e.key==='F'){full();}
+ else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on');}
+ else if(e.key==='r'||e.key==='R'){go(i);}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+ if(e.target.closest('a,button'))return; go(i+1);});
+addEventListener('hashchange',()=>{const m=/^#slide=(\d+)$/.exec(location.hash);
+ if(m&&parseInt(m[1])-1!==i)go(parseInt(m[1])-1);});
+let tx=null;
+addEventListener('touchstart',e=>tx=e.changedTouches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;
+ if(Math.abs(dx)>50)go(dx<0?i+1:i-1);tx=null;},{passive:true});
+const h=/^#slide=(\d+)$/.exec(location.hash);
+fit();go(h?parseInt(h[1])-1:0);
+</script></body></html>
