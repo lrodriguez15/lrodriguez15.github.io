@@ -702,6 +702,10 @@ html[data-lang="en"] .lang-es, html[data-lang="es"] .lang-en { display: none; }
 .nn-dot { display: inline-block; width: .7rem; height: .7rem; margin-right: .45rem; border-radius: 50%; background: var(--accent-bright); }
 .nn-dot.is-square { border-radius: 0; background: var(--teal); }
 
+/* Trajectories: the canvas keeps the shape of its world, 100 by 52 */
+.demo-panel #pathCanvas { aspect-ratio: 100 / 52; }
+@media (max-width: 520px) { .demo-tabs button { font-size: var(--fs-small); padding: .5rem .7rem; } }
+
 /* Hamburger maker. Food keeps its own colours in both themes. */
 .burger-view {
   --food-bun: #d9934a; --food-crumb: #f6dcae; --food-beef: #6b3a24; --food-crust: #43210f;

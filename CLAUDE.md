@@ -29,6 +29,7 @@ lrodriguez15.github.io/
     ├── playground.js       # Tabs that switch between the home-page demos
     ├── nn-demo.js          # The home-page neural network
     ├── pid-demo.js         # The home-page controller comparison (PID, PD, LQR)
+    ├── path-demo.js        # The home-page drone that picks the best route
     ├── burger.js           # The home-page hamburger maker
     ├── career-map.js       # The home-page career map
     └── career-map-geo.js   # Map outlines (generated, do not edit)
@@ -56,7 +57,7 @@ The texts are for the general public: an everyday example first (a shower, avoca
 and a short "Try this" list whose results must match what the demo really does.
 Buttons and sliders carry the correct technical name with the everyday one below it in `<small>`.
 
-Two demos share one section of `index.html`. `js/playground.js` shows the panel of the selected
+Three demos share one section of `index.html`. `js/playground.js` shows the panel of the selected
 tab; to add a demo, add a `role="tab"` button and its `role="tabpanel"`.
 
 **Neural network** (`js/nn-demo.js`): two inputs, 0 to 8 tanh neurons, one output, trained in the
@@ -67,6 +68,11 @@ draws the step responses to a canvas. The setpoint can be dragged on the plot or
 and the LQR (observer + predictor) has fixed gains and a model that is 15% wrong on purpose.
 No libraries. It reads its colours from the stylesheet at draw time and redraws on theme or
 language change. Presets live in the `presets` object near the bottom of the file.
+
+**Trajectories** (`js/path-demo.js`): a drone tries many smooth curves between islands and keeps the one with the lowest cost
+(length, bending, closeness to the islands; the sliders are the weights). "Lattice" searches a grid with dynamic programming, "Curve family"
+compares whole curves. Places are in `scenes`, weights in `presets`. The islands were placed so that each preset gives a
+different route and resolution 3 a longer one; if you move them, check the "Try this" list again.
 
 ### The hamburger maker
 
@@ -222,4 +228,4 @@ Push to the `main` branch — GitHub Pages serves the site automatically from th
 No build action required.
 
 Browsers keep the old CSS and JS for ten minutes, so new HTML can show up with old styles. `index.html` loads them
-as `style.css?v=8`: raise that number everywhere in the file whenever a change to the home page touches `css/` or `js/`.
+as `style.css?v=9`: raise that number everywhere in the file whenever a change to the home page touches `css/` or `js/`.

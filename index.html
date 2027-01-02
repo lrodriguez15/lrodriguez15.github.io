@@ -6,7 +6,7 @@
   <title>Leopoldo Rodríguez — Engineer, Helgen Technologies</title>
   <meta name="description" content="Leopoldo Rodríguez — engineer and CEO of Helgen Technologies in Querétaro. Electronics and telemetry for the port industry, maintenance systems for heavy industry, and teaching at Tec de Monterrey." />
   <meta name="color-scheme" content="light dark" />
-  <link rel="stylesheet" href="css/style.css?v=8" />
+  <link rel="stylesheet" href="css/style.css?v=9" />
   <script>
     (function () {
       var r = document.documentElement;
@@ -247,12 +247,13 @@
     <!-- ══════════════════════ THE DEMO ══════════════════════ -->
     <div class="section-head" id="playground">
       <h2><span class="lang-en">Playground</span><span class="lang-es">Demostraciones interactivas</span></h2>
-      <p class="section-note"><span class="lang-en">Control theory and neural networks, two things I like. Play with them. You don’t need any maths.</span><span class="lang-es">Teoría de control y redes neuronales, dos cosas que me gustan. Juega con ellas, no necesitas saber matemáticas.</span></p>
+      <p class="section-note"><span class="lang-en">Control theory, neural networks and trajectories, three things I like. Play with them. You don’t need any maths.</span><span class="lang-es">Teoría de control, redes neuronales y trayectorias, tres cosas que me gustan. Juega con ellas, no necesitas saber matemáticas.</span></p>
     </div>
 
     <div class="demo-tabs" role="tablist" aria-label="Playground / Demostraciones">
       <button type="button" role="tab" id="tabControl" aria-controls="panelControl" aria-selected="true"><span class="lang-en">Control theory</span><span class="lang-es">Teoría de control</span></button>
       <button type="button" role="tab" id="tabNn" aria-controls="panelNn" aria-selected="false" tabindex="-1"><span class="lang-en">Neural network</span><span class="lang-es">Red neuronal</span></button>
+      <button type="button" role="tab" id="tabPath" aria-controls="panelPath" aria-selected="false" tabindex="-1"><span class="lang-en">Trajectories</span><span class="lang-es">Trayectorias</span></button>
     </div>
 
     <div role="tabpanel" id="panelControl" aria-labelledby="tabControl">
@@ -374,6 +375,72 @@
       <ul>
         <li><span class="lang-en">Read it from left to right: softness and size go in, the neurons combine them, and the answer comes out.</span><span class="lang-es">Se lee de izquierda a derecha: entran la suavidad y el tamaño, las neuronas los combinan y sale la respuesta.</span></li>
         <li><span class="lang-en">A thicker line means that connection matters more. Learning is just adjusting those lines.</span><span class="lang-es">Una línea más gruesa significa que esa conexión importa más. Aprender es solo ajustar esas líneas.</span></li>
+      </ul>
+    </div>
+    </div>
+
+    <div role="tabpanel" id="panelPath" aria-labelledby="tabPath" hidden>
+      <p class="demo-intro"><span class="lang-en">Think of crossing a crowded street market. You could go straight and squeeze past people, or take the long way round where it’s empty. Without noticing, you imagine a few routes and pick one. A drone does the same, only it has to say why one route is better than another.</span><span class="lang-es">Piensa en cruzar un tianguis lleno. Puedes ir derecho y pasar rozando a la gente, o rodear por donde está vacío. Sin darte cuenta imaginas varios caminos y escoges uno. Un dron hace lo mismo, solo que necesita saber por qué un camino es mejor que otro.</span></p>
+      <p class="demo-intro"><span class="lang-en">This was my Ph.D.: planning routes for drones over the sea. Here the drone has to reach the target without touching the islands. The thin lines are routes it tried and the orange one is the winner. Drag the islands and it will think again.</span><span class="lang-es">De esto se trató mi doctorado: planear rutas para drones sobre el mar. Aquí el dron debe llegar al blanco sin tocar las islas. Las líneas delgadas son caminos que probó y la naranja es la ganadora. Arrastra las islas y lo vuelve a pensar.</span></p>
+
+    <div class="demo-panel">
+      <div class="demo-head">
+        <span class="demo-title"><span class="lang-en">Finding the best route</span><span class="lang-es">Buscando la mejor ruta</span></span>
+        <span class="demo-state" id="pathState"></span>
+      </div>
+      <div class="demo-canvas-wrap">
+        <canvas id="pathCanvas" role="img" aria-label="A drone flying between islands along the best of many possible routes / Un dron que vuela entre islas por la mejor de muchas rutas posibles"></canvas>
+      </div>
+      <div class="demo-controls">
+        <div class="demo-ctl">
+          <label for="pathLength"><span><span class="lang-en">Length weight</span><span class="lang-es">Peso de la distancia</span><small><span class="lang-en">how much it hates detours</span><span class="lang-es">qué tanto le molesta rodear</span></small></span><b id="pathLengthV">5</b></label>
+          <input type="range" id="pathLength" min="0" max="10" step="1" value="5" />
+        </div>
+        <div class="demo-ctl">
+          <label for="pathSmooth"><span><span class="lang-en">Smoothness weight</span><span class="lang-es">Peso de la suavidad</span><small><span class="lang-en">how much it hates sharp turns</span><span class="lang-es">qué tanto evita las vueltas</span></small></span><b id="pathSmoothV">4</b></label>
+          <input type="range" id="pathSmooth" min="0" max="10" step="1" value="4" />
+        </div>
+        <div class="demo-ctl">
+          <label for="pathClear"><span><span class="lang-en">Clearance weight</span><span class="lang-es">Peso de la separación</span><small><span class="lang-en">how much it fears the islands</span><span class="lang-es">cuánto miedo le dan las islas</span></small></span><b id="pathClearV">4</b></label>
+          <input type="range" id="pathClear" min="0" max="10" step="1" value="4" />
+        </div>
+        <div class="demo-ctl">
+          <label for="pathRows"><span><span class="lang-en">Resolution</span><span class="lang-es">Resolución</span><small><span class="lang-en">how many options it tries</span><span class="lang-es">cuántas opciones prueba</span></small></span><b id="pathRowsV">9</b></label>
+          <input type="range" id="pathRows" min="3" max="13" step="2" value="9" />
+        </div>
+      </div>
+      <div class="demo-actions" role="group" aria-label="Priority / Prioridad">
+        <span class="demo-label"><span class="lang-en">Priority</span><span class="lang-es">Prioridad</span></span>
+        <button type="button" class="demo-btn" data-path-preset="short" aria-pressed="false"><span class="lang-en">Shortest</span><span class="lang-es">La más corta</span><small><span class="lang-en">in a hurry</span><span class="lang-es">con prisa</span></small></button>
+        <button type="button" class="demo-btn" data-path-preset="even" aria-pressed="true"><span class="lang-en">Balanced</span><span class="lang-es">Equilibrada</span><small><span class="lang-en">a bit of everything</span><span class="lang-es">un poco de todo</span></small></button>
+        <button type="button" class="demo-btn" data-path-preset="safe" aria-pressed="false"><span class="lang-en">Safest</span><span class="lang-es">La más segura</span><small><span class="lang-en">keeps its distance</span><span class="lang-es">a buena distancia</span></small></button>
+      </div>
+      <div class="demo-actions" role="group" aria-label="Method / Método">
+        <span class="demo-label"><span class="lang-en">Method</span><span class="lang-es">Método</span></span>
+        <button type="button" class="demo-btn" data-path-method="lattice" aria-pressed="true"><span class="lang-en">Lattice</span><span class="lang-es">Retícula</span><small><span class="lang-en">joins short pieces</span><span class="lang-es">une tramos cortos</span></small></button>
+        <button type="button" class="demo-btn" data-path-method="family" aria-pressed="false"><span class="lang-en">Curve family</span><span class="lang-es">Familia de curvas</span><small><span class="lang-en">compares whole curves</span><span class="lang-es">compara curvas completas</span></small></button>
+      </div>
+      <div class="demo-actions" role="group" aria-label="Place / Lugar">
+        <span class="demo-label"><span class="lang-en">Place</span><span class="lang-es">Lugar</span></span>
+        <button type="button" class="demo-btn" data-path-scene="islands" aria-pressed="true"><span class="lang-en">Islands</span><span class="lang-es">Islas</span><small><span class="lang-en">five to dodge</span><span class="lang-es">cinco por esquivar</span></small></button>
+        <button type="button" class="demo-btn" data-path-scene="gap" aria-pressed="false"><span class="lang-en">Narrow gap</span><span class="lang-es">Paso estrecho</span><small><span class="lang-en">squeeze or go round</span><span class="lang-es">pasar o rodear</span></small></button>
+        <button type="button" class="demo-btn" data-path-scene="random" aria-pressed="false"><span class="lang-en">Random</span><span class="lang-es">Aleatorio</span><small><span class="lang-en">surprise me</span><span class="lang-es">sorpréndeme</span></small></button>
+      </div>
+    </div>
+    <div class="demo-notes">
+      <h3><span class="lang-en">Try this</span><span class="lang-es">Prueba esto</span></h3>
+      <ul>
+        <li><span class="lang-en">Press <b>Narrow gap</b> and then <b>Shortest</b>. It goes straight through the middle. Now press <b>Safest</b>: it prefers the long way round.</span><span class="lang-es">Presiona <b>Paso estrecho</b> y luego <b>La más corta</b>. Se mete derecho por en medio. Ahora presiona <b>La más segura</b>: prefiere rodear.</span></li>
+        <li><span class="lang-en">Go back to <b>Islands</b> and take the resolution down to <b>3</b>. With so few options to choose from, the route comes out longer.</span><span class="lang-es">Regresa a <b>Islas</b> y baja la resolución a <b>3</b>. Con tan pocas opciones para escoger, la ruta sale más larga.</span></li>
+        <li><span class="lang-en">Put the resolution back to <b>9</b> and drag an island right onto the orange line. The drone finds another way at once.</span><span class="lang-es">Regresa la resolución a <b>9</b> y arrastra una isla justo encima de la línea naranja. El dron encuentra otro camino al instante.</span></li>
+      </ul>
+    </div>
+    <div class="demo-notes">
+      <h3><span class="lang-en">How it chooses</span><span class="lang-es">Cómo escoge</span></h3>
+      <ul>
+        <li><span class="lang-en">Every route gets a <b>cost</b>, like a bill with three charges: how long it is, how sharply it turns and how close it gets to the islands. The cheapest one wins.</span><span class="lang-es">Cada ruta recibe un <b>costo</b>, como una cuenta con tres cargos: qué tan larga es, qué tan cerradas son sus vueltas y qué tanto se acerca a las islas. Gana la más barata.</span></li>
+        <li><span class="lang-en">The first three sliders are the prices. Choosing them is the engineer’s job, because “the best route” depends on what matters to you.</span><span class="lang-es">Los primeros tres controles son los precios. Ponerlos es el trabajo del ingeniero, porque “la mejor ruta” depende de lo que te importe.</span></li>
+        <li><span class="lang-en">The <b>lattice</b> is a grid of points joined by short curves. It builds the route piece by piece, so it can dodge several things in a row. The <b>curve family</b> only compares whole curves: quicker, but less flexible.</span><span class="lang-es">La <b>retícula</b> es una cuadrícula de puntos unidos con curvas cortas. Arma la ruta por tramos y por eso puede esquivar varias cosas seguidas. La <b>familia de curvas</b> solo compara curvas completas: es más rápida, pero menos flexible.</span></li>
       </ul>
     </div>
     </div>
@@ -508,14 +575,15 @@
     Leopoldo Rodríguez · Helgen Technologies · Tec de Monterrey · IDEA
   </footer>
 
-  <script src="js/main.js?v=8"></script>
-  <script src="js/hero-code.js?v=8"></script>
-  <script src="js/submenu.js?v=8"></script>
-  <script src="js/playground.js?v=8"></script>
-  <script src="js/pid-demo.js?v=8"></script>
-  <script src="js/nn-demo.js?v=8"></script>
-  <script src="js/burger.js?v=8"></script>
-  <script src="js/career-map-geo.js?v=8"></script>
-  <script src="js/career-map.js?v=8"></script>
+  <script src="js/main.js?v=9"></script>
+  <script src="js/hero-code.js?v=9"></script>
+  <script src="js/submenu.js?v=9"></script>
+  <script src="js/playground.js?v=9"></script>
+  <script src="js/pid-demo.js?v=9"></script>
+  <script src="js/nn-demo.js?v=9"></script>
+  <script src="js/path-demo.js?v=9"></script>
+  <script src="js/burger.js?v=9"></script>
+  <script src="js/career-map-geo.js?v=9"></script>
+  <script src="js/career-map.js?v=9"></script>
 </body>
 </html>
